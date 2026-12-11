@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 5 · Agregación y composición — POO Visual</title>
+<meta name="description" content="Elimina una boleta y mira qué muere con ella. La prueba del ciclo de vida: qué distingue la composición de una asociación cualquiera, y por qué la agregación casi no significa nada.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 5 · Agregación y composición">
+<meta property="og:description" content="Elimina una boleta y mira qué muere con ella. La prueba del ciclo de vida, y por qué la agregación casi no significa nada.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-05/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* ---- escena de objetos ---- */
+  .escena{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:flex-start;margin:8px 0 6px;min-height:230px}
+  .pieza{position:relative;transition:opacity .5s,transform .5s,filter .5s}
+  .pieza.muerta{opacity:0;transform:translateY(26px) rotate(3deg);pointer-events:none}
+  .pieza .etiq{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  .obj.chica{width:208px}
+  .lin{display:flex;justify-content:space-between;gap:10px;align-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink2);
+    padding:5px 0;border-bottom:1px dashed var(--rule);transition:opacity .45s,transform .45s}
+  .lin:last-child{border-bottom:0}
+  .lin.muerta{opacity:0;transform:translateX(16px)}
+  .lin .huerfana{color:#c0362c;font-weight:600}
+  .matar{border:1px solid #c0362c;background:rgba(192,54,44,.08);color:#c0362c;
+    border-radius:3px;padding:3px 8px;font-family:"JetBrains Mono",monospace;font-size:10.5px}
+  .matar:hover{background:rgba(192,54,44,.2)}
+  .matar:disabled{opacity:.3;cursor:default}
+  .mandos{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:16px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso b{color:var(--text)}
+  .aviso.rojo{border-left-color:#c0362c}
+
+  /* ---- notación ---- */
+  .notacion{display:flex;flex-wrap:wrap;gap:34px;margin:14px 0 6px}
+  .nota-uml{border:1px solid var(--line);border-radius:4px;padding:16px 18px;background:var(--desk);max-width:320px}
+  .nota-uml h3{font-family:Fraunces,serif;font-size:17px;margin-bottom:10px}
+  .nota-uml svg{display:block;margin:4px 0 10px}
+  .nota-uml p{font-size:14px;color:var(--dim);margin:0}
+  .uml-caja{fill:color-mix(in srgb,var(--cls) 12%,var(--desk));stroke:var(--cls);stroke-width:1.2}
+  .uml-txt{fill:var(--text);font-family:"JetBrains Mono",monospace;font-size:11px}
+  .uml-linea{stroke:var(--cls);stroke-width:1.6;fill:none}
+  .uml-rombo-lleno{fill:var(--cls);stroke:var(--cls);stroke-width:1.4}
+  .uml-rombo-vacio{fill:var(--desk);stroke:var(--cls);stroke-width:1.4}
+
+  .cita{border-left:2px solid var(--cls);padding:4px 0 4px 16px;margin:16px 0;max-width:60ch}
+  .cita p{margin:0 0 6px;font-size:15.5px}
+  .cita cite{font-size:13.5px;color:var(--dim);font-style:normal}
+</style>
+</head>
+<body data-paso="5">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 5 de 13</div>
+  <h1>Agregación<br>y composición</h1>
+  <p class="col">Dos líneas que se ven casi iguales en el diagrama y significan cosas muy distintas. La forma de distinguirlas no es la intuición ni el diccionario: es preguntarse qué muere con qué.</p>
+  <div class="note hand">este paso termina contradiciendo a varios manuales ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Rompe cosas y mira qué más se rompe</h2>
+    <p class="col">Una boleta con dos líneas de detalle, su cliente y los productos que vende la farmacia. Todo existe ahora mismo. Elimina lo que quieras y fíjate en el resto.</p>
+
+    <div class="escena" id="escena"></div>
+    <div class="mandos">
+      <button class="go" id="reset" style="font-size:14px;padding:8px 14px">Volver a empezar</button>
+    </div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>La prueba que decide</h2>
+    <p class="col">Cuando eliminaste la boleta, sus líneas se fueron con ella. No fue una decisión de diseño caprichosa: <b>una línea de detalle no significa nada fuera de su boleta</b>. No es "la línea de 2 shampoos", es "la segunda línea de la boleta 1042".</p>
+    <p class="col">El cliente y los productos, en cambio, siguieron ahí tan tranquilos. Existían antes de la boleta y van a existir después.</p>
+    <p class="col">Esa diferencia tiene notación propia, y son dos rombos:</p>
+
+    <div class="notacion" id="notacion"></div>
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Y ahora la parte que los manuales no te cuentan</h2>
+    <p class="col">El rombo relleno tiene dientes: dice que la parte muere con el todo y que no se comparte. Eso se verifica, se discute y se programa.</p>
+    <p class="col">El rombo vacío es otra historia.</p>
+
+    <div class="cita">
+      <p id="citaFowler"></p>
+      <cite>La postura de Martin Fowler en <i>UML Distilled</i></cite>
+    </div>
+
+    <p class="col" id="placebo"></p>
+    <p class="col">La regla práctica, entonces: <b>rombo relleno cuando la parte muere con el todo</b>; <b>línea simple en todo lo demás</b>. El rombo vacío lo tienes que saber leer, porque te lo vas a encontrar — pero no lo necesitas dibujar.</p>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Qué cambia en el código</h2>
+    <p class="col">La composición no es un adorno del diagrama: se nota en quién construye a quién, y enlaza directo con lo que hiciste en el paso 2.</p>
+    <pre class="code" id="codigo"></pre>
+    <p class="col">Fíjate en las tres consecuencias. La boleta <b>crea</b> sus líneas, no las recibe de afuera. No entrega la lista real, entrega una de solo lectura, porque si la entregara cualquiera podría agregarle líneas por la espalda. Y el producto sí llega de afuera, porque no le pertenece a nadie.</p>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cuatro términos, uno de ellos con advertencia de uso.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>
