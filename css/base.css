@@ -256,3 +256,6 @@ pre.code .cm{color:var(--dim)}
   100%{background:transparent}}
 .cls-row .ro{color:var(--amber);font-size:11.5px}
 .factura-wrap{position:relative}
+
+/* foco visible: quien navega con teclado tiene que ver donde esta parado */
+:is(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}

@@ -32,8 +32,14 @@
     var tr = document.createElement("tr");
     tr.className = "pick";
     tr.dataset.i = i;
+    tr.tabIndex = 0;                       // alcanzable con Tab
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-label", "Sacar la boleta " + b.num + " de la tabla");
     tr.innerHTML = "<td>" + b.num + "</td><td>" + b.fecha + "</td><td>" + b.cliente + "</td>";
     tr.addEventListener("click", function () { take(i); });
+    tr.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); take(i); }
+    });
     tbB.appendChild(tr);
 
     b.lineas.forEach(function (l) {

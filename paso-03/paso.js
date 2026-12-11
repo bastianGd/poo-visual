@@ -76,12 +76,19 @@
     $("fuente").innerHTML = T.map(function (w, i) {
       if (!w.k) return "<span>" + w.t + "</span> ";
       var cls = "tok";
-      if (marcados[w.id]) cls += " hecho marc-" + w.k;
-      return '<span class="' + cls + '" data-i="' + i + '">' + w.t + "</span>" + (w.post || "") + " ";
+      var hecho = !!marcados[w.id];
+      if (hecho) cls += " hecho marc-" + w.k;
+      return '<span class="' + cls + '" data-i="' + i + '"' +
+             (hecho ? "" : ' tabindex="0" role="button"') +
+             ' aria-label="' + w.t + (hecho ? " (ya marcada)" : ", marcar") + '">' +
+             w.t + "</span>" + (w.post || "") + " ";
     }).join("");
 
     $("fuente").querySelectorAll(".tok").forEach(function (el) {
       el.addEventListener("click", function () { clic(+el.dataset.i, el); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clic(+el.dataset.i, el); }
+      });
     });
   }
 
