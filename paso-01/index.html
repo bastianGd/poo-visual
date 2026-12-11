@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 1 · De una tabla a un objeto — POO Visual</title>
+<meta name="description" content="Aprende qué es un objeto, una clase, un atributo y un método sacando un registro de una tabla y viéndolo convertirse en otra cosa. Sin definiciones por adelantado.">
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body data-paso="1">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 1 de 10</div>
+  <h1>De una tabla<br>a un objeto</h1>
+  <p class="col">Las definiciones vienen al final, y las abres tú. Primero vas a sacar un registro de una tabla y a verlo convertirse en otra cosa.</p>
+  <div class="note hand">si trabajaste con tablas, ya tienes media cancha corrida ↓</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 1. La tabla conocida ============ -->
+  <section class="beat" id="b1">
+    <div class="bnum">1</div>
+    <h2>Esto ya lo conoces</h2>
+    <p class="col">Dos tablas de una farmacia. Cada fila es un <b>registro</b> <span class="en">(record)</span>; cada columna, un <b>campo</b> <span class="en">(field)</span>. Nada nuevo hasta aquí.</p>
+    <p class="col">Fíjate en una ausencia: <b>en la tabla Boletas no existe el total.</b> Es un valor derivado — para obtenerlo hay que cruzar con Detalle, multiplicar cantidad por precio y sumar. Y eso lo hace una consulta <span class="en">(query)</span>, desde afuera. El registro guarda datos; no ejecuta operaciones.</p>
+    <div class="two">
+      <div>
+        <div class="tbl-label">Tabla · Boletas</div>
+        <div class="paper sheet tscroll">
+          <table>
+            <thead><tr><th>Numero</th><th>Fecha</th><th>Cliente</th></tr></thead>
+            <tbody id="tb-bol"></tbody>
+          </table>
+        </div>
+        <div class="hand" id="hint1" style="margin-top:14px">↑ aprieta una fila para sacarla de la tabla</div>
+      </div>
+      <div>
+        <div class="tbl-label">Tabla · Detalle</div>
+        <div class="paper sheet tscroll">
+          <table>
+            <thead><tr><th>Boleta</th><th>Producto</th><th>Cant</th><th>Precio</th></tr></thead>
+            <tbody id="tb-det"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. La instancia ============ -->
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Eso que sacaste ya no es un registro</h2>
+    <p class="col">Es <b>una boleta en particular</b>: un número, una fecha, un cliente, y sus productos encima. No representa "las boletas" en general — es esta y no otra, con sus propios valores.</p>
+    <p class="col">Y se trajo el detalle consigo. Las líneas dejaron de vivir en otra tabla: ahora son parte de ella. No hay nada que cruzar.</p>
+    <div class="cards" id="cards"></div>
+    <button class="go" id="more">Sacar otra fila de la tabla</button>
+  </section>
+
+  <!-- ============ 3. El salto: datos + operación ============ -->
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Ahora la pregunta que importa</h2>
+    <p class="col">Un registro es material pasivo: otro programa lo lee y calcula por fuera. La lógica vive en un lugar y los datos en otro.</p>
+    <p class="col">Pero esta boleta ya tiene sus líneas adentro. Tiene todo lo necesario para sacar su propio total. <b>¿Y si la operación viviera dentro de ella, junto a los datos que necesita?</b></p>
+    <button class="go" id="giveAbility">Darle a las boletas la capacidad de sumarse</button>
+    <p id="afterAbility" class="col dim" hidden style="margin-top:18px">Apareció un compartimento nuevo al pie de cada una. Apriétalo: no eres tú el que suma, es la boleta la que se suma. Y cada una devuelve un número distinto, porque cada una opera sobre sus propias líneas.</p>
+  </section>
+
+  <!-- ============ 4. La generalización ============ -->
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Mira las tres juntas</h2>
+    <p class="col">Tres boletas distintas. Los valores cambian — otro cliente, otra fecha, otro total. Pero <b>la estructura es idéntica</b>: todas tienen número, fecha, cliente y líneas, y todas saben sumarse.</p>
+    <p class="col">Estás repitiendo la misma descripción tres veces. ¿Y si la escribimos una sola vez y la reutilizamos?</p>
+    <button class="go" id="collapse">Resumir las tres en una sola descripción</button>
+    <div class="clswrap" id="clsHolder"></div>
+    <p class="col" id="afterCollapse" hidden>Eso que quedó <b>no es una boleta</b>. No tiene cliente, ni fecha, ni total, y no te sirve para cobrarle a nadie: es la descripción de lo que toda boleta tiene y sabe hacer. Las tres de arriba se construyeron a partir de ella, y siguen existiendo — cada una con lo suyo.</p>
+  </section>
+
+  <!-- ============ 5. La terminología, al final ============ -->
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Llevas un rato usando seis conceptos sin nombrarlos. Cada uno tiene un término preciso y vale aprenderlo en los dos idiomas: la documentación y los mensajes de error que vas a leer están en inglés.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>

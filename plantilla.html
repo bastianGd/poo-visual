@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PLANTILLA · copia este archivo para crear una leccion nueva
+  ------------------------------------------------------------
+  Pasos:
+    1. Crea la carpeta  paso-NN/
+    2. Copia este archivo adentro como  index.html
+    3. Copia tambien un  paso.js  vacio para la logica
+    4. Cambia  data-paso="NN"  en el <body>
+    5. En  js/chrome.js , pon  listo: true  en la entrada NN
+    6. En  index.html  (la portada), cambia la clase de ese <li>
+       de  pend  a  listo  y agregale el enlace
+  La navegacion de arriba y de abajo se dibuja sola.
+  ============================================================
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso NN · Titulo de la leccion — POO Visual</title>
+<meta name="description" content="Una o dos frases describiendo que se aprende en esta leccion.">
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body data-paso="NN">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso NN de 10</div>
+  <h1>Titulo en dos<br>lineas si hace falta</h1>
+  <p class="col">Una frase que dice que va a hacer el visitante, no que va a leer.</p>
+  <div class="note hand">anotacion a mano, opcional ↓</div>
+</header>
+
+<main class="wrap">
+
+  <!-- Cada beat es un momento de la leccion. Los que vienen despues
+       del primero arrancan con  hidden  y se abren cuando el visitante
+       hace algo. Nunca se nombra un concepto nuevo antes del ultimo beat. -->
+
+  <section class="beat" id="b1">
+    <div class="bnum">1</div>
+    <h2>Lo que el visitante ya sabe</h2>
+    <p class="col">Partir siempre de algo conocido. Terminologia correcta desde la
+      primera linea para lo que ya maneja, con el termino en ingles entre
+      parentesis <span class="en">(like this)</span> la primera vez.</p>
+    <button class="go" id="accion1">Verbo en infinitivo, lo que va a pasar</button>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Lo que acaba de cambiar</h2>
+    <p class="col">Describir lo que tiene al frente, sin nombrarlo todavia.</p>
+  </section>
+
+  <!-- ... mas beats ... -->
+
+  <section class="beat" id="bN" hidden>
+    <div class="bnum">N</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Los conceptos se nombran aquí, nunca antes, y a pedido.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>

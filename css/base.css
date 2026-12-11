@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Karla:wght@300..700&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600&display=swap");
+
+/* ============================================================
+   POO Visual · hoja de estilos compartida
+   ------------------------------------------------------------
+   Plan visual: documentos de papel sobre un escritorio.
+   - Las instancias son PAPEL: torcidas, con grano, borde dentado.
+     Son cosas concretas que se pueden tomar con la mano.
+   - La clase es la unica caja translucida y violeta, porque no es
+     una cosa: es una idea.
+   - Tres colores con significado fijo en todo el sitio:
+       azul    = atributo / dato
+       verde   = metodo / operacion
+       violeta = clase / tipo
+   - Nada esta perfectamente alineado, a proposito.
+   Al agregar una leccion nueva: reutiliza estas clases y deja en
+   el <style> de la leccion solo lo que sea exclusivo de ella.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  --bg:#12151b; --desk:#1a1f28; --line:#2b323e;
+  --text:#e9ecf2; --dim:#9aa4b4;
+  --paper:#f6f3ec; --ink:#1e222a; --ink2:#6a6f79; --rule:#ddd7cb;
+  --attr:#1565c0;  /* atributo */
+  --mth:#0f7a4a;   /* metodo   */
+  --cls:#bda2ff;   /* clase    */
+  --amber:#ffb347; --hand:#ffc46b;
+  --attr-on-dark:#6cb8ff; --mth-on-dark:#68d89b;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#e9e6df; --desk:#fffdf9; --line:#d6d1c6;
+    --text:#1b1e24; --dim:#5e6672;
+    --cls:#6d3ff2; --hand:#b4661a; --amber:#a86200;
+    --attr-on-dark:var(--attr); --mth-on-dark:var(--mth);
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Karla,ui-sans-serif,system-ui,sans-serif;
+  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.14;margin:0;letter-spacing:-.012em}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+code{font-size:.92em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;font-family:Karla,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.col{max-width:60ch}
+.dim{color:var(--dim)}
+/* termino en ingles, siempre entre parentesis la primera vez */
+.en{font-style:italic;color:var(--dim);font-weight:400}
+/* anotacion escrita a mano */
+.hand{font-family:Caveat,cursive;font-size:20px;color:var(--hand);line-height:1.25;transform:rotate(-.5deg);transform-origin:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- 3. Chrome (lo inyecta js/chrome.js) ---------- */
+.topbar{border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.topbar .in{max-width:980px;margin:0 auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar a{color:var(--dim);text-decoration:none;transition:color .15s}
+.topbar a:hover{color:var(--text)}
+.topbar .here{color:var(--amber)}
+.pasonav{border-top:1px solid var(--line);margin-top:10px}
+.pasonav .in{max-width:980px;margin:0 auto;padding:26px 20px 60px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.pasonav a,.pasonav span{font-size:16px;text-decoration:none;max-width:22em}
+.pasonav .lbl{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.pasonav a:hover .ttl{text-decoration:underline;text-underline-offset:3px}
+.pasonav .off{color:var(--dim);opacity:.5}
+.pasonav .next{text-align:right;margin-left:auto}
+
+/* ---------- 4. Portada y mapa ---------- */
+.blk{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.steps{list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
+/* OJO: flujo normal, no grid. Con display:grid cada trozo de texto suelto del <li>
+   se vuelve un item aparte y el <span class="en"> cae en otra celda, encima del
+   texto vecino. El numero va posicionado para no participar del flujo. */
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);font-size:16px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim)}
+.steps.b2{counter-reset:s 10}
+.steps li.now,.steps li.now::before{color:var(--amber)}
+.steps li.listo a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--amber) 50%,transparent)}
+.steps li.listo a:hover{border-bottom-color:var(--amber)}
+.steps li.pend{color:var(--dim)}
+.steps li .en{font-size:14.5px}
+.steps li .visto{color:var(--mth-on-dark);font-family:"JetBrains Mono",monospace;font-size:12px;margin-left:7px}
+
+/* ---------- 5. Beats (secciones de una leccion) ---------- */
+.beat{padding:34px 0 40px;position:relative}
+.beat+.beat{border-top:1px solid var(--line)}
+.beat[hidden]{display:none}
+.bnum{font-family:Fraunces,serif;font-size:62px;line-height:.8;color:var(--line);margin-bottom:6px;font-variation-settings:"opsz" 144}
+.beat h2{font-size:clamp(23px,3.9vw,33px);margin-bottom:14px;max-width:34ch}
+.beat p{margin:0 0 15px}
+.beat p.col{color:var(--dim)}
+.beat p b{color:var(--text);font-weight:700}
+@media (min-width:880px){.bnum{position:absolute;left:-54px;top:36px;margin:0}}
+
+/* boton de accion */
+.go{border:1px solid color-mix(in srgb,var(--amber) 48%,var(--line));background:color-mix(in srgb,var(--amber) 12%,transparent);padding:12px 20px;border-radius:3px;font-size:16px;transition:background .15s,transform .15s}
+.go:hover{background:color-mix(in srgb,var(--amber) 21%,transparent);transform:translateY(-1px)}
+.go:disabled{opacity:.38;cursor:default;transform:none}
+
+/* ---------- 6. Papel ---------- */
+.paper{background:var(--paper);color:var(--ink);position:relative}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
+
+/* hoja de datos (una tabla) */
+.sheet{box-shadow:0 14px 30px -12px rgba(0,0,0,.5);border-radius:2px;overflow:hidden}
+.tbl-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 8px 3px}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:600;padding:10px 13px;border-bottom:2px solid var(--rule);white-space:nowrap}
+tbody td{padding:11px 13px;border-bottom:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.pick{cursor:pointer;transition:background .14s}
+tbody tr.pick:hover{background:#eae5d9}
+tbody tr.taken{opacity:.3}
+tbody tr.taken td:first-child::after{content:" \2197";color:var(--attr)}
+
+/* ---------- 7. Instancias (papel dentado, torcido) ---------- */
+.cards{display:flex;flex-wrap:wrap;gap:26px 30px;margin:4px 0 24px;padding:8px 0}
+.obj{
+  width:252px;flex:0 0 auto;border-radius:2px;
+  box-shadow:0 16px 30px -14px rgba(0,0,0,.55);
+  transform:rotate(var(--rot,0deg));
+  transition:transform .25s,opacity .45s,filter .45s;
+  animation:lift .45s cubic-bezier(.2,.85,.2,1);
+  /* borde inferior dentado, como boleta cortada del rollo */
+  -webkit-mask:radial-gradient(circle at 5px 0,transparent 0 4.2px,#000 4.7px) 0 100%/10px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat;
+  mask:radial-gradient(circle at 5px 0,transparent 0 4.2px,#000 4.7px) 0 100%/10px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat;
+}
+.obj:nth-child(1){--rot:-1.3deg}
+.obj:nth-child(2){--rot:.9deg}
+.obj:nth-child(3){--rot:-.5deg}
+.obj:nth-child(4){--rot:1.2deg}
+.obj:hover{transform:rotate(0deg) translateY(-3px)}
+.obj.ghost{opacity:.26;filter:grayscale(1)}
+.obj.ghost:hover{transform:rotate(var(--rot,0deg))}
+@keyframes lift{from{opacity:0;transform:translateY(16px) rotate(0) scale(.95)}to{opacity:1;transform:rotate(var(--rot,0deg))}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.obj-head{padding:11px 14px 9px;border-bottom:2px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:center}
+.obj-head u{text-decoration-thickness:1.5px;text-underline-offset:3px} /* subrayado = es un objeto, no una clase */
+.obj-body{padding:12px 14px}
+.fld{display:flex;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:3px 0}
+.fld .k{color:var(--attr)}
+.obj-lines{margin-top:10px;padding-top:9px;border-top:1px dashed var(--rule)}
+.ln{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.obj-do{border-top:2px solid var(--rule);padding:11px 14px 18px;animation:fade .3s ease-out}
+.dobtn{width:100%;border:1px solid var(--mth);background:rgba(15,122,74,.08);color:var(--mth);border-radius:2px;padding:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.dobtn:hover{background:rgba(15,122,74,.18)}
+.dobtn:disabled{opacity:.42;cursor:default}
+.total{margin-top:10px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:600;color:var(--mth);animation:fade .4s ease-out}
+
+/* ---------- 8. Caja de clase (notacion UML) ---------- */
+.clswrap{position:relative;max-width:600px;margin:6px 0 18px}
+.clsbox{max-width:336px;border:1px solid var(--cls);border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--cls) 9%,var(--desk));animation:lift .55s cubic-bezier(.2,.85,.2,1)}
+.cls-name{padding:12px;text-align:center;font-family:Fraunces,serif;font-size:19px;font-weight:600;border-bottom:1px solid var(--cls);background:color-mix(in srgb,var(--cls) 15%,transparent)}
+.cls-sec{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cls-sec:last-child{border-bottom:0}
+.cls-row{font-family:"JetBrains Mono",monospace;font-size:13px;padding:3.5px 0}
+.cls-row .s{color:var(--dim);margin-right:7px} /* visibilidad: - privado, + publico */
+.cls-row.a .n{color:var(--attr-on-dark)}
+.cls-row.m .n{color:var(--mth-on-dark)}
+.cls-row .t{color:var(--dim);font-size:12px}
+
+/* anotacion a mano con flecha, para apuntar a una parte del diagrama */
+.annot{position:absolute;left:352px;top:132px;width:200px;font-family:Caveat,cursive;font-size:21px;line-height:1.2;color:var(--hand);transform:rotate(-1.5deg)}
+.annot svg{position:absolute;left:-54px;top:14px}
+@media (max-width:700px){.annot{position:static;transform:rotate(-1deg);margin-top:14px;width:auto}.annot svg{display:none}}
+
+/* ---------- 9. Terminologia y codigo ---------- */
+.gloss{border-top:1px solid var(--line);margin:6px 0 26px}
+.gl{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);border-bottom:1px solid var(--line);animation:fade .35s ease-out}
+.gl>div{padding:14px 16px 14px 0}
+.gl .did{color:var(--dim);font-size:15.5px;padding-right:26px}
+.gl .name{font-family:Fraunces,serif;font-size:19.5px;font-weight:600}
+.gl .name .en{font-family:Karla,sans-serif;font-size:15px}
+.gl .name small{display:block;font-family:Karla,sans-serif;font-weight:400;color:var(--dim);font-size:15px;margin-top:4px;line-height:1.5}
+@media (max-width:640px){.gl{grid-template-columns:1fr}.gl .did{padding:12px 0 6px;border-bottom:1px dashed var(--line)}.gl .name{padding-top:10px}}
+
+pre.code{margin:0 0 26px;background:var(--desk);border-left:2px solid var(--cls);border-radius:0 3px 3px 0;padding:18px 20px;font-family:"JetBrains Mono",monospace;font-size:12.8px;overflow-x:auto;line-height:1.7;animation:fade .35s ease-out}
+pre.code .kw{color:var(--cls)}
+pre.code .at{color:var(--attr-on-dark)}
+pre.code .me{color:var(--mth-on-dark)}
+pre.code .st{color:var(--amber)}
+pre.code .cm{color:var(--dim)}
+
+/* ---------- 10. Encabezado de leccion ---------- */
+.hero{padding:52px 0 34px}
+.hero .kick{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.hero h1{font-size:clamp(32px,6.6vw,58px);margin:14px 0 18px;font-variation-settings:"opsz" 96}
+.hero p{margin:0;font-size:18.5px;color:var(--dim)}
+.hero .note{margin-top:22px}
+
+/* dos columnas de ancho desigual, usado por el paso 1 */
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start}
+.two>div:last-child{padding-top:26px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.two>div:last-child{padding-top:0}}

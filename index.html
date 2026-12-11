@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POO Visual · Programación orientada a objetos y UML, viéndola</title>
+<meta name="description" content="Curso visual e interactivo de programación orientada a objetos y UML en español. Sin definiciones por adelantado: manipulas objetos reales y los conceptos se nombran después.">
+<link rel="stylesheet" href="css/base.css">
+<style>
+  .portada{padding:60px 0 20px}
+  .portada h1{font-size:clamp(34px,7.4vw,66px);margin:16px 0 20px;font-variation-settings:"opsz" 110;max-width:17ch}
+  .portada .lead{font-size:19.5px;color:var(--dim);max-width:56ch;margin:0 0 18px}
+  .portada .firma{margin-top:26px}
+  .porque{border-top:1px solid var(--line);padding:34px 0 10px}
+  .porque h2{font-size:25px;margin-bottom:12px}
+  .porque p{color:var(--dim);margin:0 0 14px}
+  .mapa{border-top:1px solid var(--line);padding:34px 0 10px}
+  .mapa h2{font-size:25px;margin-bottom:6px}
+  .mapa>.wrap>p{color:var(--dim);margin:0 0 26px}
+  .lista{max-width:66ch}
+</style>
+</head>
+<body>
+
+<header class="portada wrap">
+  <div class="hero kick" style="padding:0">Curso visual · en construcción</div>
+  <h1>Programación orientada a objetos, viéndola</h1>
+  <p class="lead">Nadie te va a definir qué es un objeto. Vas a sacar uno de una tabla, romperlo un poco, y el nombre técnico se lo ponemos al final — cuando ya sepas de qué se trata.</p>
+  <p class="lead">Cada paso agrega además la notación UML que registra ese concepto, así que al terminar sabes leer un diagrama de clases sin haber tenido nunca una clase de UML.</p>
+  <div class="firma hand">para los que necesitamos ver algo antes de entenderlo ↓</div>
+</header>
+
+<section class="porque">
+  <div class="wrap col">
+    <h2>Por qué está hecho así</h2>
+    <p>La forma habitual de enseñar esto es al revés: primero la definición abstracta, después un ejemplo que nadie programaría nunca — un <code>Perro</code> que hereda de <code>Animal</code>. Así la herencia parece un adorno, porque en ese ejemplo lo es.</p>
+    <p>Aquí el ejemplo es uno solo y atraviesa todo el curso: <b>una boleta de farmacia</b>. Tiene líneas de detalle que no existen sin ella, un cliente que sí existe sin ella, y tres formas distintas de pagarse. Cada concepto cae en su lugar porque hace falta, no porque toque explicarlo.</p>
+  </div>
+</section>
+
+<section class="mapa">
+  <div class="wrap">
+    <h2>Los pasos</h2>
+    <p class="col">Trece en total, en dos bloques. El primero responde <i>qué es</i>; el segundo, <i>si está bien hecho</i>.</p>
+    <div class="lista">
+      <div class="blk">Bloque 1 · Qué es</div>
+      <ol class="steps">
+        <li class="listo" data-paso-item="1"><a href="paso-01/">De una tabla a un objeto</a> — clase, instancia, atributo, método</li>
+        <li class="pend">Encapsulamiento <span class="en">(encapsulation)</span> — el total mentiroso</li>
+        <li class="pend">Del lenguaje natural al diagrama — sustantivos y verbos</li>
+        <li class="pend">Asociación y multiplicidad <span class="en">(association, multiplicity)</span></li>
+        <li class="pend">Agregación y composición <span class="en">(aggregation, composition)</span></li>
+        <li class="pend">Herencia <span class="en">(inheritance)</span> — la jerarquía de clases</li>
+        <li class="pend">Polimorfismo <span class="en">(polymorphism)</span> — tres formas de pagar</li>
+        <li class="pend">Abstracción: clase abstracta e interfaz <span class="en">(abstract class, interface)</span></li>
+        <li class="pend">Diagrama de secuencia <span class="en">(sequence diagram)</span> — los mensajes en el tiempo</li>
+        <li class="pend">El diagrama completo, armado por ti</li>
+      </ol>
+      <div class="blk">Bloque 2 · Si está bien hecho</div>
+      <ol class="steps b2">
+        <li class="pend">Cohesión <span class="en">(cohesion)</span> — por qué se busca alta</li>
+        <li class="pend">Acoplamiento <span class="en">(coupling)</span> — por qué se busca bajo</li>
+        <li class="pend">SOLID — los cinco principios, uno por paso</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="border-top:1px solid var(--line);padding:26px 0 60px;color:var(--dim);font-size:14.5px">
+  Material de estudio en castellano. El código está abierto: cualquier error que encuentres es un error mío.
+</footer>
+
+<script src="js/chrome.js"></script>
+</body>
+</html>
