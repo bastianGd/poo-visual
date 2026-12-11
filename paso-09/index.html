@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 9 · Diagrama de secuencia — POO Visual</title>
+<meta name="description" content="El diagrama de clases dice qué existe, pero no en qué orden pasan las cosas. Arma mensaje por mensaje lo que ocurre cuando el cajero aprieta cobrar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 9 · Diagrama de secuencia">
+<meta property="og:description" content="El diagrama de clases dice qué existe, no en qué orden pasa. Arma mensaje por mensaje lo que ocurre al apretar cobrar.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-09/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=10">
+<style>
+  .marco{overflow-x:auto;border:1px solid var(--line);border-radius:4px;
+    background:var(--desk);padding:14px 10px;margin:10px 0 16px}
+  .marco svg{display:block;min-width:700px;width:100%;height:auto}
+  .cabeza{fill:color-mix(in srgb,var(--cls) 14%,var(--desk));stroke:var(--cls);stroke-width:1.2}
+  .cabeza-txt{fill:var(--text);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600}
+  .vida{stroke:var(--dim);stroke-width:1;stroke-dasharray:5 5}
+  .activa{fill:color-mix(in srgb,var(--cls) 26%,var(--desk));stroke:var(--cls);stroke-width:1}
+  .msj{stroke:var(--text);stroke-width:1.5;fill:none}
+  .msj.ret{stroke:var(--dim);stroke-dasharray:6 4;stroke-width:1.3}
+  .msj.crea{stroke:var(--mth-on-dark);stroke-dasharray:6 4}
+  .punta{fill:var(--text)}
+  .punta-crea{fill:none;stroke:var(--mth-on-dark);stroke-width:1.5}
+  .punta-ret{fill:none;stroke:var(--dim);stroke-width:1.3}
+  .etq{fill:var(--text);font-family:"JetBrains Mono",monospace;font-size:11.5px}
+  .etq.suave{fill:var(--dim)}
+  .etq.crea{fill:var(--mth-on-dark)}
+  .frag{fill:none;stroke:var(--amber);stroke-width:1.2}
+  .frag-tab{fill:color-mix(in srgb,var(--amber) 20%,var(--desk));stroke:var(--amber);stroke-width:1}
+  .frag-txt{fill:var(--amber);font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600}
+  .frag-cond{fill:var(--amber);font-family:"JetBrains Mono",monospace;font-size:10.5px}
+
+  .opciones{display:grid;gap:10px;margin:10px 0 0;max-width:640px}
+  .opcion{border:1px solid var(--line);background:transparent;border-radius:5px;
+    padding:11px 14px;text-align:left;font-size:14.5px;line-height:1.45;transition:border-color .15s}
+  .opcion:hover{border-color:var(--dim)}
+  .opcion code{color:var(--cls)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  .pista-scroll{font-family:Caveat,cursive;font-size:18px;color:var(--hand);margin:-8px 0 14px}
+  @media (min-width:860px){.pista-scroll{display:none}}
+</style>
+</head>
+<body data-paso="9">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 9 de 13</div>
+  <h1>Diagrama<br>de secuencia</h1>
+  <p class="col">Todo lo que llevas dibujado dice <b>qué existe</b>. Nada de eso dice en qué orden pasan las cosas, ni quién le habla a quién. Para eso hay otro diagrama, y es el que más se usa después del de clases.</p>
+  <div class="note hand">el tiempo corre hacia abajo ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>El cajero aprieta cobrar</h2>
+    <p class="col">Arriba están los participantes, cada uno con una línea vertical punteada que baja: esa es su <b>línea de vida</b>. El tiempo corre hacia abajo, y cada flecha es un mensaje de alguien a alguien.</p>
+    <p class="col">Arma la secuencia eligiendo qué pasa en cada momento. Si te equivocas, te digo por qué no.</p>
+
+    <div class="marco"><svg id="svg" viewBox="0 0 720 470" role="img" aria-label="Diagrama de secuencia de una venta"></svg></div>
+    <div class="pista-scroll">↔ el diagrama se arrastra hacia el lado</div>
+
+    <div class="contador" id="contador"></div>
+    <h3 id="pregunta" style="font-size:17px;margin-bottom:4px"></h3>
+    <div class="opciones" id="opciones"></div>
+    <div id="aviso"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Lo que este diagrama te muestra y el otro no</h2>
+    <p class="col">Mira la secuencia completa y fíjate en tres cosas que un diagrama de clases <b>no puede</b> decirte:</p>
+    <p class="col"><b>El orden.</b> Que la boleta se crea antes de agregarle líneas parece obvio, pero es información que no está en ninguna caja. Nada en el diagrama de clases impide pedirle el total a una boleta que todavía no tiene líneas.</p>
+    <p class="col"><b>Quién habla con quién.</b> La <code>Boleta</code> nunca le habla a la <code>Impresora</code>. Eso es una decisión de diseño deliberada, y acá se ve de un vistazo: si esa flecha existiera, cambiar de impresora obligaría a tocar la clase <code>Boleta</code>.</p>
+    <p class="col"><b>Lo que se repite.</b> El rectángulo <code>loop</code> dice que ese mensaje ocurre una vez por producto. En el diagrama de clases, la multiplicidad <code>1..*</code> decía que hay muchas líneas; acá se ve <i>cuándo</i> aparecen.</p>
+    <p class="col">Por eso los dos diagramas no compiten: uno es <b>estructural</b> y el otro es <b>de comportamiento</b>. El primero es la foto, el segundo es la película.</p>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Seis términos, todos de notación — este paso es casi puro vocabulario visual.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+    <pre class="code" id="codigo" style="margin-top:22px"></pre>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=10"></script>
+<script src="paso.js?v=10"></script>
+</body>
+</html>
