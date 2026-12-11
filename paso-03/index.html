@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 3 · Del lenguaje natural al diagrama — POO Visual</title>
+<meta name="description" content="Subraya los sustantivos y los verbos de una frase en castellano y mira aparecer el diagrama de clases. La técnica real de análisis orientado a objetos, hecha a mano.">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* ---- el párrafo de origen ---- */
+  .fuente{background:var(--desk);border-left:2px solid var(--line);
+    padding:26px 28px;margin:4px 0 20px;border-radius:0 4px 4px 0;
+    font-size:clamp(18px,2.4vw,21px);line-height:2.05;max-width:62ch}
+  .tok{cursor:pointer;border-radius:3px;padding:2px 3px;margin:0 -1px;
+    border-bottom:1.5px dotted #4a5262;transition:background .15s,color .15s}
+  .tok:hover{background:rgba(255,179,71,.14);border-bottom-color:var(--amber)}
+  .tok.hecho{cursor:default;border-bottom:0}
+  .tok.hecho:hover{background:none}
+  .tok.marc-s{background:color-mix(in srgb,var(--attr-on-dark) 20%,transparent);color:var(--attr-on-dark);font-weight:600}
+  .tok.marc-v{background:color-mix(in srgb,var(--mth-on-dark) 20%,transparent);color:var(--mth-on-dark);font-weight:600}
+  .tok.pista{animation:pista 1s ease-in-out 3}
+  @keyframes pista{0%,100%{background:none}50%{background:rgba(255,179,71,.3)}}
+  .tok.nope{animation:nope .32s}
+  @keyframes nope{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  /* ---- bandeja ---- */
+  .bandeja{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 16px;min-height:38px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    border-radius:999px;padding:5px 7px 5px 13px;font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;background:var(--desk);animation:fade .3s ease-out}
+  .chip.s{border-color:color-mix(in srgb,var(--attr-on-dark) 45%,var(--line));color:var(--attr-on-dark)}
+  .chip.v{border-color:color-mix(in srgb,var(--mth-on-dark) 45%,var(--line));color:var(--mth-on-dark)}
+  .chip .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:999px;padding:2px 9px;font-size:11px;font-family:"JetBrains Mono",monospace}
+  .chip .op:hover{border-color:var(--text);color:var(--text)}
+  .chip .ya{font-size:11px;color:var(--dim);padding-right:6px}
+  .chip .ya.clase{color:var(--cls)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:0 0 16px;max-width:58ch;animation:fade .3s ease-out}
+  .aviso b{color:var(--text)}
+
+  /* ---- rejilla de cajas ---- */
+  .diag{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:6px 0 10px}
+  .diag .clsbox{max-width:260px;flex:0 0 auto}
+  .sueltas{font-family:Caveat,cursive;font-size:20px;color:var(--hand);
+    transform:rotate(-.8deg);transform-origin:left;margin-top:4px}
+</style>
+</head>
+<body data-paso="3">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 3 de 10</div>
+  <h1>Del lenguaje natural<br>al diagrama</h1>
+  <p class="col">Hasta aquí te di la clase <code>Boleta</code> ya hecha. Pero en el trabajo real nadie te la entrega: te entregan a alguien explicándote cómo funciona su negocio, en castellano. Esto es cómo se pasa de una cosa a la otra.</p>
+  <div class="note hand">no es una metáfora: es la técnica, tal cual ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Lo que te contó el cliente</h2>
+    <p class="col">Cuatro frases. Es todo lo que tienes, y es más de lo que se consigue en muchas reuniones.</p>
+
+    <div class="fuente" id="fuente"></div>
+
+    <div class="contador" id="contador"></div>
+    <p class="col" id="instr">Marca <b style="color:var(--attr-on-dark)">los sustantivos</b>. Son las cosas de las que habla: lo que se puede nombrar y señalar.</p>
+    <div class="bandeja" id="bandeja"></div>
+    <button class="go" id="pista" style="font-size:14px;padding:8px 14px">¿Cuáles me faltan?</button>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>No todo sustantivo es una clase</h2>
+    <p class="col">Aquí está el filtro que separa a quien sabe modelar de quien solo subraya palabras. De los sustantivos que marcaste, unos van a ser <b>clases</b> y otros van a ser <b>atributos dentro de esas clases</b>.</p>
+    <p class="col">La pregunta que decide es siempre la misma: <i>¿esto tiene vida propia, o es apenas un valor de otra cosa?</i> Un producto existe aunque no lo compre nadie. Una fecha, en cambio, no existe sola: es la fecha <b>de</b> algo.</p>
+    <div class="contador" id="contador2"></div>
+    <div class="bandeja" id="bandeja2"></div>
+    <div id="avisos2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Ahora los verbos</h2>
+    <p class="col">Mismo texto, otra pasada. Marca <b style="color:var(--mth-on-dark)">los verbos</b>: lo que pasa, lo que alguien hace.</p>
+    <p class="col">Y presta atención al resultado, porque te va a sorprender: <b>la mayoría de los verbos de una descripción no son métodos.</b></p>
+    <div class="contador" id="contador3"></div>
+    <div class="bandeja" id="bandeja3"></div>
+    <div id="avisos3"></div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Esto lo armaste tú</h2>
+    <p class="col">Cuatro cajas, con sus atributos adentro y un solo método. No lo dibujé yo: salió de las palabras que marcaste en un párrafo escrito en castellano.</p>
+    <div class="diag" id="diag"></div>
+    <div class="sueltas">las cajas quedan sueltas por ahora. unirlas con líneas es el paso 4 ↓</div>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Lo que acabas de hacer tiene nombre, autor y más de treinta años de uso.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>
