@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 4 · Asociación y multiplicidad — POO Visual</title>
+<meta name="description" content="Une las cajas con líneas y dile a cada extremo cuántos son. La multiplicidad es lo que decide si en tu código va un campo simple o una lista.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 4 · Asociación y multiplicidad">
+<meta property="og:description" content="Une las cajas con líneas y dile a cada extremo cuántos son. La multiplicidad es lo que decide si en tu código va un campo simple o una lista.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-04/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* ---- lienzo con las cajas y las líneas ---- */
+  .lienzo{position:relative;margin:10px 0 18px}
+  .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .cajas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:30px 72px;align-items:flex-start}
+  .lienzo .clsbox{background:var(--desk);max-width:232px;flex:0 0 auto;animation:none;
+    cursor:pointer;transition:border-color .15s,transform .15s}
+  .lienzo .clsbox:hover{transform:translateY(-2px)}
+  .lienzo .clsbox.sel{border-color:var(--amber);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 35%,transparent)}
+  .lienzo .clsbox.nope{animation:nope .32s}
+  @keyframes nope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .linea-svg{stroke:var(--cls);stroke-width:1.6;fill:none}
+  .mult-svg{fill:var(--amber);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600}
+
+  /* ---- filas de multiplicidad ---- */
+  .rel{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 0;
+    border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+    font-family:"JetBrains Mono",monospace;font-size:13px;animation:fade .3s ease-out}
+  .rel .par{min-width:188px;color:var(--text)}
+  .rel .par i{color:var(--dim);font-style:normal}
+  .rel .fijo{color:var(--amber)}
+  .rel .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:4px 10px;font-size:12px;font-family:"JetBrains Mono",monospace}
+  .rel .op:hover{border-color:var(--text);color:var(--text)}
+  .rel .listo{color:var(--mth-on-dark)}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:60ch;animation:fade .3s ease-out}
+  .aviso b{color:var(--text)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .hand{margin:14px 0}
+
+  /* ---- tabla de Access para el puente final ---- */
+  .access{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;
+    max-width:560px;margin:14px 0 6px}
+  .access .lado{border:1px solid var(--line);border-radius:4px;padding:11px 13px;
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--desk)}
+  .access .lado b{color:var(--attr-on-dark);font-weight:600}
+  .access .flecha{color:var(--amber);font-family:"JetBrains Mono",monospace;font-size:12px;text-align:center}
+</style>
+</head>
+<body data-paso="4">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 4 de 13</div>
+  <h1>Asociación<br>y multiplicidad</h1>
+  <p class="col">Terminaste el paso 3 con cuatro cajas sueltas. Una caja sola describe una cosa; lo que describe un sistema son las líneas entre ellas — y sobre todo los números que van en las puntas.</p>
+  <div class="note hand">esos numeritos deciden tu código, no son decoración ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Unir lo que va unido</h2>
+    <p class="col">Aprieta una caja y después otra para unirlas. Hay tres uniones que tienen sentido y ninguna es arbitraria: cada una es algo que la descripción del paso 3 decía con todas sus letras.</p>
+
+    <div class="lienzo" id="lienzo">
+      <svg id="lineas" aria-hidden="true"></svg>
+      <div class="cajas" id="cajas"></div>
+    </div>
+
+    <div class="contador" id="contador"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Una línea sola no dice nada</h2>
+    <p class="col">"Boleta se relaciona con Línea". Ya. ¿Una línea o muchas? ¿Puede una boleta no tener ninguna? Mientras no respondas eso, el diagrama no sirve para escribir una sola línea de código.</p>
+    <p class="col">Pon cuántos van en cada extremo marcado. El otro extremo te lo dejo puesto.</p>
+    <div class="contador" id="contador2"></div>
+    <div id="rels"></div>
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Lo que acabas de escribir es código</h2>
+    <p class="col">Cada número que pusiste es un campo distinto en la clase. No es una equivalencia aproximada: es literal, y es automática.</p>
+    <pre class="code" id="codigo"></pre>
+    <p class="col">Equivocarte aquí no da error de compilación. Da algo peor: un sistema que no puede representar la realidad. Si pones <code>1</code> donde iban muchos, la boleta solo podrá guardar un producto y nadie va a entender por qué.</p>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Esto ya lo sabías, con otro nombre</h2>
+    <p class="col">Si trabajaste con bases de datos, la multiplicidad no es nueva. Es la <b>relación uno a varios</b> de toda la vida, dibujada de otra manera.</p>
+    <div class="access">
+      <div class="lado">Tabla <b>Boletas</b><br>numero · fecha · cliente</div>
+      <div class="flecha">1 ──→ ∞</div>
+      <div class="lado">Tabla <b>Detalle</b><br>boleta · producto · cantidad</div>
+    </div>
+    <p class="col">La diferencia es de dirección. En la base de datos, el <b>Detalle</b> guarda el número de la boleta a la que pertenece: el hijo apunta al padre. En objetos es al revés — la <code>Boleta</code> tiene adentro su <code>List&lt;Linea&gt;</code>: el padre contiene a los hijos.</p>
+    <p class="col">Por eso en una tabla necesitas una consulta para juntar las dos cosas, y en un objeto no: las líneas ya vienen dentro de la boleta. Es exactamente lo que viste en el paso 1 cuando la fila se despegó de la tabla.</p>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cuatro términos, y una notación que vas a ver en todos los diagramas que te crucen.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>

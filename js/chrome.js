@@ -19,7 +19,7 @@
     { n: 1,  slug: "paso-01", titulo: "De una tabla a un objeto",                 listo: true  },
     { n: 2,  slug: "paso-02", titulo: "Encapsulamiento: el total mentiroso",      listo: true  },
     { n: 3,  slug: "paso-03", titulo: "Del lenguaje natural al diagrama",         listo: true  },
-    { n: 4,  slug: "paso-04", titulo: "Asociación y multiplicidad",               listo: false },
+    { n: 4,  slug: "paso-04", titulo: "Asociación y multiplicidad",               listo: true  },
     { n: 5,  slug: "paso-05", titulo: "Agregación y composición",                 listo: false },
     { n: 6,  slug: "paso-06", titulo: "Herencia: la jerarquía de clases",                     listo: false },
     { n: 7,  slug: "paso-07", titulo: "Polimorfismo: tres formas de pagar",       listo: false },
