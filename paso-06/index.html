@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 6 · Herencia y jerarquía — POO Visual</title>
+<meta name="description" content="Tres clases que repiten los mismos cuatro atributos. Saca lo común a una clase de arriba y descubre para qué sirve la herencia — y cuándo no se debe usar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 6 · Herencia y jerarquía">
+<meta property="og:description" content="Tres clases que repiten lo mismo. Saca lo común arriba y descubre para qué sirve la herencia, y cuándo no se debe usar.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-06/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=7">
+<style>
+  .lienzo{position:relative;margin:10px 0 16px}
+  .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .fila{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:22px 30px;align-items:flex-start}
+  .fila.arriba{margin-bottom:60px}
+  .lienzo .clsbox{background:var(--desk);max-width:238px;flex:0 0 auto;animation:none}
+  .cls-row.comun{cursor:pointer;border-radius:2px;margin:0 -5px;padding-left:5px;padding-right:5px}
+  .cls-row.comun:hover{background:color-mix(in srgb,var(--amber) 14%,transparent)}
+  .cls-row.marcada{background:color-mix(in srgb,var(--amber) 22%,transparent)}
+  .cls-row.propia .n{color:var(--amber)}
+  .herencia{stroke:var(--cls);stroke-width:1.6;fill:none}
+  .triangulo{fill:var(--desk);stroke:var(--cls);stroke-width:1.6}
+
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+
+  /* prueba del es-un */
+  .prueba{border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+    padding:13px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;animation:fade .3s ease-out}
+  .prueba .frase{min-width:260px;flex:1;font-size:15.5px}
+  .prueba .frase code{color:var(--cls)}
+  .prueba .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:5px 16px;font-size:13.5px}
+  .prueba .op:hover{border-color:var(--text);color:var(--text)}
+  .prueba .veredicto{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .prueba .veredicto.si{color:var(--mth-on-dark)}
+  .prueba .veredicto.no{color:#c0362c}
+</style>
+</head>
+<body data-paso="6">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 6 de 13</div>
+  <h1>Herencia<br>y jerarquía</h1>
+  <p class="col">Ningún perro va a heredar de ningún animal en esta lección. Una farmacia emite boletas, facturas y notas de crédito, y las tres se parecen demasiado como para escribirlas tres veces.</p>
+  <div class="note hand">la herencia aparece cuando duele repetir, no porque toque ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Tres clases, y algo que incomoda</h2>
+    <p class="col">Mira las tres cajas y busca lo que está escrito más de una vez. Aprieta cada atributo repetido: se va a marcar en las tres a la vez, que es justo el punto.</p>
+
+    <div class="lienzo" id="lienzo">
+      <svg id="svg" aria-hidden="true"></svg>
+      <div class="fila arriba" id="filaArriba"></div>
+      <div class="fila" id="filaAbajo"></div>
+    </div>
+
+    <div class="contador" id="contador"></div>
+    <div id="aviso1"></div>
+    <button class="go" id="extraer" hidden>Sacar lo repetido a una clase de arriba</button>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Lo repetido subió, y lo demás quedó</h2>
+    <p class="col">Los cuatro atributos ahora viven en un solo lugar. Las tres clases de abajo los siguen teniendo — pero no los declaran: los <b>heredan</b>. Si mañana hay que agregarle el vendedor a todos los documentos, se agrega una vez.</p>
+    <p class="col">Fíjate en el símbolo nuevo: los atributos de arriba quedaron con <code>#</code>, no con <code>–</code>. Es el tercer nivel de visibilidad del paso 2, y existe precisamente para esto: privado para el mundo, accesible para quienes heredan.</p>
+    <p class="col">Y ahora mira lo que quedó en cada caja de abajo, en ámbar. Eso es lo único que las distingue de verdad.</p>
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>La caja vacía</h2>
+    <p class="col"><code>Boleta</code> no agregó ni un solo atributo. Quedó idéntica a su clase padre. Entonces la pregunta legítima: <b>¿para qué existe?</b></p>
+    <p class="col">Si la herencia fuera solo para compartir datos, <code>Boleta</code> sobraría y bastaría con marcar el tipo en un campo. Existe porque una boleta y una factura <b>se comportan</b> distinto: se numeran en series distintas, se declaran distinto y se anulan distinto. Esa diferencia todavía no está escrita en ninguna parte.</p>
+    <p class="col">Ese es exactamente el contenido del paso 7, y es donde la herencia deja de ser un ahorro de tecleo y empieza a servir para algo.</p>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Cuándo no se debe heredar</h2>
+    <p class="col">Aquí está el error que más daño hace: heredar para reutilizar código, cuando la relación no es de verdad. La prueba es una sola pregunta, y hay que poder responderla en voz alta sin que suene raro: <b>¿esto <i>es un</i> aquello?</b></p>
+    <div id="pruebas"></div>
+    <div id="aviso4"></div>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cinco términos y una notación que no se parece a ninguna de las anteriores.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+    <pre class="code" id="codigo" style="margin-top:22px"></pre>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=7"></script>
+<script src="paso.js?v=7"></script>
+</body>
+</html>
