@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 7;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 8;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es
@@ -30,7 +30,7 @@
     { n: 4,  slug: "paso-04", titulo: "Asociación y multiplicidad",               listo: true  },
     { n: 5,  slug: "paso-05", titulo: "Agregación y composición",                 listo: true  },
     { n: 6,  slug: "paso-06", titulo: "Herencia: la jerarquía de clases",         listo: true  },
-    { n: 7,  slug: "paso-07", titulo: "Polimorfismo: el cierre de caja",       listo: false },
+    { n: 7,  slug: "paso-07", titulo: "Polimorfismo: el cierre de caja",       listo: true  },
     { n: 8,  slug: "paso-08", titulo: "Clase abstracta e interfaz",               listo: false },
     { n: 9,  slug: "paso-09", titulo: "Diagrama de secuencia: los mensajes en el tiempo", listo: false },
     { n: 10, slug: "paso-10", titulo: "El diagrama completo",                     listo: false },

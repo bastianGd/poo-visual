@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 7 · Polimorfismo: el cierre de caja — POO Visual</title>
+<meta name="description" content="Suma el día en una farmacia. Con una cadena de if, el documento nuevo no suma y nadie se entera. Con polimorfismo, el bucle no se toca nunca más.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 7 · Polimorfismo: el cierre de caja">
+<meta property="og:description" content="Con una cadena de if, el documento nuevo no suma y nadie se entera. Con polimorfismo, el bucle no se toca nunca más.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-07/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=8">
+<style>
+  /* ---- documentos del dia ---- */
+  .docs{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 18px}
+  .doc{width:168px;flex:0 0 auto;animation:lift .4s cubic-bezier(.2,.85,.2,1);
+    transform:rotate(var(--rot,0deg))}
+  .doc:nth-child(3n+1){--rot:-1deg}.doc:nth-child(3n+2){--rot:.8deg}.doc:nth-child(3n){--rot:-.4deg}
+  .doc .obj-head{font-size:11px;padding:8px 10px 7px}
+  .doc .obj-body{padding:10px}
+  .doc .monto{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;
+    text-align:right;color:var(--ink)}
+  .doc .tipo{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink2)}
+  .doc.nueva{box-shadow:0 0 0 2px var(--amber),0 16px 30px -14px rgba(0,0,0,.55)}
+  .doc .nota{font-family:"JetBrains Mono",monospace;font-size:10px;color:#c0362c;margin-top:5px}
+
+  /* ---- caja registradora ---- */
+  .caja{border:1px solid var(--line);border-radius:4px;background:var(--desk);
+    padding:16px 18px;max-width:430px;margin:12px 0 4px;animation:fade .35s ease-out}
+  .caja h3{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:12px}
+  .caja .cifra{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:600;
+    letter-spacing:-.01em}
+  .caja .cifra.bien{color:var(--mth-on-dark)}
+  .caja .cifra.mal{color:#c0362c}
+  .caja .pie{font-size:13.5px;color:var(--dim);margin-top:9px}
+  .caja .pie b{color:var(--text)}
+  .caja .pie .rojo{color:#c0362c;font-weight:600}
+  .caja .desglose{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--dim);
+    margin-top:11px;padding-top:10px;border-top:1px solid var(--line);line-height:1.8}
+  .caja .desglose .fuera{color:#c0362c}
+  .caja .desglose .resta{color:var(--amber)}
+
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  pre.code{margin:14px 0}
+  .cls-row.abstracto .n{font-style:italic}
+</style>
+</head>
+<body data-paso="7">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 7 de 13</div>
+  <h1>El cierre<br>de caja</h1>
+  <p class="col">En el paso 6, <code>Boleta</code> quedó sin un solo atributo propio y dejamos la pregunta abierta: para qué existe. La respuesta es esta lección, y empieza con la pregunta más aburrida de una farmacia — cuánto se vendió hoy.</p>
+  <div class="note hand">el remate es un bucle de dos líneas que nunca más se toca ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Los documentos del día</h2>
+    <p class="col">Cinco documentos emitidos hoy: tres boletas, una factura y una nota de crédito que anula una venta devuelta. Para cerrar la caja hay que sumarlos — ojo con la nota de crédito, que <b>resta</b>.</p>
+
+    <div class="docs" id="docs"></div>
+
+    <p class="col">La forma obvia de sumarlos es preguntarle a cada documento de qué tipo es:</p>
+    <pre class="code" id="codigoIf"></pre>
+    <div id="caja1"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Llega un tipo nuevo</h2>
+    <p class="col">La farmacia empieza a emitir <b>boletas exentas</b>, para los productos sin IVA. Es un documento tributario más y hereda de la misma clase padre, así que entra a la lista del día sin que nadie toque nada.</p>
+    <button class="go" id="emitirExenta">Emitir una boleta exenta de $5.200</button>
+    <div id="caja2"></div>
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Que cada uno responda por sí mismo</h2>
+    <p class="col">El problema no es el documento nuevo: es que <b>el que suma tiene que conocer de antemano todos los tipos que existen</b>. Cada vez que aparezca uno, hay que acordarse de volver a ese bucle.</p>
+    <p class="col">Demos vuelta la responsabilidad. En vez de que la caja pregunte qué eres, que cada documento sepa cuánto aporta al cierre.</p>
+    <button class="go" id="invertir">Que cada documento declare su aporte</button>
+    <div id="caja3"></div>
+    <pre class="code" id="codigoPoli" hidden></pre>
+    <div id="aviso3"></div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>La prueba de fuego</h2>
+    <p class="col">Ahora el escenario que rompe cualquier cadena de <code>if</code>: una <b>guía de despacho</b>. Es un documento tributario, se emite, se numera, tiene líneas — pero <b>no es una venta</b>, así que aporta cero al cierre.</p>
+    <button class="go" id="emitirGuia">Emitir una guía de despacho de $22.000</button>
+    <div id="caja4"></div>
+    <div id="aviso4"></div>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Dónde quedó el <code>if</code></h2>
+    <p class="col">El polimorfismo no hace desaparecer la decisión: la <b>muda</b>. Alguien, en algún lugar, sigue teniendo que decidir qué clase crear cuando llega un documento. La diferencia es que ahora esa decisión está en <b>un</b> lugar — el momento de construir — en vez de repetida en cada bucle que recorra documentos.</p>
+    <p class="col">Si tienes el mismo <code>switch</code> por el tipo en cinco partes del sistema, no te falta un <code>switch</code> mejor: te falta polimorfismo.</p>
+    <p class="col">Y en el diagrama aparece una notación nueva, discreta pero importante:</p>
+    <div id="diagrama"></div>
+  </section>
+
+  <section class="beat" id="b6" hidden>
+    <div class="bnum">6</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cinco términos, y uno de ellos es el que explica por qué esto funciona.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+    <pre class="code" id="codigoClases" style="margin-top:22px"></pre>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=8"></script>
+<script src="paso.js?v=8"></script>
+</body>
+</html>
