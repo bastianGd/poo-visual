@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 8 · Clase abstracta e interfaz — POO Visual</title>
+<meta name="description" content="Llega una impresora nueva y hay que imprimir cosas que no se parecen en nada. Pruebas tres soluciones con herencia, las tres fallan, y ahí aparece la interfaz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 8 · Clase abstracta e interfaz">
+<meta property="og:description" content="Hay que imprimir cosas que no se parecen en nada. Pruebas tres soluciones con herencia, las tres fallan, y ahí aparece la interfaz.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-08/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=9">
+<style>
+  .lienzo{position:relative;margin:12px 0 16px;min-height:120px}
+  .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .nivel{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:20px 34px;align-items:flex-start}
+  /* corredor ancho en la fila del medio: por ahi baja la linea que salta un nivel */
+  #nivelMedio{gap:20px 86px}
+  .nivel + .nivel{margin-top:56px}
+  .lienzo .clsbox{background:var(--desk);max-width:228px;flex:0 0 auto;animation:none;
+    transition:opacity .4s,filter .4s}
+  .lienzo .clsbox.apagada{opacity:.3;filter:grayscale(1)}
+  .lienzo .clsbox.mala{border-color:#c0362c}
+  .lienzo .clsbox.mala .cls-name{border-bottom-color:#c0362c;background:rgba(192,54,44,.14)}
+  .estereotipo{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+    color:var(--dim);font-weight:400;letter-spacing:.04em;margin-bottom:2px}
+  .cls-name.abstracta{font-style:italic}
+  .cls-row.repe{color:#c0362c}
+  .cls-row.repe .n{color:#c0362c}
+  .generaliza{stroke:var(--cls);stroke-width:1.6;fill:none}
+  .realiza{stroke:var(--mth-on-dark);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+  .tri-gen{fill:var(--desk);stroke:var(--cls);stroke-width:1.6}
+  .tri-real{fill:var(--desk);stroke:var(--mth-on-dark);stroke-width:1.6}
+
+  .intentos{margin:6px 0 0}
+  .intento{border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+    padding:13px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .intento .frase{min-width:290px;flex:1;font-size:15.5px}
+  .intento .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:5px 14px;font-size:13.5px}
+  .intento .op:hover{border-color:var(--text);color:var(--text)}
+  .intento .fallo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#c0362c}
+
+  .clasif{display:flex;flex-wrap:wrap;gap:11px;align-items:center;padding:12px 0;
+    border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);animation:fade .3s ease-out}
+  .clasif .frase{min-width:300px;flex:1;font-size:15.5px}
+  .clasif .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:5px 12px;font-size:12.5px;font-family:"JetBrains Mono",monospace}
+  .clasif .op:hover{border-color:var(--text);color:var(--text)}
+  .clasif .listo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mth-on-dark)}
+
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+</style>
+</head>
+<body data-paso="8">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 8 de 13</div>
+  <h1>Clase abstracta<br>e interfaz</h1>
+  <p class="col">La farmacia compró una impresora térmica. Hay que poder imprimir las boletas, las facturas… y también el informe diario de cierre, que no es un documento tributario ni se le parece.</p>
+  <div class="note hand">tres intentos con herencia, y los tres fallan ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Un requisito que cruza la jerarquía</h2>
+    <p class="col">A la izquierda, la jerarquía que armaste en el paso 6. A la derecha, el <code>InformeDiario</code>: un papel que la caja imprime al terminar el día, sin número tributario, sin cliente y sin líneas. No desciende de nada.</p>
+    <p class="col">Las dos cosas tienen que imprimirse. <b>¿Dónde va <code>Imprimir()</code>?</b> Prueba las tres salidas obvias.</p>
+
+    <div class="lienzo" id="lienzo">
+      <svg id="svg" aria-hidden="true"></svg>
+      <div class="nivel" id="nivelInterfaces"></div>
+      <div class="nivel" id="nivelMedio"></div>
+      <div class="nivel" id="nivelHijas"></div>
+    </div>
+
+    <div class="intentos" id="intentos"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Lo que faltaba no era una clase</h2>
+    <p class="col">Los tres intentos fallan por lo mismo: estábamos buscando dónde <b>colgar</b> el método dentro de un árbol, cuando lo que comparten estas cosas no es un origen común — es una <b>capacidad</b>. Saber imprimirse no las hace parientes.</p>
+    <p class="col">Para eso existe otra herramienta: un contrato que cualquier clase puede firmar, sin importar de dónde venga.</p>
+    <button class="go" id="crearInterfaz">Declarar la capacidad por separado</button>
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Y se pueden firmar varias</h2>
+    <p class="col">Aquí está la diferencia que de verdad importa en el día a día. <b>Una clase hereda de una sola clase</b> — eso es un límite del lenguaje, no una recomendación. Pero puede implementar <b>todas las interfaces que necesite</b>.</p>
+    <p class="col">Una factura se puede anular. El informe diario no, y la guía de despacho tampoco. Esa capacidad vuelve a cruzar la jerarquía por otro lado.</p>
+    <button class="go" id="crearAnulable">Agregar la capacidad de anularse</button>
+    <div id="aviso3"></div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Cuál usar, en una pregunta</h2>
+    <p class="col">La regla práctica, y es corta: <b>si es un «es un», va clase; si es un «sabe hacer», va interfaz</b>. La clase abstracta comparte estado y código entre cosas que son lo mismo. La interfaz declara una capacidad entre cosas que pueden no parecerse en nada.</p>
+    <p class="col">Clasifica estas cuatro.</p>
+    <div class="contador" id="contador4"></div>
+    <div id="clasif"></div>
+    <div id="aviso4"></div>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cinco términos y dos notaciones nuevas que se parecen peligrosamente entre sí.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+    <pre class="code" id="codigo" style="margin-top:22px"></pre>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=9"></script>
+<script src="paso.js?v=9"></script>
+</body>
+</html>
