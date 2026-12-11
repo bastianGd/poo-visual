@@ -17,18 +17,18 @@
   var PASOS = [
     // Bloque 1 · Que es
     { n: 1,  slug: "paso-01", titulo: "De una tabla a un objeto",                 listo: true  },
-    { n: 2,  slug: "paso-02", titulo: "Encapsulamiento: el total mentiroso",      listo: false },
+    { n: 2,  slug: "paso-02", titulo: "Encapsulamiento: el total mentiroso",      listo: true  },
     { n: 3,  slug: "paso-03", titulo: "Del lenguaje natural al diagrama",         listo: false },
-    { n: 4,  slug: "paso-04", titulo: "Asociacion y multiplicidad",               listo: false },
-    { n: 5,  slug: "paso-05", titulo: "Agregacion y composicion",                 listo: false },
-    { n: 6,  slug: "paso-06", titulo: "Herencia y jerarquia",                     listo: false },
+    { n: 4,  slug: "paso-04", titulo: "Asociación y multiplicidad",               listo: false },
+    { n: 5,  slug: "paso-05", titulo: "Agregación y composición",                 listo: false },
+    { n: 6,  slug: "paso-06", titulo: "Herencia: la jerarquía de clases",                     listo: false },
     { n: 7,  slug: "paso-07", titulo: "Polimorfismo: tres formas de pagar",       listo: false },
     { n: 8,  slug: "paso-08", titulo: "Clase abstracta e interfaz",               listo: false },
-    { n: 9,  slug: "paso-09", titulo: "Diagrama de secuencia",                    listo: false },
+    { n: 9,  slug: "paso-09", titulo: "Diagrama de secuencia: los mensajes en el tiempo",                    listo: false },
     { n: 10, slug: "paso-10", titulo: "El diagrama completo",                     listo: false },
     // Bloque 2 · Si esta bien hecho
-    { n: 11, slug: "paso-11", titulo: "Cohesion: por que se busca alta",          listo: false },
-    { n: 12, slug: "paso-12", titulo: "Acoplamiento: por que se busca bajo",      listo: false },
+    { n: 11, slug: "paso-11", titulo: "Cohesión: por qué se busca alta",          listo: false },
+    { n: 12, slug: "paso-12", titulo: "Acoplamiento: por qué se busca bajo",      listo: false },
     { n: 13, slug: "paso-13", titulo: "SOLID, un principio por paso",             listo: false }
   ];
 
@@ -61,7 +61,7 @@
     el.className = "topbar";
     var centro = actual
       ? '<span class="here">Paso ' + String(actual).padStart(2, "0") + " / 13</span>"
-      : '<span class="here">Indice</span>';
+      : '<span class="here">Índice</span>';
     el.innerHTML =
       '<div class="in">' +
         '<a href="' + base + 'index.html">POO Visual</a>' +
@@ -80,11 +80,11 @@
       ? (ant.listo
           ? '<a href="../' + ant.slug + '/"><span class="lbl">← Anterior</span><span class="ttl">' + ant.titulo + "</span></a>"
           : '<span class="off"><span class="lbl">← Anterior</span><span class="ttl">' + ant.titulo + " (pendiente)</span></span>")
-      : '<a href="../index.html"><span class="lbl">←</span><span class="ttl">Volver al indice</span></a>';
+      : '<a href="../index.html"><span class="lbl">←</span><span class="ttl">Volver al índice</span></a>';
     var der = sig
       ? (sig.listo
           ? '<a class="next" href="../' + sig.slug + '/"><span class="lbl">Siguiente →</span><span class="ttl">' + sig.titulo + "</span></a>"
-          : '<span class="off next"><span class="lbl">Siguiente →</span><span class="ttl">' + sig.titulo + " (en construccion)</span></span>")
+          : '<span class="off next"><span class="lbl">Siguiente →</span><span class="ttl">' + sig.titulo + " (en construcción)</span></span>")
       : "";
     el.innerHTML = '<div class="in">' + izq + der + "</div>";
     document.body.appendChild(el);

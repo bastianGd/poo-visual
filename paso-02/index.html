@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 2 · El total mentiroso — POO Visual</title>
+<meta name="description" content="Por qué un atributo se declara privado. Escríbele a mano un total que no cuadre con sus líneas y mira que nadie reclama. Encapsulamiento, visibilidad e invariante.">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* exclusivo de esta leccion */
+  /* espacio en blanco al pie del papel para que el timbre caiga ahi
+     y no encima de las cifras */
+  .factura .obj-body{padding-bottom:70px}
+  .lineas-head{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink2);padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:7px}
+  .lin{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink2);padding:4px 0}
+  .lin .prod{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lin .sub{color:var(--ink);font-size:11.5px;min-width:52px;text-align:right}
+  .total-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:11px;padding-top:10px;border-top:2px solid var(--rule);
+    font-family:"JetBrains Mono",monospace;font-size:13px}
+  .suma-real{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink2);
+    margin-top:7px;display:flex;justify-content:space-between;opacity:0;transition:opacity .3s}
+  .suma-real.ver{opacity:1}
+  .suma-real b{color:#c0362c;font-weight:600}
+</style>
+</head>
+<body data-paso="2">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 2 de 10</div>
+  <h1>El total<br>mentiroso</h1>
+  <p class="col">La boleta del paso anterior sabía calcular su total. Ahora vamos a guardarlo como un dato más — que es lo que hace casi todo el mundo — y a ver qué se rompe.</p>
+  <div class="note hand">spoiler: se rompe sin que nadie reclame ↓</div>
+</header>
+
+<main class="wrap">
+<div class="lab">
+
+  <!-- ============ columna del objeto ============ -->
+  <aside class="lab-objeto">
+    <div class="tbl-label">Objeto · b1</div>
+    <!-- el timbre va fuera del papel: la mascara del borde dentado recorta
+         cualquier hijo que se salga de la caja -->
+    <div class="factura-wrap" id="facturaWrap">
+    <div class="paper obj factura" id="factura" style="--rot:-1deg;width:auto">
+      <div class="obj-head">b1 : <u>Boleta</u></div>
+      <div class="obj-body">
+        <div class="fld"><span class="k">numero</span><span>1042</span></div>
+        <div class="fld"><span class="k">cliente</span><span>Marta</span></div>
+        <div class="obj-lines">
+          <div class="lineas-head">Detalle</div>
+          <div id="lineas"></div>
+        </div>
+        <div class="total-fila">
+          <span class="k" style="color:var(--attr)">total</span>
+          <span id="totalSlot"></span>
+        </div>
+        <div class="suma-real" id="sumaReal">
+          <span>suma de las líneas</span><b id="sumaValor"></b>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="tbl-label" style="margin-top:26px">Diagrama de clases</div>
+    <div class="clsbox" id="clsbox" style="animation:none"></div>
+  </aside>
+
+  <!-- ============ columna del relato ============ -->
+  <div class="lab-texto">
+
+    <section class="beat" id="b1" style="padding-top:0">
+      <div class="bnum">1</div>
+      <h2>Guardar el total es lo natural</h2>
+      <p class="col">En el paso 1 la boleta calculaba su total cada vez que se lo pedías. Pero calcular cuesta, y el total se consulta todo el rato: en el listado, en el informe mensual, en la pantalla de caja. Así que lo normal es guardarlo como un campo más — igual que una columna <code>Total</code> en la tabla de Boletas.</p>
+      <p class="col">Y si es un campo más, entonces es un campo que <b>cualquiera puede escribir</b>.</p>
+      <div class="hand">↑ cámbiale el total a la boleta. ponle lo que quieras</div>
+    </section>
+
+    <section class="beat" id="b2" hidden>
+      <div class="bnum">2</div>
+      <h2>Nadie reclamó</h2>
+      <p class="col">La boleta quedó con un total que no corresponde a sus líneas, y lo aceptó sin decir nada. No hubo error ni advertencia. Si eso se imprime, se imprime así; si se suma al informe del mes, se suma así.</p>
+      <p class="col">El timbre rojo lo puse yo para que lo veas. <b>El objeto no lo puso.</b> Para la boleta no hay nada anormal: le pidieron guardar un número y lo guardó.</p>
+      <div class="hand">↑ ahora toca los − y + de una línea</div>
+    </section>
+
+    <section class="beat" id="b3" hidden>
+      <div class="bnum">3</div>
+      <h2>El error que nadie escribe a propósito</h2>
+      <p class="col">Fíjate bien en lo que acaba de pasar, porque es distinto. Acá <b>nadie mintió</b>: cambiaste una cantidad, como se cambia cualquier día. El total simplemente quedó viejo.</p>
+      <p class="col">Y este es el error que de verdad aparece en producción. No el que alguien escribe a mano — ese casi no pasa — sino el que se produce solo, porque <b>el mismo dato está guardado en dos lugares</b> y uno de los dos se actualizó.</p>
+      <p class="col">La boleta tiene una regla que debería cumplirse siempre: <i>el total es la suma de sus líneas</i>. Ahora mismo no se cumple, y la boleta no tiene forma de impedirlo, porque cualquiera entra y escribe.</p>
+      <button class="go" id="cerrar">Cerrarle la puerta al total</button>
+    </section>
+
+    <section class="beat" id="b4" hidden>
+      <div class="bnum">4</div>
+      <h2>Ya no hay dos versiones de la verdad</h2>
+      <p class="col">Mira la boleta: el total dejó de ser un campo que se escribe y pasó a ser una <b>pregunta que ella responde</b>. Intenta cambiar una cantidad ahora — el total la sigue sola, al instante.</p>
+      <p class="col">El timbre rojo ya no puede volver a aparecer. No porque lo hayamos prohibido, sino porque <b>el estado que lo provocaba dejó de existir</b>: ya no hay un total guardado que pueda quedar viejo.</p>
+      <p class="col">Y fíjate en el diagrama. Los <code>+</code> de los atributos se volvieron <code>–</code>, y abajo apareció algo nuevo con la marca <code>{readOnly}</code>. Esos dos signos son lo que vamos a nombrar ahora.</p>
+    </section>
+
+    <section class="beat" id="b5" hidden>
+      <div class="bnum">5</div>
+      <h2>Ahora sí, la terminología</h2>
+      <p class="col">Cinco términos, y uno de ellos es el que de verdad explica todo lo demás.</p>
+      <button class="go" id="showNames">Abrir la terminología</button>
+      <div id="namesHolder" style="margin-top:24px"></div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<script src="../js/chrome.js"></script>
+<script src="paso.js"></script>
+</body>
+</html>

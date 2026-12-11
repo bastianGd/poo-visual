@@ -202,3 +202,57 @@ pre.code .cm{color:var(--dim)}
 .two{display:grid;gap:22px;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start}
 .two>div:last-child{padding-top:26px}
 @media (max-width:760px){.two{grid-template-columns:1fr}.two>div:last-child{padding-top:0}}
+
+/* ---------- 11. Banco de trabajo (paso 2 en adelante) ----------
+   Dos columnas: el relato a la izquierda, el objeto fijo a la derecha
+   mientras se hace scroll. En pantalla angosta el objeto va primero,
+   en flujo normal, para que se vea antes de leer. */
+.lab{display:grid;gap:34px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+/* el <aside> va primero en el HTML para que en pantalla angosta el objeto
+   se vea antes de leer; en pantalla ancha se manda a la segunda columna */
+.lab-texto{grid-column:1;grid-row:1}
+.lab-objeto{grid-column:2;grid-row:1;position:sticky;top:24px;align-self:start}
+@media (max-width:860px){
+  .lab{grid-template-columns:1fr;gap:20px}
+  .lab-texto{grid-column:1;grid-row:2}
+  .lab-objeto{grid-column:1;grid-row:1;position:static;max-width:300px}
+}
+
+/* ---------- 12. Timbre de goma ----------
+   Para marcar un objeto en estado invalido. Es una anotacion nuestra,
+   nunca una queja del objeto: el objeto, justamente, no reclama. */
+.stamp{
+  position:absolute;right:10px;bottom:16px;z-index:3;pointer-events:none;
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:#c0362c;border:2.5px solid #c0362c;border-radius:4px;
+  padding:5px 10px;opacity:.82;transform:rotate(-13deg);
+  background:rgba(192,54,44,.07);
+  animation:sello .22s cubic-bezier(.2,1.5,.4,1);
+}
+@keyframes sello{from{opacity:0;transform:rotate(-13deg) scale(2.2)}to{opacity:.82;transform:rotate(-13deg) scale(1)}}
+
+/* ---------- 13. Campos editables dentro del papel ---------- */
+.campo{
+  width:86px;background:transparent;border:0;border-bottom:1.5px dashed #b9b2a4;
+  font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:600;
+  color:var(--ink);text-align:right;padding:1px 2px;
+}
+.campo:focus{outline:none;border-bottom-color:var(--attr);background:rgba(21,101,192,.07)}
+.campo.cerrado{border-bottom:0;background:none;color:var(--mth)}
+.paso{border:1px solid #c9c2b4;background:#ece7dc;color:var(--ink2);border-radius:3px;
+  width:19px;height:19px;line-height:1;padding:0;font-size:13px;font-family:"JetBrains Mono",monospace}
+.paso:hover{border-color:var(--ink2);color:var(--ink)}
+.paso:disabled{opacity:.3;cursor:default}
+.cant{display:inline-flex;align-items:center;gap:5px}
+.candado{color:var(--mth);font-size:11px;margin-right:5px}
+
+/* fila del diagrama que acaba de cambiar */
+.cls-row.cambio{border-radius:2px;margin:0 -6px;padding-left:6px;padding-right:6px;
+  animation:destello 2.2s ease-out both}
+@keyframes destello{
+  0%{background:color-mix(in srgb,var(--amber) 30%,transparent)}
+  35%{background:color-mix(in srgb,var(--amber) 22%,transparent)}
+  100%{background:transparent}}
+.cls-row .ro{color:var(--amber);font-size:11.5px}
+.factura-wrap{position:relative}
