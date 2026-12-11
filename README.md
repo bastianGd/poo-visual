@@ -106,3 +106,20 @@ bloquea, el sitio funciona igual.
 El ejemplo es uno solo en todo el curso: una boleta de farmacia con sus líneas de
 detalle, su cliente y sus formas de pago. Cada concepto aparece porque hace falta
 para resolver algo, no porque toque explicarlo.
+
+---
+
+## Licencia
+
+Dos licencias, porque son dos cosas distintas:
+
+- **El código** (HTML, CSS, JavaScript) está bajo **MIT** — ver `LICENSE`.
+  Úsalo para lo que quieras, incluso comercialmente.
+- **El contenido educativo** (textos, explicaciones, ejemplos, secuencia de
+  las lecciones) está bajo **CC BY-NC-SA 4.0** — ver `LICENCIA-CONTENIDO.md`.
+  Se puede copiar, traducir, adaptar y enseñar con él libremente, mencionando
+  de dónde salió, siempre que **no se venda ni se use con fines comerciales**
+  y que lo derivado se comparta con la misma licencia.
+
+La idea es que sea gratis para quien quiera aprender, y que nadie pueda
+cobrar por él.

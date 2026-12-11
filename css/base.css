@@ -192,7 +192,7 @@ pre.code .st{color:var(--amber)}
 pre.code .cm{color:var(--dim)}
 
 /* ---------- 10. Encabezado de leccion ---------- */
-.hero{padding:52px 0 34px}
+.hero{padding-top:52px;padding-bottom:34px}  /* vertical solamente: el lateral lo pone .wrap */
 .hero .kick{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .hero h1{font-size:clamp(32px,6.6vw,58px);margin:14px 0 18px;font-variation-settings:"opsz" 96}
 .hero p{margin:0;font-size:18.5px;color:var(--dim)}

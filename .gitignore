@@ -1,0 +1,7 @@
+# archivos del sistema
+.DS_Store
+Thumbs.db
+
+# carpeta temporal con copias locales de las fuentes,
+# usada solo para revisar el diseño sin depender de Google Fonts
+.tmp-fuentes/
