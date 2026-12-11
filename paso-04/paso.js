@@ -207,9 +207,24 @@
       $("b4").hidden = false;
       $("b5").hidden = false;
       pintarCodigo();
+      if (window.POOVISUAL) window.POOVISUAL.completar(4);
       $("b3").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
+
+  /* ---------- dejar la leccion desarrollada de una vez ---------- */
+  window.revelarPaso = function () {
+    unidas = [0, 1, 2];
+    ASOC.forEach(function (r, i) { puestas[i] = r.mult; });
+    dibujar();
+    $("contador").textContent = ASOC.length + " de " + ASOC.length + " uniones";
+    ["b2", "b3", "b4", "b5"].forEach(function (b) { $(b).hidden = false; });
+    pintarRels();
+    pintarCodigo();
+    $("showNames").click();
+    if (window.POOVISUAL) window.POOVISUAL.completar(4);
+    window.scrollTo(0, 0);
+  };
 
   /* ---------- codigo resultante ---------- */
   function pintarCodigo() {

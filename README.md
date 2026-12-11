@@ -42,6 +42,12 @@ Tres reglas que mantienen esto ordenado:
 4. En `js/chrome.js`, poner `listo: true` en la entrada del paso 2
 5. En `index.html`, cambiar ese `<li>` de `class="pend"` a `class="listo"` y
    agregarle el enlace y el `data-paso-item`
+6. En `paso-02/paso.js`, llamar a `POOVISUAL.completar(2)` cuando la lección
+   termine, y publicar `window.revelarPaso` para quien ya la hizo
+7. **Subir `VERSION` en `js/chrome.js` y el `?v=` de los `<link>` y `<script>`
+   de todas las páginas.** Sin eso, quien ya visitó el sitio sigue viendo los
+   archivos viejos en caché, y la navegación le va a decir que el paso nuevo
+   está "en construcción"
 
 ---
 
@@ -86,13 +92,6 @@ Branch: `main` / `/ (root)`**. En un par de minutos queda publicado en
 - **El archivo `.nojekyll`** le dice a GitHub que no procese el sitio con Jekyll.
   Evita que ignore carpetas o archivos que empiecen con guión bajo.
 
----
-
-## Progreso del visitante
-
-`js/chrome.js` guarda en `localStorage` los pasos ya visitados y los marca con un
-visto en la portada. Es una conveniencia, no un requisito: si el navegador lo
-bloquea, el sitio funciona igual.
 
 ---
 
@@ -123,3 +122,25 @@ Dos licencias, porque son dos cosas distintas:
 
 La idea es que sea gratis para quien quiera aprender, y que nadie pueda
 cobrar por él.
+
+---
+
+## Progreso del visitante
+
+`js/chrome.js` guarda en `localStorage` los pasos completados, los marca con un
+visto en la portada y muestra el avance en la barra superior.
+
+Al volver a una lección ya completada aparece una barra con dos opciones:
+**dejarla desarrollada** (ejecuta `window.revelarPaso()`, que la lección publica)
+o **hacerla de nuevo** (olvida ese paso). Es lo que evita que alguien tenga que
+rehacer toda la actividad cada vez que entra.
+
+Si el navegador bloquea `localStorage`, todo sigue funcionando: solo se pierde
+la memoria del avance.
+
+## Caché
+
+Los `<link>` y `<script>` llevan `?v=N`, con N igual a `VERSION` en
+`js/chrome.js`. **Hay que subirlo en cada publicación.** GitHub Pages y el
+navegador guardan los archivos estáticos en caché, así que sin versionar, un
+visitante que ya estuvo puede quedarse con el JavaScript antiguo durante días.

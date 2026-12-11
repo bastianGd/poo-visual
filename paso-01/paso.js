@@ -171,7 +171,18 @@
     $("collapse").textContent = "Resumido";
     $("afterCollapse").hidden = false;
     $("b5").hidden = false;
+    if (window.POOVISUAL) window.POOVISUAL.completar(1);
   });
+
+  /* ---------- dejar la leccion desarrollada de una vez ---------- */
+  window.revelarPaso = function () {
+    [0, 1, 2].forEach(function (i) { take(i); });
+    $("giveAbility").click();
+    document.querySelectorAll(".dobtn").forEach(function (b) { b.click(); });
+    $("collapse").click();
+    $("showNames").click();
+    window.scrollTo(0, 0);
+  };
 
   /* ---------- beat 5: la terminologia, a pedido ---------- */
   var GLOSS = [

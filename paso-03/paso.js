@@ -227,8 +227,23 @@
     $("b4").hidden = false;
     $("b5").hidden = false;
     pintarDiagrama();
+    if (window.POOVISUAL) window.POOVISUAL.completar(3);
     $("b4").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  /* ---------- dejar la leccion desarrollada de una vez ---------- */
+  window.revelarPaso = function () {
+    SUST.forEach(function (id) { marcados[id] = true; decidido[id] = DEF[id].tipo; });
+    VERB.forEach(function (id) { marcados[id] = true; });
+    modo = "v";
+    pintarTexto(); pintarBandeja(); pintarClasificar(); pintarVerbos(); pintarDiagrama();
+    $("instr").innerHTML = "Listo: están los ocho.";
+    $("pista").hidden = true;
+    ["b2", "b3", "b4", "b5"].forEach(function (b) { $(b).hidden = false; });
+    $("showNames").click();
+    if (window.POOVISUAL) window.POOVISUAL.completar(3);
+    window.scrollTo(0, 0);
+  };
 
   /* ---------- el diagrama resultante ---------- */
   function pintarDiagrama() {

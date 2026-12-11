@@ -145,8 +145,16 @@
     pintarNotacion();
     pintarCita();
     pintarCodigo();
+    if (window.POOVISUAL) window.POOVISUAL.completar(5);
     $("b2").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  /* ---------- dejar la leccion desarrollada de una vez ---------- */
+  window.revelarPaso = function () {
+    matar("boleta");
+    $("showNames").click();
+    window.scrollTo(0, 0);
+  };
 
   function figura(lleno, izq, der) {
     var rombo = lleno

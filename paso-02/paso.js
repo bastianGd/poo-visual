@@ -152,7 +152,16 @@
     $("cerrar").textContent = "Puerta cerrada";
     abrir("b4");
     abrir("b5");
+    if (window.POOVISUAL) window.POOVISUAL.completar(2);
   });
+
+  /* ---------- dejar la leccion desarrollada de una vez ---------- */
+  window.revelarPaso = function () {
+    abrir("b2"); abrir("b3");
+    $("cerrar").click();
+    $("showNames").click();
+    window.scrollTo(0, 0);
+  };
 
   /* ---------- terminologia ---------- */
   var GLOSS = [

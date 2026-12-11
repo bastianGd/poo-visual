@@ -259,3 +259,15 @@ pre.code .cm{color:var(--dim)}
 
 /* foco visible: quien navega con teclado tiene que ver donde esta parado */
 :is(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
+
+/* ---------- 14. Aviso de leccion ya completada ---------- */
+.yahecho{border-bottom:1px solid color-mix(in srgb,var(--mth-on-dark) 35%,var(--line));
+  background:color-mix(in srgb,var(--mth-on-dark) 9%,transparent)}
+.yahecho .in{max-width:980px;margin:0 auto;padding:11px 20px;display:flex;flex-wrap:wrap;
+  justify-content:space-between;align-items:center;gap:12px;font-size:14.5px;color:var(--dim)}
+.yahecho .bts{display:flex;gap:9px;flex-wrap:wrap}
+.yahecho .yh{border:1px solid color-mix(in srgb,var(--mth-on-dark) 50%,var(--line));
+  background:transparent;color:var(--mth-on-dark);border-radius:4px;padding:5px 12px;font-size:13.5px}
+.yahecho .yh:hover{background:color-mix(in srgb,var(--mth-on-dark) 16%,transparent)}
+.yahecho .yh.ghost{border-color:var(--line);color:var(--dim)}
+.yahecho .yh.ghost:hover{border-color:var(--dim);color:var(--text);background:transparent}
