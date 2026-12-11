@@ -27,14 +27,13 @@
   --cls:#bda2ff;   /* clase    */
   --amber:#ffb347; --hand:#ffc46b;
   --attr-on-dark:#6cb8ff; --mth-on-dark:#68d89b;
-}
-@media (prefers-color-scheme:light){
-  :root{
-    --bg:#e9e6df; --desk:#fffdf9; --line:#d6d1c6;
-    --text:#1b1e24; --dim:#5e6672;
-    --cls:#6d3ff2; --hand:#b4661a; --amber:#a86200;
-    --attr-on-dark:var(--attr); --mth-on-dark:var(--mth);
-  }
+  /* El sitio es oscuro siempre, tambien si el sistema esta en modo claro.
+     No es capricho: el diseno es papel sobre un escritorio en penumbra, y
+     el contraste del papel contra el fondo es lo que hace legible la
+     diferencia entre una instancia (papel) y una clase (idea translucida).
+     En fondo claro esa distincion se pierde. Por eso no hay variante clara
+     y se declara color-scheme para que la barra de scroll acompane. */
+  color-scheme:dark;
 }
 
 /* ---------- 2. Base ---------- */
