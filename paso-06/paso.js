@@ -158,16 +158,21 @@
 
   /* ---------- prueba del es-un ---------- */
   var PRUEBAS = [
+    /* El veredicto que queda pegado en la fila tiene que decir POR QUE, no
+       repetir la frase. Los tres fallan distinto, y esa diferencia es la
+       leccion: una hereda bien, otra confunde hermanas con madre-hija, y la
+       tercera confunde asociacion con herencia. El aviso de abajo explica
+       en largo, pero se borra al responder la siguiente; esto se queda. */
     { frase: "Una <code>Factura</code> <b>es un</b> <code>DocumentoTributario</code>",
-      ok: true,
+      ok: true, marca: "es-un ✓",
       si: "Correcto. Se puede decir en voz alta delante de un contador y nadie se ríe. Donde el sistema espere un documento tributario, una factura sirve.",
       no: "Sí lo es. Una factura es un documento tributario en el sentido estricto: así la define el SII y así la trata el sistema." },
     { frase: "Una <code>NotaDeCredito</code> <b>es una</b> <code>Boleta</code>",
-      ok: false,
+      ok: false, marca: "mismo padre ✗",
       si: "Aquí está la trampa. Comparte todos los campos de una boleta, y es tentador heredar de ella para no repetirlos — pero una nota de crédito <b>anula</b> una boleta, no es una. Heredar por conveniencia de campos es el error caro de este paso.",
       no: "Exacto. Comparte los campos, pero compartir campos no es ser. Las dos descienden de DocumentoTributario; ninguna desciende de la otra." },
     { frase: "Un <code>Cliente</code> <b>es un</b> <code>DocumentoTributario</code>",
-      ok: false,
+      ok: false, marca: "tiene-un ✗",
       si: "No. El cliente aparece <i>dentro</i> del documento, que es una asociación — el paso 4. Estar relacionado con algo no es ser ese algo.",
       no: "Claro. Que una clase aparezca dentro de otra es asociación, no herencia. Confundir \"tiene un\" con \"es un\" produce jerarquías que después no se pueden deshacer." }
   ];
@@ -191,8 +196,7 @@
     var fila = $("pruebas").querySelector('.prueba[data-i="' + i + '"]');
     if (!acerto) return;
     fila.innerHTML = '<span class="frase">' + p.frase + "</span>" +
-      '<span class="veredicto ' + (p.ok ? "si" : "no") + '">' +
-      (p.ok ? "es-un ✓" : "no es-un ✗") + "</span>";
+      '<span class="veredicto ' + (p.ok ? "si" : "no") + '">' + p.marca + "</span>";
     respondidas++;
     if (respondidas === PRUEBAS.length) {
       $("b5").hidden = false;

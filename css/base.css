@@ -27,6 +27,10 @@
   --cls:#bda2ff;   /* clase    */
   --amber:#ffb347; --hand:#ffc46b;
   --attr-on-dark:#6cb8ff; --mth-on-dark:#68d89b;
+  /* El rojo #c0362c esta hecho para el papel, donde da 4,9:1. Sobre el
+     fondo oscuro da 3,31 y no alcanza para texto. Este es su equivalente
+     para fondo oscuro, igual que attr-on-dark y mth-on-dark. */
+  --err-on-dark:#ef7a72;
   /* El sitio es oscuro siempre, tambien si el sistema esta en modo claro.
      No es capricho: el diseno es papel sobre un escritorio en penumbra, y
      el contraste del papel contra el fondo es lo que hace legible la

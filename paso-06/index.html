@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=21">
+<link rel="stylesheet" href="../css/base.css?v=22">
 <style>
   .lienzo{position:relative;margin:10px 0 16px}
   .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -41,9 +41,9 @@
   .prueba .op{border:1px solid var(--line);background:transparent;color:var(--dim);
     border-radius:4px;padding:5px 16px;font-size:13.5px}
   .prueba .op:hover{border-color:var(--text);color:var(--text)}
-  .prueba .veredicto{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .prueba .veredicto{font-family:"JetBrains Mono",monospace;font-size:12.5px;white-space:nowrap}
   .prueba .veredicto.si{color:var(--mth-on-dark)}
-  .prueba .veredicto.no{color:#c0362c}
+  .prueba .veredicto.no{color:var(--err-on-dark)}
 </style>
 </head>
 <body data-paso="6">
@@ -109,7 +109,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=21"></script>
-<script src="paso.js?v=21"></script>
+<script src="../js/chrome.js?v=22"></script>
+<script src="paso.js?v=22"></script>
 </body>
 </html>
