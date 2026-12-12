@@ -299,6 +299,33 @@ pre.code .cm{color:var(--dim)}
 /* foco visible: quien navega con teclado tiene que ver donde esta parado */
 :is(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
 
+/* ---------- 13a. Cierre del curso ----------
+   Quien termino los trece pasos necesita algo que hacer que marque el
+   final. No hay backend donde guardar una resena, asi que el gesto
+   apunta a GitHub, que ya la guarda gratis. Dos acciones y no mas, con
+   pesos distintos a proposito: si las dos piden lo mismo de fuerte, no
+   se hace ninguna. */
+.cierre{border-top:1px solid var(--line);margin-top:34px;padding-top:28px}
+.cierre h3{font-size:22px;margin-bottom:10px}
+.cierre p{color:var(--dim);margin:0 0 18px;max-width:52ch}
+/* la accion principal: el mismo boton de accion del resto del curso */
+.estrella{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  border:1px solid color-mix(in srgb,var(--amber) 48%,var(--line));
+  background:color-mix(in srgb,var(--amber) 12%,transparent);
+  padding:13px 20px;border-radius:3px;
+  transition:background .15s,transform .15s;
+}
+.estrella:hover{background:color-mix(in srgb,var(--amber) 21%,transparent);transform:translateY(-1px)}
+.estrella svg{flex:0 0 auto;display:block;color:var(--amber)}
+.estrella .ttl{font-size:16px}
+.estrella .sub{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+  color:var(--dim);margin-top:3px;letter-spacing:.03em}
+/* la secundaria queda mas chica y mas abajo, no al lado */
+.cierre .cafe-fila{margin-top:26px}
+.cierre .cafe{transform:rotate(-.8deg) scale(.94);transform-origin:left}
+.cierre .cafe:hover{transform:rotate(0deg) scale(.94) translateY(-2px)}
+
 /* ---------- 13b. Invitacion a un cafe (Ko-fi) ----------
    Boton propio y quieto, no el gif oficial de Ko-fi: ese va en bucle
    infinito y sin forma de detenerlo, que incumple el criterio 2.2.2. La
