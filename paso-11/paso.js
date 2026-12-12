@@ -72,7 +72,7 @@
     var bt = document.createElement("div");
     bt.className = "botonera";
     bt.innerHTML = '<button class="op" data-v="si">es asunto suyo</button>' +
-                   '<button class="op" data-v="no">se lo encajaron</button>';
+                   '<button class="op" data-v="no">es ajeno a ella</button>';
     el.appendChild(bt);
     bt.querySelectorAll(".op").forEach(function (b) {
       b.addEventListener("click", function (e) {
