@@ -115,6 +115,9 @@ El ejemplo es uno solo en todo el curso: una boleta de farmacia con sus líneas 
 detalle, su cliente y sus formas de pago. Cada concepto aparece porque hace falta
 para resolver algo, no porque toque explicarlo.
 
+El paso 13 termina con un **bloque de cierre**: quien hizo los trece pasos necesita
+algo que marque el final. Ver *Apoyo*, más abajo.
+
 ---
 
 ## Licencia
@@ -130,7 +133,7 @@ Dos licencias, porque son dos cosas distintas:
   y que lo derivado se comparta con la misma licencia.
 
 La idea es que sea gratis para quien quiera aprender, y que nadie pueda
-cobrar por él.
+cobrar por él. Lo que sí hay es un cierre voluntario al final — ver *Apoyo*.
 
 ---
 
@@ -146,6 +149,8 @@ rehacer toda la actividad cada vez que entra.
 
 Si el navegador bloquea `localStorage`, todo sigue funcionando: solo se pierde
 la memoria del avance.
+
+---
 
 ## Accesibilidad
 
@@ -170,6 +175,50 @@ así que copiarla alcanza:
   parado al principio de la página sin aviso.
 - **Los colores nuevos se miden.** Mínimo 4,5:1 contra su fondo para texto, 3:1
   para bordes e íconos. La paleta de `base.css` ya cumple con margen.
+- **Hay dos rojos y no son intercambiables.** `#c0362c` es el rojo del papel: sobre
+  el fondo claro da 4,9:1. Sobre el fondo oscuro da 3,31 y no alcanza para texto —
+  ahí va `var(--err-on-dark)`, que da 6,7:1. Lo mismo que ya pasaba con el azul y
+  el verde, que tienen su variante `--attr-on-dark` y `--mth-on-dark`. Sobre fondo
+  oscuro el rojo oscuro sirve para trazos de diagrama, donde el mínimo es 3:1,
+  pero nunca para texto.
+
+---
+
+## Criterio del contenido
+
+Dos reglas que no son de código pero deciden si una lección enseña o no:
+
+- **Primero el problema, después el nombre.** Ningún concepto se define antes de
+  que el visitante se haya topado con el vacío que ese concepto llena. Por eso la
+  terminología de cada paso está detrás de un botón, al final. Y por eso el `#`
+  protegido no aparece en el paso 2 aunque sea "el tercer nivel de visibilidad":
+  sin herencia no significa nada, así que espera al paso 6.
+- **Lo que queda en pantalla tiene que explicar; lo que se borra puede explayarse.**
+  Los avisos son pasajeros — al responder la siguiente pregunta desaparecen — así
+  que lo que quede pegado en la fila tiene que cargar la lección, no el veredicto.
+  Una marca que repite las palabras de la frase que tiene al lado no dice nada.
+  Si dos respuestas son incorrectas por motivos distintos, sus marcas tienen que
+  ser distintas: esa diferencia *es* lo que se está enseñando.
+
+---
+
+## Apoyo
+
+El curso es gratis y la licencia del contenido impide cobrarlo, así que lo único
+que hay es un cierre voluntario, en dos lugares: la portada y el final del paso 13.
+
+- **La estrella al repositorio** es la acción principal del cierre. No hay backend
+  donde guardar una reseña, y GitHub ya la guarda gratis.
+- **La propina** (Ko-fi) va debajo y más chica. Dos acciones con pesos distintos a
+  propósito: si las dos piden lo mismo de fuerte, no se hace ninguna.
+
+El botón **no es el gif oficial de Ko-fi**, y conviene que siga sin serlo: ese gif
+se repite en bucle infinito y sin forma de detenerlo, lo que incumple el criterio
+2.2.2 de WCAG que el resto del sitio sí respeta. La taza está dibujada en SVG en el
+propio HTML, así que no entra ninguna imagen al repositorio y hereda el color del
+texto sola.
+
+---
 
 ## Caché
 
