@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=18">
+<link rel="stylesheet" href="../css/base.css?v=19">
 <style>
   .buscador{position:sticky;top:0;z-index:5;background:var(--bg);
     padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -56,15 +56,21 @@
   <p class="col">Los 61 términos del curso, en orden alfabético, cada uno con su palabra en inglés y con el momento concreto donde aparece. Si llegaste buscando uno solo, está arriba.</p>
 </header>
 
-<main class="wrap">
+<main id="contenido" tabindex="-1" class="wrap">
   <div class="buscador">
     <input type="search" id="q" placeholder="Buscar un término, en español o en inglés…"
            autocomplete="off" aria-label="Buscar en el glosario">
-    <div class="filtros">
-      <button class="on" data-f="todos">todos</button>
-      <button data-f="1">bloque 1 · qué es</button>
-      <button data-f="2">bloque 2 · si está bien hecho</button>
-      <span class="cuenta" id="cuenta"></span>
+    <!-- aria-pressed: sin esto el estado activo del filtro vive solo en el
+         color del borde, y un lector de pantalla lee los tres botones
+         iguales. role="group" los presenta como un conjunto, no como tres
+         botones sueltos. -->
+    <div class="filtros" role="group" aria-label="Filtrar por bloque">
+      <button class="on" data-f="todos" aria-pressed="true">todos</button>
+      <button data-f="1" aria-pressed="false">bloque 1 · qué es</button>
+      <button data-f="2" aria-pressed="false">bloque 2 · si está bien hecho</button>
+      <!-- role="status": el conteo cambia solo al escribir o filtrar, y asi
+           el lector de pantalla lo anuncia sin quitarle el foco al buscador -->
+      <span class="cuenta" id="cuenta" role="status"></span>
     </div>
   </div>
 
@@ -439,7 +445,7 @@
   <p class="vacio" id="vacio" hidden>No hay ningún término con eso. Prueba con una palabra más corta, o en inglés.</p>
 </main>
 
-<script src="../js/chrome.js?v=18"></script>
+<script src="../js/chrome.js?v=19"></script>
 <script>
 (function () {
   "use strict";
@@ -468,8 +474,12 @@
   q.addEventListener("input", filtrar);
   document.querySelectorAll(".filtros button").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll(".filtros button").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll(".filtros button").forEach(function (x) {
+        x.classList.remove("on");
+        x.setAttribute("aria-pressed", "false");
+      });
       b.classList.add("on");
+      b.setAttribute("aria-pressed", "true");
       bloque = b.dataset.f;
       filtrar();
     });

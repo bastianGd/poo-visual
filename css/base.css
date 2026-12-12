@@ -56,7 +56,39 @@ button{font:inherit;color:inherit;cursor:pointer;font-family:Karla,sans-serif}
 .en{font-style:italic;color:var(--dim);font-weight:400}
 /* anotacion escrita a mano */
 .hand{font-family:Caveat,cursive;font-size:20px;color:var(--hand);line-height:1.25;transform:rotate(-.5deg);transform-origin:left}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* El desplazamiento suave es una tercera cosa, aparte de animaciones y
+   transiciones, y hay que apagarlo por separado: para quien tiene
+   sensibilidad al movimiento, ese es justo el que marea. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* texto que solo leen los lectores de pantalla. No es display:none ni
+   visibility:hidden: esos dos lo borrarian tambien para ellos. */
+.solo-lector{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+/* ---------- 2b. Enlace de salto (lo inyecta js/chrome.js) ----------
+   Primer elemento tabulable de cada pagina. La barra de arriba se repite
+   en las 15 paginas, asi que sin esto quien navega con teclado pasa por
+   tres enlaces antes del contenido, siempre. Queda fuera de la pantalla
+   hasta que recibe el foco; tampoco aqui sirve display:none, porque lo
+   sacaria del recorrido del teclado, que es para lo unico que existe. */
+.saltar{
+  position:absolute;left:12px;top:-120px;z-index:50;
+  font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;text-decoration:none;
+  color:var(--bg);background:var(--amber);
+  padding:9px 16px;border-radius:0 0 4px 4px;
+  transition:top .12s;
+}
+.saltar:focus{top:0}
+/* el <main> recibe el foco al saltar, pero no es un control:
+   no tiene que mostrar el recuadro ambar como si lo fuera */
+main:focus{outline:none}
 
 /* ---------- 3. Chrome (lo inyecta js/chrome.js) ---------- */
 .topbar{border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
@@ -231,11 +263,13 @@ pre.code .cm{color:var(--dim)}
   font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;
   color:#c0362c;border:2.5px solid #c0362c;border-radius:4px;
-  padding:5px 10px;opacity:.82;transform:rotate(-13deg);
+  padding:5px 10px;opacity:.95;transform:rotate(-13deg);
   background:rgba(192,54,44,.07);
   animation:sello .22s cubic-bezier(.2,1.5,.4,1);
 }
-@keyframes sello{from{opacity:0;transform:rotate(-13deg) scale(2.2)}to{opacity:.82;transform:rotate(-13deg) scale(1)}}
+/* opacidad .95 y no .82: a .82 el rojo sobre el papel daba 3,77:1 de
+   contraste, bajo el minimo de 4,5:1 para texto. A .95 da 4,9 y pasa. */
+@keyframes sello{from{opacity:0;transform:rotate(-13deg) scale(2.2)}to{opacity:.95;transform:rotate(-13deg) scale(1)}}
 
 /* ---------- 13. Campos editables dentro del papel ---------- */
 .campo{

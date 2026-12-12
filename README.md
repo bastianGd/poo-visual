@@ -17,7 +17,9 @@ Sitio estático. Sin dependencias, sin compilación, sin backend.
 ├─ css/
 │  └─ base.css         tokens, tipografía y todos los componentes compartidos
 ├─ js/
-│  └─ chrome.js        navegación y progreso — única lista de lecciones
+│  └─ chrome.js        navegación, progreso y enlace de salto
+├─ glosario/
+│  └─ index.html       los 61 términos del curso, buscables y filtrables
 └─ paso-01/
    ├─ index.html       solo el contenido de la lección
    └─ paso.js          solo la lógica de la lección
@@ -102,7 +104,9 @@ Branch: `main` / `/ (root)`**. En un par de minutos queda publicado en
 | 1 · Qué es | 1 — 10 | **completo** |
 | 2 · Si está bien hecho | 11 — 13 | **completo** |
 
-**Los trece pasos están publicados.**
+**Los trece pasos están publicados**, más el **glosario**: los 61 términos del
+curso en una página, en orden alfabético, con buscador y filtro por bloque.
+Cada entrada enlaza al paso donde el término aparece.
 
 El paso 10 cierra el bloque 1 con una **hoja de referencia** de toda la notación
 UML del curso: trece símbolos con su significado y el paso donde aparece cada uno.
@@ -142,6 +146,30 @@ rehacer toda la actividad cada vez que entra.
 
 Si el navegador bloquea `localStorage`, todo sigue funcionando: solo se pierde
 la memoria del avance.
+
+## Accesibilidad
+
+Reglas que una lección nueva tiene que respetar. La plantilla ya viene con todas,
+así que copiarla alcanza:
+
+- **El `<main>` lleva `id="contenido"` y `tabindex="-1"`.** De ahí se cuelga el
+  enlace de salto que `chrome.js` inyecta en todas las páginas. El `tabindex`
+  no lo hace tabulable: solo permite que el foco aterrice ahí al saltar.
+- **Todo lo que se pueda clickear se tiene que poder usar con el teclado.** Si
+  no es un `<button>` o un `<a>` de verdad, necesita `tabindex="0"`,
+  `role="button"`, `aria-label` y un `keydown` que atienda Enter y la barra
+  espaciadora. Los pasos 1, 3 y 4 son el ejemplo a copiar.
+- **Lo que cambia solo, se anuncia.** Cualquier aviso que aparezca como
+  resultado de una acción del visitante (un timbre, un conteo, un error) necesita
+  un elemento con `role="status"` que exista en el documento **desde antes** del
+  cambio: una región activa creada junto con el cambio no se anuncia.
+- **Lo decorativo se calla** con `aria-hidden="true"`, y si dice algo que importa,
+  va además en un `<span class="solo-lector">` con las palabras.
+- **El foco nunca se borra.** Si un botón desaparece al apretarlo, hay que mandar
+  el foco a alguna parte antes (normalmente al `<main>`), o el visitante queda
+  parado al principio de la página sin aviso.
+- **Los colores nuevos se miden.** Mínimo 4,5:1 contra su fondo para texto, 3:1
+  para bordes e íconos. La paleta de `base.css` ya cumple con margen.
 
 ## Caché
 

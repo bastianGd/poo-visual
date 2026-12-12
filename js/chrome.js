@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 18;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 19;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es
@@ -76,9 +76,14 @@
   }
 
   /* ---------- barra de arriba ---------- */
+  var topbarEl = null;   // lo necesitan el enlace de salto y el aviso de hecho
+
   function barra() {
-    var el = document.createElement("div");
+    // <nav> y no <div>: es navegacion, y asi aparece en la lista de
+    // regiones que usa un lector de pantalla para moverse por la pagina
+    var el = document.createElement("nav");
     el.className = "topbar";
+    el.setAttribute("aria-label", "Principal");
     var hechos = completados().length;
     var centro = actual
       ? '<span class="here">Paso ' + String(actual).padStart(2, "0") + " / 13</span>"
@@ -91,10 +96,37 @@
     el.innerHTML = '<div class="in"><a href="' + base + 'index.html">POO Visual</a>' +
                    centro + derecha + "</div>";
     document.body.insertBefore(el, document.body.firstChild);
+    topbarEl = el;
   }
   function marcaBarra() {
     var h = document.querySelector(".topbar .here");
-    if (h && actual) h.innerHTML = "Paso " + String(actual).padStart(2, "0") + " / 13 ✓";
+    if (h && actual) {
+      // el visto es decoracion: aria-hidden lo calla, y el texto escondido
+      // dice en palabras lo que el simbolo dice en dibujo
+      h.innerHTML = "Paso " + String(actual).padStart(2, "0") + " / 13 " +
+                    '<span aria-hidden="true">✓</span>' +
+                    '<span class="solo-lector">, completado</span>';
+    }
+  }
+
+  /* ---------- enlace de salto ----------
+     Va de primero en el recorrido del teclado. Apunta al <main> de la
+     pagina, que lleva id="contenido" y tabindex="-1": sin el tabindex el
+     navegador mueve la vista pero no el foco, y el siguiente Tab vuelve
+     a empezar por la barra de arriba. */
+  function salto() {
+    var main = document.getElementById("contenido");
+    if (!main || !topbarEl) return;
+    var a = document.createElement("a");
+    a.className = "saltar";
+    a.href = "#contenido";
+    a.textContent = "Saltar al contenido";
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      main.focus();
+      main.scrollIntoView();
+    });
+    document.body.insertBefore(a, topbarEl);
   }
 
   /* ---------- aviso de leccion ya hecha ---------- */
@@ -109,16 +141,27 @@
           ? '<button class="yh" id="yhVer">Dejarlo desarrollado</button>' : "") +
         '<button class="yh ghost" id="yhOtra">Hacerlo de nuevo</button>' +
       "</span></div>";
-    document.body.insertBefore(el, document.body.children[1]);
+    // justo despues de la barra de arriba. Antes iba en children[1], que
+    // desde que existe el enlace de salto ya no es la barra sino esto mismo
+    document.body.insertBefore(el, topbarEl ? topbarEl.nextSibling : document.body.firstChild);
+
+    /* Al cerrar la barra desaparece el boton que tenia el foco, y el foco
+       se va al <body>: quien navega con teclado queda parado al principio
+       de la pagina sin aviso. Hay que mandarlo a alguna parte antes. */
+    function cerrar() {
+      var main = document.getElementById("contenido");
+      el.remove();
+      if (main) main.focus();
+    }
 
     var ver = document.getElementById("yhVer");
     if (ver) ver.addEventListener("click", function () {
       window.revelarPaso();
-      el.remove();
+      cerrar();
     });
     document.getElementById("yhOtra").addEventListener("click", function () {
       olvidar(actual);
-      el.remove();
+      cerrar();
     });
   }
 
@@ -150,14 +193,17 @@
       if (li && !li.querySelector(".visto")) {
         var s = document.createElement("span");
         s.className = "visto";
-        s.textContent = "✓";
-        s.title = "Completado";
+        // el title de un <span> los lectores de pantalla lo leen de forma
+        // poco confiable; el texto escondido lo lee cualquiera
+        s.innerHTML = '<span aria-hidden="true">✓</span>' +
+                      '<span class="solo-lector">(completado)</span>';
         li.appendChild(s);
       }
     });
   }
 
   barra();
+  salto();
   pie();
   // paso.js corre despues de este archivo. DOMContentLoaded es el unico
   // momento garantizado en que window.revelarPaso ya esta publicado:

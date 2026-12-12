@@ -92,6 +92,7 @@
     if (descuadra && !viejo) {
       var s = document.createElement("div");
       s.className = "stamp";
+      s.setAttribute("aria-hidden", "true");   // lo dice la region de abajo
       s.textContent = "no cuadra";
       wrap.appendChild(s);
     } else if (!descuadra && viejo) {
@@ -100,6 +101,14 @@
 
     $("sumaValor").textContent = "$ " + fmt(suma());
     $("sumaReal").classList.toggle("ver", descuadra);
+
+    // lo mismo que el timbre, en palabras, para quien no ve el dibujo
+    var aviso = $("avisoCuadre");
+    if (aviso) {
+      aviso.textContent = descuadra
+        ? "El total guardado no coincide con la suma de las líneas: $ " + fmt(suma())
+        : "";
+    }
   }
 
   /* ---------- diagrama de clases ---------- */
