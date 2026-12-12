@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 10 · El diagrama completo — POO Visual</title>
+<meta name="description" content="Nueve clases, seis relaciones y ninguna explicación nueva. Elige la notación correcta para cada par y cierra el bloque con la hoja de referencia de todo el UML del curso.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 10 · El diagrama completo">
+<meta property="og:description" content="Nueve clases y seis relaciones. Elige la notación correcta para cada par y cierra con la hoja de referencia de todo el UML del curso.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-10/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=11">
+<style>
+  .marco{overflow-x:auto;border:1px solid var(--line);border-radius:4px;
+    background:var(--desk);padding:14px 10px;margin:10px 0 16px}
+  .marco svg{display:block;min-width:860px;width:100%;height:auto}
+  .cj{fill:color-mix(in srgb,var(--cls) 11%,var(--desk));stroke:var(--cls);stroke-width:1.2}
+  .cj.pend{opacity:.45}
+  .cj-band{fill:color-mix(in srgb,var(--cls) 20%,var(--desk));stroke:var(--cls);stroke-width:1.2}
+  .cj-nom{fill:var(--text);font-family:Fraunces,Georgia,serif;font-size:14px;font-weight:600}
+  .cj-nom.it{font-style:italic}
+  .cj-est{fill:var(--dim);font-family:"JetBrains Mono",monospace;font-size:9.5px}
+  .cj-fila{font-family:"JetBrains Mono",monospace;font-size:10.5px}
+  .cj-fila .sg{fill:var(--dim)}
+  .cj-at{fill:var(--attr-on-dark)}
+  .cj-me{fill:var(--mth-on-dark)}
+  .cj-ti{fill:var(--dim)}
+  .rel-gen{stroke:var(--cls);stroke-width:1.6;fill:none}
+  .rel-real{stroke:var(--mth-on-dark);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+  .rel-asoc{stroke:var(--text);stroke-width:1.4;fill:none}
+  /* la composicion se dibuja igual que la asociacion: lo que cambia es el rombo */
+  .rel-comp{stroke:var(--text);stroke-width:1.4;fill:none}
+  .tri-gen{fill:var(--desk);stroke:var(--cls);stroke-width:1.6}
+  .tri-real{fill:var(--desk);stroke:var(--mth-on-dark);stroke-width:1.6}
+  .rombo{fill:var(--text);stroke:var(--text);stroke-width:1.4}
+  .mult{fill:var(--amber);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600}
+
+  .par{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:13px 0;
+    border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);animation:fade .3s ease-out}
+  .par .q{min-width:270px;flex:1;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+  .par .q b{color:var(--cls);font-weight:600}
+  .par .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:5px 11px;font-size:12.5px}
+  .par .op:hover{border-color:var(--text);color:var(--text)}
+  .par .listo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mth-on-dark)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+
+  .preguntas{list-style:none;padding:0;margin:8px 0 0;max-width:62ch}
+  .preguntas li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);font-size:15.5px}
+  .preguntas li::before{content:"?";position:absolute;left:0;top:9px;color:var(--amber);
+    font-family:"JetBrains Mono",monospace;font-size:13px}
+  .preguntas li span{display:block;color:var(--dim);font-size:14px;margin-top:3px}
+
+  /* hoja de referencia */
+  .hoja{border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+  .hoja .fila{display:grid;grid-template-columns:130px 1fr;gap:0;border-bottom:1px solid var(--line)}
+  .hoja .fila:last-child{border-bottom:0}
+  .hoja .sim{padding:12px 14px;border-right:1px solid var(--line);
+    background:color-mix(in srgb,var(--line) 20%,transparent);display:flex;align-items:center;justify-content:center}
+  .hoja .sim svg{display:block}
+  .hoja .sim .txt{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--amber)}
+  .hoja .dsc{padding:12px 16px;font-size:14.5px}
+  .hoja .dsc b{display:block;font-family:Fraunces,serif;font-size:15.5px;margin-bottom:2px}
+  .hoja .dsc small{color:var(--dim);font-size:13.5px;display:block;margin-top:3px}
+  .hoja .dsc .pasito{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--amber)}
+</style>
+</head>
+<body data-paso="10">
+
+<header class="hero wrap">
+  <div class="kick">Bloque 1 · Paso 10 de 13</div>
+  <h1>El diagrama<br>completo</h1>
+  <p class="col">No hay nada nuevo en este paso. Están las nueve clases del sistema y faltan seis relaciones: para cada par, elige la notación que corresponde. Todo lo que necesitas ya lo viste.</p>
+  <div class="note hand">si sale, el bloque 1 está terminado ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Arma las relaciones que faltan</h2>
+    <p class="col">Te dejé dos puestas de ejemplo: <code>Factura</code> heredando y el <code>InformeDiario</code> con su contrato. Las otras seis van por tu cuenta. Las multiplicidades las pongo yo cuando aciertes la relación.</p>
+
+    <div class="marco"><svg id="svg" viewBox="0 0 960 580" role="img" aria-label="Diagrama de clases completo del sistema"></svg></div>
+
+    <div class="contador" id="contador"></div>
+    <div id="pares"></div>
+    <div id="aviso"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>Lo que ese dibujo ya responde</h2>
+    <p class="col">Un diagrama no sirve por estar bonito: sirve si contesta preguntas que de otro modo habría que ir a buscar leyendo código. Mira el tuyo y contesta estas, todas se ven de un vistazo.</p>
+    <ul class="preguntas">
+      <li>Si borro una boleta, ¿qué más se borra?
+        <span>El rombo relleno hacia <code>Linea</code> lo dice: las líneas. El producto no, porque esa es una línea simple.</span></li>
+      <li>¿Puede existir una boleta sin cliente?
+        <span>El <code>1</code> del lado de <code>Cliente</code> dice que no.</span></li>
+      <li>¿Dónde agrego un campo que necesitan todos los documentos?
+        <span>En <code>DocumentoTributario</code>, una sola vez. El triángulo marca quiénes lo reciben.</span></li>
+      <li>¿Qué cosas puedo mandar a la impresora?
+        <span>Todo lo que tenga una línea punteada hacia <code>Imprimible</code>, aunque no se parezcan en nada entre sí.</span></li>
+      <li>¿Qué pasa si mañana hay un documento nuevo?
+        <span>Cuelga del mismo triángulo y escribe lo suyo. Nada de lo que ya existe se toca — eso lo probaste en el paso 7.</span></li>
+    </ul>
+    <p class="col" style="margin-top:18px">Ninguna de esas respuestas requiere abrir un solo archivo de código. Eso es para lo que sirve.</p>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Ahora con lo tuyo</h2>
+    <p class="col">La farmacia fue una excusa. El método es el mismo para cualquier sistema que tengas que modelar, y cabe en cinco preguntas en este orden:</p>
+    <ol class="preguntas" style="list-style:decimal;padding-left:20px">
+      <li style="padding-left:6px">Escribe en castellano, en cuatro o cinco frases, lo que hace el sistema. Sin términos técnicos.
+        <span>Si no lo puedes escribir, todavía no lo entiendes lo suficiente para modelarlo.</span></li>
+      <li style="padding-left:6px">Subraya los sustantivos. Descarta los que son valores de otra cosa.
+        <span>Los que quedan son tus clases candidatas. Paso 3.</span></li>
+      <li style="padding-left:6px">Para cada par que se relacione, pregúntate qué muere con qué.
+        <span>Si la parte no sobrevive al todo, rombo relleno. Si sobrevive, línea simple. Pasos 4 y 5.</span></li>
+      <li style="padding-left:6px">Busca lo que esté escrito más de una vez. Súbelo — pero solo si pasa el «es un».
+        <span>Si no pasa, lo que necesitas es una interfaz, no una clase padre. Pasos 6 y 8.</span></li>
+      <li style="padding-left:6px">Busca los <code>if</code> que preguntan de qué tipo es algo.
+        <span>Cada uno de esos es un método que debería vivir en las clases. Paso 7.</span></li>
+    </ol>
+    <p class="col" style="margin-top:18px">Con eso tienes un modelo de dominio. Lo que todavía no tienes es la respuesta a si está <b>bien hecho</b> — y esa es justamente la pregunta del bloque 2.</p>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Hoja de referencia</h2>
+    <p class="col">Toda la notación de los diez pasos en un solo lugar. Esta es la página para dejar abierta cuando estés leyendo el diagrama de otra persona.</p>
+    <div class="hoja" id="hoja"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=11"></script>
+<script src="paso.js?v=11"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 10;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 11;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es
@@ -33,7 +33,7 @@
     { n: 7,  slug: "paso-07", titulo: "Polimorfismo: el cierre de caja",       listo: true  },
     { n: 8,  slug: "paso-08", titulo: "Clase abstracta e interfaz",               listo: true  },
     { n: 9,  slug: "paso-09", titulo: "Diagrama de secuencia: los mensajes en el tiempo", listo: true  },
-    { n: 10, slug: "paso-10", titulo: "El diagrama completo",                     listo: false },
+    { n: 10, slug: "paso-10", titulo: "El diagrama completo",                     listo: true  },
     // Bloque 2 · Si esta bien hecho
     { n: 11, slug: "paso-11", titulo: "Cohesión: por qué se busca alta",          listo: false },
     { n: 12, slug: "paso-12", titulo: "Acoplamiento: por qué se busca bajo",      listo: false },

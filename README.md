@@ -99,8 +99,11 @@ Branch: `main` / `/ (root)`**. En un par de minutos queda publicado en
 
 | Bloque | Pasos | Estado |
 |---|---|---|
-| 1 · Qué es | 1 — 10 | paso 1 listo |
+| 1 · Qué es | 1 — 10 | **completo** |
 | 2 · Si está bien hecho | 11 — 13 | pendiente |
+
+El paso 10 cierra el bloque 1 con una **hoja de referencia** de toda la notación
+UML del curso: trece símbolos con su significado y el paso donde aparece cada uno.
 
 El ejemplo es uno solo en todo el curso: una boleta de farmacia con sus líneas de
 detalle, su cliente y sus formas de pago. Cada concepto aparece porque hace falta
