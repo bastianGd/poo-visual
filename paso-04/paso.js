@@ -246,6 +246,8 @@
      'Multiplicidad <span class="en">(multiplicity)</span><small>Cuántos objetos de un lado se relacionan con uno del otro. Se lee desde el extremo opuesto: el <code>1..*</code> junto a <code>Linea</code> dice que <i>una boleta</i> tiene de una a muchas líneas. Notación: <code>1</code>, <code>0..1</code>, <code>1..*</code>, <code>0..*</code> o <code>*</code>, y también rangos fijos como <code>2..5</code>.</small>'],
     ["Que <code>1</code> diera un campo y <code>1..*</code> diera una lista",
      'Navegabilidad <span class="en">(navigability)</span><small>Desde qué lado se puede llegar al otro. Si <code>Boleta</code> guarda sus líneas pero <code>Linea</code> no guarda su boleta, la asociación se recorre en un solo sentido y en UML se marca con una flecha abierta en la punta navegable.</small>'],
+    ["Que alguien tenga que negarse a crear una boleta sin líneas",
+     'Constructor <span class="en">(constructor)</span><small>El método que corre al crear el objeto, y el único momento en que se puede exigir algo <i>antes</i> de que exista. En C# lleva el nombre de la clase y no declara tipo de retorno; <code>new Boleta(…)</code> es quien lo llama. Si recibe algo que rompe una regla, lanza una excepción y el objeto no alcanza a nacer — que es exactamente lo que hace falta para que el <code>1..*</code> del diagrama sea verdad.</small>'],
     ["Haber escrito <code>1..*</code> y no <code>0..*</code>",
      'Restricción de integridad <span class="en">(integrity constraint)</span><small>El mínimo no lo puede garantizar el tipo: una <code>List</code> acepta estar vacía. Lo garantiza el constructor, que se niega a crear una boleta sin líneas. La multiplicidad en el diagrama es una promesa que alguien tiene que cumplir en el código.</small>']
   ];

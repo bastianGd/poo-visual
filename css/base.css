@@ -75,6 +75,19 @@ button{font:inherit;color:inherit;cursor:pointer;font-family:Karla,sans-serif}
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
 }
 
+/* ---------- 2a. Aviso de que falta JavaScript ----------
+   Las secciones de una leccion vienen con hidden y las revela el JS a medida
+   que el visitante hace cosas. Con JavaScript bloqueado la leccion se ve como
+   un titulo y nada mas, sin explicacion. Esto lo dice y manda al glosario, que
+   es HTML estatico y funciona igual. No lleva el numero de terminos a
+   proposito: seria una tercera copia de un dato que ya vive en dos lados. */
+.sinjs{
+  border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));
+  background:color-mix(in srgb,var(--amber) 9%,transparent);
+  border-radius:3px;padding:16px 18px;margin:26px 0;max-width:60ch;font-size:15.5px;
+}
+.sinjs a{color:var(--amber)}
+
 /* ---------- 2b. Enlace de salto (lo inyecta js/chrome.js) ----------
    Primer elemento tabulable de cada pagina. La barra de arriba se repite
    en las 15 paginas, asi que sin esto quien navega con teclado pasa por

@@ -19,7 +19,9 @@ Sitio estático. Sin dependencias, sin compilación, sin backend.
 ├─ js/
 │  └─ chrome.js        navegación, progreso y enlace de salto
 ├─ glosario/
-│  └─ index.html       los 61 términos del curso, buscables y filtrables
+│  └─ index.html       GENERADO — no editar a mano (ver «El glosario se genera»)
+├─ herramientas/
+│  └─ glosario.py      genera y verifica el glosario desde los paso.js
 └─ paso-01/
    ├─ index.html       solo el contenido de la lección
    └─ paso.js          solo la lógica de la lección
@@ -46,10 +48,39 @@ Tres reglas que mantienen esto ordenado:
    agregarle el enlace y el `data-paso-item`
 6. En `paso-02/paso.js`, llamar a `POOVISUAL.completar(2)` cuando la lección
    termine, y publicar `window.revelarPaso` para quien ya la hizo
-7. **Subir `VERSION` en `js/chrome.js` y el `?v=` de los `<link>` y `<script>`
+7. **Regenerar el glosario**: `python3 herramientas/glosario.py --escribir`
+8. **Subir `VERSION` en `js/chrome.js` y el `?v=` de los `<link>` y `<script>`
    de todas las páginas.** Sin eso, quien ya visitó el sitio sigue viendo los
    archivos viejos en caché, y la navegación le va a decir que el paso nuevo
    está "en construcción"
+
+---
+
+## El glosario se genera
+
+`glosario/index.html` **no se edita a mano**. Sale de los arreglos `GLOSS` de
+cada `paso.js`, que es donde las definiciones se escriben una sola vez:
+
+```bash
+python3 herramientas/glosario.py             # verifica, no escribe nada
+python3 herramientas/glosario.py --escribir  # regenera el glosario
+```
+
+Verificar devuelve 1 si el glosario quedó atrasado respecto a las lecciones, así
+que sirve tal cual en un gancho de git si algún día quieres uno.
+
+El script ordena alfabéticamente, reparte los términos entre los dos bloques
+según el número del paso, arma el texto del buscador y actualiza el número de
+términos del `<title>`, las dos metas y la bajada. Lo único que hay que escribir
+es la definición, en el paso que la enseña.
+
+**Por qué generar y no cargar.** Las definiciones vivían escritas dos veces —en
+el `paso.js` y en el glosario— y eso es el total guardado del paso 2: dos fuentes
+de verdad, y tarde o temprano una queda vieja. La salida obvia habría sido que el
+glosario leyera las definiciones desde un JavaScript compartido, pero eso rompe
+algo que hoy funciona: el glosario es la única página del sitio que se ve entera
+con JavaScript bloqueado. Generar conserva las dos cosas — una sola fuente y
+HTML estático.
 
 ---
 
@@ -104,7 +135,7 @@ Branch: `main` / `/ (root)`**. En un par de minutos queda publicado en
 | 1 · Qué es | 1 — 10 | **completo** |
 | 2 · Si está bien hecho | 11 — 13 | **completo** |
 
-**Los trece pasos están publicados**, más el **glosario**: los 61 términos del
+**Los trece pasos están publicados**, más el **glosario**: los 64 términos del
 curso en una página, en orden alfabético, con buscador y filtro por bloque.
 Cada entrada enlaza al paso donde el término aparece.
 
@@ -173,6 +204,10 @@ así que copiarla alcanza:
 - **El foco nunca se borra.** Si un botón desaparece al apretarlo, hay que mandar
   el foco a alguna parte antes (normalmente al `<main>`), o el visitante queda
   parado al principio de la página sin aviso.
+- **Cada lección lleva su `<noscript>`.** Las secciones vienen con `hidden` y las
+  revela el JS, así que con JavaScript bloqueado la lección se ve como un título
+  y nada más. El aviso lo explica y manda al glosario, que es estático y funciona.
+  La portada y el glosario no lo necesitan: se ven enteros sin JavaScript.
 - **Los colores nuevos se miden.** Mínimo 4,5:1 contra su fondo para texto, 3:1
   para bordes e íconos. La paleta de `base.css` ya cumple con margen.
 - **Hay dos rojos y no son intercambiables.** `#c0362c` es el rojo del papel: sobre

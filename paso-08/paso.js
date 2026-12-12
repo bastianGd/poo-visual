@@ -283,8 +283,10 @@
 
   /* ---------- terminologia ---------- */
   var GLOSS = [
+    ["Haber dejado en el padre <i>qué</i> hace cada documento, sin decir <i>cómo</i>",
+     'Abstracción <span class="en">(abstraction)</span><small>Quedarse con lo que importa para resolver el problema y descartar el resto. Es lo que hicieron las dos herramientas de este paso, cada una a su manera: nombrar la operación y no comprometerse con su implementación. Junto con el <b>encapsulamiento</b> del paso 2, la <b>herencia</b> del 6 y el <b>polimorfismo</b> del 7, completa los cuatro conceptos con que suele resumirse la programación orientada a objetos — y es el único de los cuatro que no es una construcción del lenguaje, sino una decisión de quien modela.</small>'],
     ["La caja con «interface» de la que salen líneas punteadas",
-     'Interfaz <span class="en">(interface)</span><small>Un contrato: la lista de operaciones que una clase se compromete a ofrecer, sin decir cómo. No guarda atributos ni estado. Una clase puede implementar todas las que quiera, vengan de donde vengan.</small>'],
+     'Interfaz <span class="en">(interface)</span><small>Un contrato: la lista de operaciones que una clase se compromete a ofrecer, sin decir cómo. No guarda estado. Una clase puede implementar todas las que quiera, vengan de donde vengan. Un matiz por si lo ves en código moderno: desde C# 8 una interfaz <i>puede</i> traer una implementación por defecto, y desde C# 11 miembros estáticos abstractos. Son excepciones para no romper contratos ya publicados, no la forma normal de usarlas.</small>'],
     ["<code>DocumentoTributario</code>, que tiene atributos pero no se puede instanciar",
      'Clase abstracta <span class="en">(abstract class)</span><small>A medio camino: aporta estado y código ya escrito, y además exige que las hijas completen lo que falta. No se puede crear una instancia suya — <code>new DocumentoTributario()</code> no compila. En UML, su nombre va en cursiva.</small>'],
     ["La línea punteada con triángulo hueco",

@@ -246,7 +246,7 @@
     ["La flecha punteada de vuelta con el 13.440",
      'Retorno <span class="en">(reply message)</span><small>El valor que devuelve la llamada. Se dibuja punteado y con punta abierta. Se omite cuando no aporta nada y se dibuja cuando el valor es parte de lo que se quiere explicar.</small>'],
     ["La barra vertical gruesa sobre la línea de vida",
-     'Barra de activación <span class="en">(execution occurrence)</span><small>El tramo en que ese objeto está ejecutando algo. Permite ver de un vistazo quién tiene el control en cada momento y cuánto dura cada llamada.</small>'],
+     'Barra de activación <span class="en">(execution specification)</span><small>El tramo en que ese objeto está ejecutando algo. Permite ver de un vistazo quién tiene el control en cada momento y cuánto dura cada llamada. Vas a encontrarla con otros nombres: la especificación la llama <i>ExecutionSpecification</i>, en UML 1 era <i>activación</i>, y algunas herramientas le dicen <i>foco de control</i> <span class="en">(focus of control)</span>.</small>'],
     ["El rectángulo <code>loop</code> que encierra un mensaje",
      'Fragmento combinado <span class="en">(combined fragment)</span><small>Encierra una parte de la secuencia y le pone una regla. Los más usados: <code>loop</code> para lo que se repite, <code>alt</code> para caminos alternativos (el if del diagrama) y <code>opt</code> para lo que puede o no ocurrir. La condición va entre corchetes.</small>']
   ];

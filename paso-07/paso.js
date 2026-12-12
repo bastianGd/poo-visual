@@ -207,7 +207,7 @@
   /* ---------- terminologia ---------- */
   var GLOSS = [
     ["Que el mismo <code>AporteAlCierre()</code> diera resultados distintos según el documento",
-     'Polimorfismo <span class="en">(polymorphism)</span><small>Del griego: muchas formas. Una misma llamada se comporta distinto según el objeto que la recibe. Quien llama no necesita saber cuál es: por eso el bucle quedó en dos líneas y dejó de cambiar.</small>'],
+     'Polimorfismo <span class="en">(polymorphism)</span><small>Del griego: muchas formas. Una misma llamada se comporta distinto según el objeto que la recibe. Quien llama no necesita saber cuál es: por eso el bucle quedó en dos líneas y dejó de cambiar. Precisión por si te cruzas con los otros: este es el <b>polimorfismo de subtipos</b> <span class="en">(subtype polymorphism)</span>, el que se quiere decir cuando se dice «polimorfismo» a secas. Hay dos más. El <b>paramétrico</b> <span class="en">(parametric)</span> son los genéricos — el <code>List&lt;Linea&gt;</code> del paso 4 ya era uno. Y el <b>ad-hoc</b> es la sobrecarga, la que está dos filas más abajo. Los tres son polimorfismo; solo este cambia el comportamiento en tiempo de ejecución.</small>'],
     ["Que cada hija escribiera su propia versión del método",
      'Sobrescritura <span class="en">(override)</span><small>Una subclase reemplaza la implementación heredada. En C# el método del padre se marca <code>virtual</code> o <code>abstract</code> y el de la hija lleva <code>override</code>. No confundir con <b>sobrecarga</b> <span class="en">(overload)</span>, que es otra cosa: varios métodos con el mismo nombre y distintos parámetros en la misma clase.</small>'],
     ["Que el padre declarara el método sin poder responderlo",
