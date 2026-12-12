@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 12 · Acoplamiento — POO Visual</title>
+<meta name="description" content="Elige una clase y mira cuántas otras hay que revisar si la cambias. Dos arreglos concretos bajan el radio de daño: hablarle a la interfaz y pedir en vez de hurgar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 12 · Acoplamiento: por qué se busca bajo">
+<meta property="og:description" content="Elige una clase y mira cuántas hay que revisar si la cambias. Dos arreglos concretos bajan el radio de daño.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-12/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=13">
+<style>
+  .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));
+    border-radius:999px;padding:4px 12px;margin-bottom:14px}
+
+  .marco{overflow-x:auto;border:1px solid var(--line);border-radius:4px;
+    background:var(--desk);padding:14px 10px;margin:10px 0 14px}
+  .marco svg{display:block;min-width:820px;width:100%;height:auto}
+  .nd{fill:color-mix(in srgb,var(--cls) 12%,var(--desk));stroke:var(--cls);stroke-width:1.2;
+    transition:fill .3s,stroke .3s}
+  .nd.origen{fill:color-mix(in srgb,var(--amber) 30%,var(--desk));stroke:var(--amber);stroke-width:2}
+  .nd.tocada{fill:rgba(192,54,44,.26);stroke:#c0362c;stroke-width:1.6}
+  .nd.iface{fill:color-mix(in srgb,var(--mth-on-dark) 12%,var(--desk));stroke:var(--mth-on-dark)}
+  .nd-txt{fill:var(--text);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;pointer-events:none}
+  .nd-est{fill:var(--dim);font-family:"JetBrains Mono",monospace;font-size:9px;pointer-events:none}
+  .dep{stroke:var(--dim);stroke-width:1.3;fill:none;stroke-dasharray:6 4;transition:stroke .3s}
+  .dep.viva{stroke:#c0362c;stroke-width:1.8}
+  .dep.real{stroke:var(--mth-on-dark);stroke-dasharray:6 4;stroke-width:1.5}
+  .cab{stroke:var(--dim);stroke-width:1.3;fill:none}
+  .cab.viva{stroke:#c0362c;stroke-width:1.8}
+  .cab.real{stroke:var(--mth-on-dark);stroke-width:1.5}
+  .toque{cursor:pointer}
+
+  .escenarios{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 10px}
+  .escenarios .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:7px 13px;font-size:13.5px;font-family:"JetBrains Mono",monospace}
+  .escenarios .op:hover{border-color:var(--text);color:var(--text)}
+  .escenarios .op.activo{border-color:var(--amber);color:var(--amber)}
+  .radio{font-family:"JetBrains Mono",monospace;font-size:13px;padding:10px 14px;border-radius:4px;
+    display:inline-block;margin:4px 0 0;animation:fade .3s}
+  .radio.mal{color:#c0362c;border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
+  .radio.bien{color:var(--mth-on-dark);border:1px solid color-mix(in srgb,var(--mth-on-dark) 45%,var(--line));
+    background:color-mix(in srgb,var(--mth-on-dark) 10%,transparent)}
+
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  .arreglo{border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin:12px 0;
+    max-width:62ch;transition:border-color .2s}
+  .arreglo.hecho{border-color:color-mix(in srgb,var(--mth-on-dark) 45%,var(--line))}
+  .arreglo h3{font-size:16.5px;margin-bottom:6px}
+  .arreglo p{font-size:14.5px;color:var(--dim);margin:0 0 10px}
+  .arreglo .listo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mth-on-dark)}
+  pre.code{margin:8px 0 12px}
+</style>
+</head>
+<body data-paso="12">
+
+<header class="hero wrap">
+  <div class="bloque2">Bloque 2 · Si está bien hecho</div>
+  <div class="kick">Paso 12 de 13</div>
+  <h1>Acoplamiento</h1>
+  <p class="col">La cohesión miraba hacia adentro de una clase. El acoplamiento mira hacia afuera: <b>cuánto sabe una clase de las tripas de las otras</b>. Y se mide igual de concreto — contando a quién arrastras cuando tocas algo.</p>
+  <div class="note hand">elige una clase y mira el daño ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>El radio de daño</h2>
+    <p class="col">Estas son las seis clases que quedaron del paso anterior, con una flecha punteada por cada «esta necesita a esta otra». Elige una y mira qué se prende: en rojo, todo lo que habría que revisar si la cambias.</p>
+    <p class="col" style="font-size:14.5px">Cuento a quien depende directamente de ella, y sigo más atrás <b>solo cuando alguien conoce estructura interna ajena</b>. Si una clase usa únicamente lo que su vecina ofrece por fuera, el cambio se detiene ahí. Cuando la atraviesa, no.</p>
+
+    <div class="escenarios" id="escenarios"></div>
+    <div class="marco"><svg id="svg" viewBox="0 0 880 430" role="img" aria-label="Mapa de dependencias entre clases"></svg></div>
+    <div id="radio"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>De dónde sale ese enredo</h2>
+    <p class="col">No es mala suerte: son dos costumbres concretas, y las dos se ven en el código.</p>
+
+    <div class="arreglo" id="arr1">
+      <h3>1 · La caja construye la impresora que usa</h3>
+      <pre class="code" id="cod1"></pre>
+      <p>Esa línea deja a <code>Caja</code> amarrada a una marca de impresora. Para cambiarla hay que editar la caja; para probarla sin imprimir, no hay forma.</p>
+      <button class="go" id="fix1" style="font-size:14px;padding:9px 15px">Hablarle a la interfaz</button>
+    </div>
+
+    <div class="arreglo" id="arr2">
+      <h3>2 · La impresora hurga adentro de la boleta</h3>
+      <pre class="code" id="cod2"></pre>
+      <p>Para armar una línea de texto, la impresora atraviesa tres objetos. Ahora conoce la estructura interna de los tres: cualquier cambio en cualquiera de ellos la rompe.</p>
+      <button class="go" id="fix2" style="font-size:14px;padding:9px 15px">Pedir en vez de hurgar</button>
+    </div>
+
+    <div id="aviso2"></div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>El mismo mapa, otra vez</h2>
+    <p class="col">Mira la flecha que cambió de sentido. Antes <code>Caja</code> apuntaba hacia abajo, a la impresora concreta; ahora las dos apuntan al mismo contrato, y la de la impresora apunta <b>hacia arriba</b>. Esa inversión tiene nombre y es la última letra de SOLID.</p>
+    <p class="col">Vuelve a elegir escenarios arriba y compara los números.</p>
+    <div id="comparacion"></div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Y el límite, que casi nadie menciona</h2>
+    <p class="col">Acoplamiento cero no existe: si dos clases no se conocen de ninguna forma, no colaboran, y un sistema donde nada colabora no hace nada. <b>El objetivo no es cero</b>: es que lo que una clase sepa de otra sea lo mínimo y lo más estable posible.</p>
+    <p class="col">Por eso se depende de interfaces en vez de clases concretas. Una interfaz es una promesa corta que casi no cambia; una clase concreta es un montón de detalles que cambian todo el tiempo.</p>
+    <p class="col">Y por eso también se puede exagerar: ponerle una interfaz a cada clase «por si acaso» agrega archivos y vueltas sin bajar nada. La interfaz se justifica cuando hay <b>más de una implementación posible</b>, o cuando lo que hay detrás es volátil — una impresora, una base de datos, un servicio externo.</p>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cinco términos. Dos de ellos los vas a escuchar mal usados a menudo.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=13"></script>
+<script src="paso.js?v=13"></script>
+</body>
+</html>

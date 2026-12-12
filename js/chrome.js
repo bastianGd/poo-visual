@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 12;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 13;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es
@@ -36,7 +36,7 @@
     { n: 10, slug: "paso-10", titulo: "El diagrama completo",                     listo: true  },
     // Bloque 2 · Si esta bien hecho
     { n: 11, slug: "paso-11", titulo: "Cohesión: por qué se busca alta",          listo: true  },
-    { n: 12, slug: "paso-12", titulo: "Acoplamiento: por qué se busca bajo",      listo: false },
+    { n: 12, slug: "paso-12", titulo: "Acoplamiento: por qué se busca bajo",      listo: true  },
     { n: 13, slug: "paso-13", titulo: "SOLID, un principio por paso",             listo: false }
   ];
 
