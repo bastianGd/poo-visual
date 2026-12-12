@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 11 · Cohesión — POO Visual</title>
+<meta name="description" content="Una clase Boleta que funciona perfecto y está mal hecha. Cuenta cuántos motivos distintos te obligan a tocar el mismo archivo y entiende por qué se busca cohesión alta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 11 · Cohesión: por qué se busca alta">
+<meta property="og:description" content="Una clase que funciona perfecto y está mal hecha. Cuenta cuántos motivos distintos te obligan a tocar el mismo archivo.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-11/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=12">
+<style>
+  .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));
+    border-radius:999px;padding:4px 12px;margin-bottom:14px}
+
+  .mole{max-width:420px;margin:10px 0 6px;background:var(--desk);animation:none}
+  .mole .cls-row{padding:5px 0}
+  .cls-row.clic{cursor:pointer;border-radius:3px;margin:0 -6px;padding-left:6px;padding-right:6px}
+  .cls-row.clic:hover{background:color-mix(in srgb,var(--amber) 14%,transparent)}
+  .cls-row.suyo{background:color-mix(in srgb,var(--mth-on-dark) 15%,transparent)}
+  .cls-row.ajeno{background:rgba(192,54,44,.16)}
+  .cls-row.ajeno .n{color:#c0362c}
+  .cls-row .veredicto{font-family:"JetBrains Mono",monospace;font-size:10.5px;float:right}
+  .cls-row.suyo .veredicto{color:var(--mth-on-dark)}
+  .cls-row.ajeno .veredicto{color:#c0362c}
+  .botonera{display:flex;gap:8px;margin:10px 0 0}
+  .botonera .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:5px 13px;font-size:13px}
+  .botonera .op:hover{border-color:var(--text);color:var(--text)}
+  .elegido{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--amber);margin-top:10px}
+
+  .frase-y{font-size:17px;line-height:1.75;max-width:60ch;margin:10px 0 6px}
+  .frase-y .y{color:#c0362c;font-weight:700}
+
+  /* motivos para cambiar */
+  .motivos{margin:8px 0 0;max-width:66ch}
+  .motivo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 0;
+    border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+  .motivo .q{flex:1;min-width:260px;font-size:15px}
+  .motivo .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:4px 12px;font-size:12.5px}
+  .motivo .op:hover{border-color:var(--text);color:var(--text)}
+  .motivo .archivo{font-family:"JetBrains Mono",monospace;font-size:12.5px;animation:fade .3s}
+  .motivo .archivo.mismo{color:#c0362c}
+  .motivo .archivo.propio{color:var(--mth-on-dark)}
+  .marcador{font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:12px;
+    padding:9px 13px;border-radius:4px;display:inline-block}
+  .marcador.mal{color:#c0362c;border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
+  .marcador.bien{color:var(--mth-on-dark);border:1px solid color-mix(in srgb,var(--mth-on-dark) 45%,var(--line));
+    background:color-mix(in srgb,var(--mth-on-dark) 10%,transparent)}
+
+  .repartidas{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 6px}
+  .repartidas .clsbox{max-width:232px;flex:0 0 auto;background:var(--desk);animation:lift .4s cubic-bezier(.2,.85,.2,1)}
+  .repartidas .desc{padding:10px 13px;font-size:13.5px;color:var(--dim);border-top:1px solid var(--line)}
+
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+</style>
+</head>
+<body data-paso="11">
+
+<header class="hero wrap">
+  <div class="bloque2">Bloque 2 · Si está bien hecho</div>
+  <div class="kick">Paso 11 de 13</div>
+  <h1>Cohesión</h1>
+  <p class="col">Hasta aquí, todo lo que armaste o funcionaba o no compilaba. Este bloque es distinto: vas a mirar una clase que funciona perfecto, está en producción y no tiene un solo error — y vas a poder decir, con argumentos, que está mal hecha.</p>
+  <div class="note hand">lo que funciona no siempre está bien ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>La boleta que creció</h2>
+    <p class="col">Dos años de pedidos chicos. Cada uno razonable en su momento: <i>que la boleta se imprima sola</i>, <i>que se guarde sola</i>, <i>que mande el correo al cliente</i>. Nadie hizo nada estúpido, y sin embargo mira cómo quedó.</p>
+    <p class="col">Para cada método, decide: <b>¿es asunto de la boleta, o se lo encajaron?</b></p>
+
+    <div class="clsbox mole" id="mole"></div>
+    <div class="contador" id="contador"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>La prueba de la palabra «y»</h2>
+    <p class="col">Intenta describir esa clase en una frase. No se puede sin ir encadenando:</p>
+    <p class="frase-y" id="fraseY"></p>
+    <p class="col">Ahí está el síntoma. No es que la palabra «y» esté prohibida — una clase puede hacer dos cosas que sean la misma cosa vista de cerca. El problema es cuando une cosas que <b>cambian por motivos distintos</b>.</p>
+    <p class="col">Y eso último se puede contar, que es lo que vamos a hacer.</p>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>Cuenta los motivos</h2>
+    <p class="col">Cinco cosas que pueden pasar en esta farmacia durante el próximo año. Ninguna tiene que ver con las otras. Para cada una, ¿qué archivo hay que abrir?</p>
+    <div class="motivos" id="motivosAntes"></div>
+    <div id="marcadorAntes"></div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Repartir por motivo, no por tamaño</h2>
+    <p class="col">La solución no es «partir la clase en dos porque es muy larga». Es <b>agrupar lo que cambia junto y separar lo que cambia por separado</b>. Los métodos ajenos que marcaste ya te dicen dónde cortar.</p>
+    <button class="go" id="repartir">Repartir en clases con un solo motivo</button>
+    <div class="repartidas" id="repartidas"></div>
+    <div id="despuesBloque" hidden>
+      <p class="col" style="margin-top:20px">Ahora cada caja se describe sin encadenar nada. Y los mismos cinco eventos de antes:</p>
+      <div class="motivos" id="motivosDespues"></div>
+      <div id="marcadorDespues"></div>
+      <p class="col" style="margin-top:20px">Fíjate en lo que <b>no</b> pasó: la boleta sigue haciendo exactamente lo mismo que antes para quien la usa. No se arregló ningún error, porque no había ninguno. Lo que cambió es cuánto cuesta el próximo cambio.</p>
+    </div>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Ahora sí, la terminología</h2>
+    <p class="col">Cinco términos, y el último es el que vas a escuchar en cualquier revisión de código.</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=12"></script>
+<script src="paso.js?v=12"></script>
+</body>
+</html>
