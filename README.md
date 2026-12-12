@@ -100,7 +100,9 @@ Branch: `main` / `/ (root)`**. En un par de minutos queda publicado en
 | Bloque | Pasos | Estado |
 |---|---|---|
 | 1 · Qué es | 1 — 10 | **completo** |
-| 2 · Si está bien hecho | 11 — 13 | pendiente |
+| 2 · Si está bien hecho | 11 — 13 | **completo** |
+
+**Los trece pasos están publicados.**
 
 El paso 10 cierra el bloque 1 con una **hoja de referencia** de toda la notación
 UML del curso: trece símbolos con su significado y el paso donde aparece cada uno.

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paso 13 · SOLID — POO Visual</title>
+<meta name="description" content="Tres de los cinco principios ya los aplicaste en pasos anteriores sin saber que tenían nombre. Aquí van los dos que faltan y la advertencia que casi nadie hace.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paso 13 · SOLID, los cinco principios">
+<meta property="og:description" content="Tres de los cinco ya los aplicaste sin saber que tenían nombre. Aquí van los dos que faltan y la advertencia que casi nadie hace.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/paso-13/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=14">
+<style>
+  .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));
+    border-radius:999px;padding:4px 12px;margin-bottom:14px}
+
+  .letras{display:grid;gap:12px;margin:12px 0 4px}
+  .letra{border:1px solid var(--line);border-radius:6px;padding:14px 16px;
+    display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;transition:border-color .3s}
+  .letra .l{font-family:Fraunces,serif;font-size:34px;font-weight:600;color:var(--line);
+    line-height:1;text-align:center;transition:color .3s}
+  .letra.hecha{border-color:color-mix(in srgb,var(--mth-on-dark) 45%,var(--line))}
+  .letra.hecha .l{color:var(--mth-on-dark)}
+  .letra.nueva{border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
+  .letra.nueva .l{color:var(--amber)}
+  .letra h3{font-size:16.5px;margin-bottom:3px}
+  .letra .reg{color:var(--dim);font-size:14.5px;margin:0 0 9px}
+  .letra .ops{display:flex;flex-wrap:wrap;gap:8px}
+  .letra .op{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:4px;padding:4px 12px;font-size:12.5px;font-family:"JetBrains Mono",monospace}
+  .letra .op:hover{border-color:var(--text);color:var(--text)}
+  .letra .donde{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mth-on-dark)}
+  .letra .donde span{color:var(--dim)}
+  .letra .pend{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--amber)}
+
+  .consola{background:#0c0e12;border:1px solid var(--line);border-radius:5px;
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:14px 16px;margin:12px 0;
+    line-height:1.7;min-height:92px}
+  .consola .ok{color:var(--mth-on-dark)}
+  .consola .boom{color:#c0362c;font-weight:600}
+  .consola .gris{color:var(--dim)}
+
+  /* matriz de segregacion */
+  .matriz{overflow-x:auto;margin:12px 0}
+  table.mx{border-collapse:collapse;min-width:520px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  table.mx th,table.mx td{border:1px solid var(--line);padding:9px 12px;text-align:center}
+  table.mx th{color:var(--dim);font-weight:400;font-size:11.5px}
+  table.mx th.cl{text-align:left;color:var(--text);font-weight:600}
+  table.mx td.si{color:var(--mth-on-dark)}
+  table.mx td.no{color:var(--dim);cursor:pointer}
+  table.mx td.no:hover{background:rgba(192,54,44,.14)}
+  table.mx td.cazada{background:rgba(192,54,44,.22);color:#c0362c;font-weight:600;cursor:default}
+
+  .chicas{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}
+  .chicas .clsbox{max-width:230px;flex:0 0 auto;background:var(--desk);animation:lift .4s cubic-bezier(.2,.85,.2,1)}
+  .chicas .quien{padding:9px 13px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace}
+
+  .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
+    padding:8px 0 8px 14px;margin:14px 0 0;max-width:62ch;animation:fade .3s ease-out}
+  .aviso.rojo{border-left-color:#c0362c}
+  .aviso b{color:var(--text)}
+  .contador{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+
+  .fin{border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:6px;
+    padding:22px 24px;margin:14px 0 4px;background:color-mix(in srgb,var(--amber) 6%,transparent)}
+  .fin h3{font-size:21px;margin-bottom:10px}
+  .fin p{font-size:15.5px;color:var(--dim);margin:0 0 12px;max-width:60ch}
+  .fin p:last-child{margin-bottom:0}
+  .fin b{color:var(--text)}
+</style>
+</head>
+<body data-paso="13">
+
+<header class="hero wrap">
+  <div class="bloque2">Bloque 2 · Si está bien hecho</div>
+  <div class="kick">Paso 13 de 13 · último</div>
+  <h1>SOLID</h1>
+  <p class="col">Cinco principios con un acrónimo pegajoso que se repiten en todas las entrevistas y se entienden en pocas. La buena noticia: <b>tres de los cinco ya los aplicaste</b> en pasos anteriores, resolviendo problemas concretos, antes de saber que tenían nombre.</p>
+  <div class="note hand">eso no fue casualidad ↓</div>
+</header>
+
+<main class="wrap">
+
+  <section class="beat" id="b1" style="padding-top:0">
+    <div class="bnum">1</div>
+    <h2>Tres ya los hiciste</h2>
+    <p class="col">Para cada uno de estos tres, ¿en qué paso del curso lo aplicaste? No busques: si hiciste el curso, te vas a acordar del problema aunque no del nombre.</p>
+    <div class="letras" id="letrasHechas"></div>
+    <div class="contador" id="contador1"></div>
+    <div id="aviso1"></div>
+  </section>
+
+  <section class="beat" id="b2" hidden>
+    <div class="bnum">2</div>
+    <h2>La L, que es la más incomprendida</h2>
+    <p class="col">Quedan dos. Esta es la que más gente repite sin entender, porque el ejemplo clásico que se enseña —el cuadrado y el rectángulo— no se parece a nada que vayas a programar.</p>
+    <p class="col">Aquí está en tu propio sistema. <code>GuiaDeDespacho</code> hereda de <code>DocumentoTributario</code>, que declara <code>Anular(motivo)</code>. Y una guía de despacho no se anula: se deja sin efecto de otra forma. Alguien resolvió así:</p>
+    <pre class="code" id="codL"></pre>
+    <p class="col">Pasa el «es un» del paso 6 sin problema: una guía <i>es</i> un documento tributario. Compila. Y ahora el contador anula los documentos rechazados del día:</p>
+    <div class="consola" id="consola"></div>
+    <button class="go" id="ejecutar">Ejecutar el cierre del día</button>
+    <div id="avisoL"></div>
+    <div id="arregloL" hidden>
+      <p class="col" style="margin-top:18px">El arreglo no es poner un <code>if</code> antes de llamar. Es que <code>Anular</code> nunca debió estar en la clase padre: <b>no todos los documentos se anulan</b>. Va en un contrato aparte, que solo firman los que de verdad pueden.</p>
+      <button class="go" id="arreglarL">Sacar Anular de la clase padre</button>
+    </div>
+    <div id="despuesL" hidden>
+      <pre class="code" id="codL2"></pre>
+      <p class="col">Ahora no hay nada que pueda fallar: el bucle solo recibe documentos que saben anularse. <b>El error dejó de ser posible en vez de ser manejado.</b></p>
+    </div>
+  </section>
+
+  <section class="beat" id="b3" hidden>
+    <div class="bnum">3</div>
+    <h2>La I, que es la más fácil</h2>
+    <p class="col">Lo que acabas de hacer tiene su propio principio, y es el que falta. Mira esta interfaz que alguien escribió para «unificar todos los documentos»:</p>
+    <p class="col">Marca las celdas donde una clase estaría <b>obligada a escribir un método que no usa</b>.</p>
+    <div class="matriz" id="matriz"></div>
+    <div class="contador" id="contador3"></div>
+    <div id="aviso3"></div>
+    <div id="arregloI" hidden>
+      <button class="go" id="separar">Separar en interfaces chicas</button>
+      <div class="chicas" id="chicas"></div>
+    </div>
+  </section>
+
+  <section class="beat" id="b4" hidden>
+    <div class="bnum">4</div>
+    <h2>Las cinco, y la advertencia</h2>
+    <div class="letras" id="letrasTodas"></div>
+    <p class="col" style="margin-top:22px">Ahora lo que casi nadie dice. <b>SOLID no es una lista de verificación.</b> Aplicar los cinco en todas partes, siempre, produce sistemas con el triple de archivos, interfaces de una sola implementación y capas de indirección que no sirven a nadie. Eso tiene nombre propio y no es un elogio: <b>sobreingeniería</b>.</p>
+    <p class="col">Los cinco principios son nombres para problemas que <i>ya existen</i>. Sirven cuando puedes señalar el dolor concreto: este archivo se abre por cinco motivos distintos; este <code>switch</code> está copiado en tres lugares; esta clase no se puede probar sin una base de datos. Si no puedes señalar el dolor, no hay nada que arreglar.</p>
+    <p class="col">Por eso los pusimos al final y no al principio. Primero los problemas, después los nombres — que es exactamente lo mismo que hicimos con los objetos en el paso 1.</p>
+  </section>
+
+  <section class="beat" id="b5" hidden>
+    <div class="bnum">5</div>
+    <h2>Terminaste</h2>
+    <div class="fin">
+      <h3>Trece pasos.</h3>
+      <p>Empezaste sacando una fila de una tabla y terminaste discutiendo sobreingeniería. En el medio aprendiste a leer y escribir un diagrama de clases, uno de objetos y uno de secuencia, sin haber tenido nunca una clase de UML.</p>
+      <p>Lo que queda por hacer no está en este sitio: es <b>aplicarlo a algo tuyo</b>. El método de cinco preguntas del paso 10 está hecho para eso, y funciona igual con un sistema de laboratorio, un cotizador o lo que tengas a mano.</p>
+      <p>Y una última cosa, por si sirve: que algo funcione y que esté bien hecho son dos preguntas distintas. La primera te la responde el computador. La segunda, con lo del bloque 2, ahora te la puedes responder tú.</p>
+    </div>
+    <p class="col" style="margin-top:22px">La terminología de este paso, para cerrar:</p>
+    <button class="go" id="showNames">Abrir la terminología</button>
+    <div id="namesHolder" style="margin-top:24px"></div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=14"></script>
+<script src="paso.js?v=14"></script>
+</body>
+</html>
