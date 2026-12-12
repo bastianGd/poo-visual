@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 25;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 26;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es

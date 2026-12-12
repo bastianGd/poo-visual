@@ -93,7 +93,7 @@
   var MAL = {
     gen:  "Herencia significa «es un». Si no puedes decir en voz alta «un A es un B» sin que suene raro, no es esto.",
     real: "La realización es implementar un contrato, y los contratos son las cajas con «interface». Acá no hay ninguna de las dos en juego.",
-    comp: "El rombo relleno exige que la parte muera con el todo y que pertenezca a uno solo. Pregúntate si eso se cumple aquí.",
+    comp: "La composición — el rombo relleno — exige que la parte muera con el todo y que pertenezca a uno solo. Pregúntate si eso se cumple aquí.",
     asoc: "La línea simple es la relación sin compromiso: ninguno es dueño del otro ni desciende del otro. Aquí hay algo más fuerte."
   };
 

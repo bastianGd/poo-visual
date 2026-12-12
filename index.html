@@ -12,11 +12,24 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/base.css?v=25">
+<link rel="stylesheet" href="css/base.css?v=26">
 <style>
   .portada{padding-top:60px;padding-bottom:20px}
   .portada h1{font-size:clamp(34px,7.4vw,66px);margin:16px 0 20px;font-variation-settings:"opsz" 110;max-width:17ch}
   .portada .lead{font-size:19.5px;color:var(--dim);max-width:56ch;margin:0 0 18px}
+  /* qué se espera que el lector ya sepa. Va antes del botón a propósito:
+     decide si entra o cierra, y eso se decide antes de empezar. */
+  .portada .espera{font-size:16px;color:var(--dim);max-width:56ch;margin:0 0 22px;
+    border-left:2px solid color-mix(in srgb,var(--amber) 40%,var(--line));padding-left:14px}
+  .portada .espera b{color:var(--text)}
+  /* El botón no reemplaza al orden de lectura: "Por qué está hecho así" sigue
+     primero para quien quiera leerlo. Esto es para quien ya decidió entrar. */
+  .empezar{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    border:1px solid color-mix(in srgb,var(--amber) 48%,var(--line));
+    background:color-mix(in srgb,var(--amber) 12%,transparent);
+    padding:13px 22px;border-radius:3px;font-size:16.5px;
+    transition:background .15s,transform .15s}
+  .empezar:hover{background:color-mix(in srgb,var(--amber) 21%,transparent);transform:translateY(-1px)}
   .portada .firma{margin-top:26px}
   .porque{border-top:1px solid var(--line);padding:34px 0 10px}
   .porque h2{font-size:25px;margin-bottom:12px}
@@ -34,6 +47,8 @@
   <h1>Programación orientada a objetos, viéndola</h1>
   <p class="lead">Nadie te va a definir qué es un objeto. Vas a sacar uno de una tabla, romperlo un poco, y el nombre técnico se lo ponemos al final — cuando ya sepas de qué se trata.</p>
   <p class="lead">Cada paso agrega además la notación UML que registra ese concepto, así que al terminar sabes leer un diagrama de clases sin haber tenido nunca una clase de UML.</p>
+  <p class="espera">Los ejemplos de código están en <b>C#</b>, pero no hace falta saberlo: se explican línea por línea. Si alguna vez trabajaste con una tabla de datos, con eso basta para empezar.</p>
+  <a class="empezar" href="paso-01/">Empezar por el paso 1 <span aria-hidden="true">→</span></a>
   <div class="firma hand">para los que necesitamos ver algo antes de entenderlo ↓</div>
 </header>
 
@@ -103,6 +118,6 @@
   </div>
 </footer>
 
-<script src="js/chrome.js?v=25"></script>
+<script src="js/chrome.js?v=26"></script>
 </body>
 </html>

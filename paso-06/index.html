@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=25">
+<link rel="stylesheet" href="../css/base.css?v=26">
 <style>
   .lienzo{position:relative;margin:10px 0 16px}
   .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -44,6 +44,19 @@
   .prueba .veredicto{font-family:"JetBrains Mono",monospace;font-size:12.5px;white-space:nowrap}
   .prueba .veredicto.si{color:var(--mth-on-dark)}
   .prueba .veredicto.no{color:var(--err-on-dark)}
+
+  /* recuadro de los tres documentos, para quien no es de Chile */
+  .docs{border-left:2px solid color-mix(in srgb,var(--cls) 55%,var(--line));
+    padding:2px 0 2px 16px;margin:26px 0 4px;max-width:62ch}
+  .docs p{margin:0 0 10px;color:var(--dim);font-size:15px}
+  .docs .docs-tit{font-family:"JetBrains Mono",monospace;font-size:10.5px;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:color-mix(in srgb,var(--cls) 80%,var(--text));margin-bottom:7px}
+  .docs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:15px}
+  .docs dt{font-weight:700;white-space:nowrap}
+  .docs dd{margin:0;color:var(--dim)}
+  @media (max-width:560px){.docs dl{grid-template-columns:1fr;gap:2px 0}
+    .docs dd{margin-bottom:9px}}
 </style>
 </head>
 <body data-paso="6">
@@ -66,6 +79,21 @@
   </div>
 </noscript>
 
+  <!-- La diferencia entre los tres documentos es la que sostiene todo el paso:
+       si no se entiende, el argumento de "se comportan distinto" no llega. Para
+       un lector chileno es obvia; para el resto no tiene por qué serlo. -->
+  <aside class="docs">
+    <p class="docs-tit">Si no eres de Chile</p>
+    <p>Los tres documentos son reales y la diferencia entre ellos es la que sostiene este paso entero. Cambian los nombres según el país, no la idea:</p>
+    <dl>
+      <dt>Boleta</dt>
+      <dd>El comprobante de una venta a un consumidor final — el que te pasan en el mostrador.</dd>
+      <dt>Factura</dt>
+      <dd>El mismo comprobante, pero cuando quien compra es una empresa. Lleva sus datos tributarios, porque la va a usar para descontar impuestos.</dd>
+      <dt>Nota de crédito</dt>
+      <dd>El documento que anula o corrige uno anterior. No es una venta: resta.</dd>
+    </dl>
+  </aside>
 
   <section class="beat" id="b1" style="padding-top:0">
     <div class="bnum">1</div>
@@ -119,7 +147,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=25"></script>
-<script src="paso.js?v=25"></script>
+<script src="../js/chrome.js?v=26"></script>
+<script src="paso.js?v=26"></script>
 </body>
 </html>
