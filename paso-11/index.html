@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=22">
+<link rel="stylesheet" href="../css/base.css?v=23">
 <style>
   .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
     letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
@@ -25,10 +25,10 @@
   .cls-row.clic:hover{background:color-mix(in srgb,var(--amber) 14%,transparent)}
   .cls-row.suyo{background:color-mix(in srgb,var(--mth-on-dark) 15%,transparent)}
   .cls-row.ajeno{background:rgba(192,54,44,.16)}
-  .cls-row.ajeno .n{color:#c0362c}
+  .cls-row.ajeno .n{color:var(--err-on-dark)}
   .cls-row .veredicto{font-family:"JetBrains Mono",monospace;font-size:10.5px;float:right}
   .cls-row.suyo .veredicto{color:var(--mth-on-dark)}
-  .cls-row.ajeno .veredicto{color:#c0362c}
+  .cls-row.ajeno .veredicto{color:var(--err-on-dark)}
   .botonera{display:flex;gap:8px;margin:10px 0 0}
   .botonera .op{border:1px solid var(--line);background:transparent;color:var(--dim);
     border-radius:4px;padding:5px 13px;font-size:13px}
@@ -36,7 +36,7 @@
   .elegido{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--amber);margin-top:10px}
 
   .frase-y{font-size:17px;line-height:1.75;max-width:60ch;margin:10px 0 6px}
-  .frase-y .y{color:#c0362c;font-weight:700}
+  .frase-y .y{color:var(--err-on-dark);font-weight:700}
 
   /* motivos para cambiar */
   .motivos{margin:8px 0 0;max-width:66ch}
@@ -47,14 +47,14 @@
     border-radius:4px;padding:4px 12px;font-size:12.5px}
   .motivo .op:hover{border-color:var(--text);color:var(--text)}
   .motivo .archivo{font-family:"JetBrains Mono",monospace;font-size:12.5px;animation:fade .3s}
-  .motivo .archivo.mismo{color:#c0362c}
+  .motivo .archivo.mismo{color:var(--err-on-dark)}
   .motivo .archivo.propio{color:var(--mth-on-dark)}
   /* en angosto el enunciado toma la fila entera: si no, el primer boton se
      cuela a su derecha solo en las preguntas cortas y queda desalineado */
   @media (max-width:620px){.motivo .q{flex:1 1 100%;min-width:0}}
   .marcador{font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:12px;
     padding:9px 13px;border-radius:4px;display:inline-block}
-  .marcador.mal{color:#c0362c;border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
+  .marcador.mal{color:var(--err-on-dark);border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
   .marcador.bien{color:var(--mth-on-dark);border:1px solid color-mix(in srgb,var(--mth-on-dark) 45%,var(--line));
     background:color-mix(in srgb,var(--mth-on-dark) 10%,transparent)}
 
@@ -135,7 +135,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=22"></script>
-<script src="paso.js?v=22"></script>
+<script src="../js/chrome.js?v=23"></script>
+<script src="paso.js?v=23"></script>
 </body>
 </html>

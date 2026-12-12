@@ -130,7 +130,10 @@
     { q: "La farmacia compra una impresora de otra marca", archivo: "ImpresoraDeDocumentos.cs",
       ops: ["ImpresoraDeDocumentos.cs", "Boleta.cs", "Caja.cs"],
       noExiste: "imprimir vive dentro de la boleta" },
-    { q: "Migran la base de datos de Access a SQL Server", archivo: "RepositorioDeBoletas.cs",
+    // No nombra tecnologias a proposito: el punto es que cambio el LUGAR donde
+    // se guardan las boletas, no cual motor reemplaza a cual. Nombrarlos
+    // envejece la leccion y mete un escenario de soporte TI en una farmacia.
+    { q: "Cambian la base de datos donde se guardan las boletas", archivo: "RepositorioDeBoletas.cs",
       ops: ["RepositorioDeBoletas.cs", "Producto.cs", "Boleta.cs"],
       noExiste: "el SQL está escrito dentro de la boleta" },
     { q: "Cambian de proveedor de correo", archivo: "ServicioDeCorreo.cs",
