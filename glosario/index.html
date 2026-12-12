@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario · 61 términos de POO y UML en español — POO Visual</title>
+<meta name="description" content="61 términos de programación orientada a objetos y UML explicados en español, con su palabra en inglés y el ejemplo concreto donde aparece cada uno. Buscable.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glosario de POO y UML en español">
+<meta property="og:description" content="61 términos explicados en castellano, con su palabra en inglés y el ejemplo concreto donde aparece cada uno.">
+<meta property="og:url" content="https://bastiangd.github.io/poo-visual/glosario/">
+<meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/base.css?v=18">
+<style>
+  .buscador{position:sticky;top:0;z-index:5;background:var(--bg);
+    padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .buscador input{width:100%;max-width:460px;background:var(--desk);border:1px solid var(--line);
+    border-radius:6px;padding:11px 14px;color:var(--text);font-family:Karla,sans-serif;font-size:16px}
+  .buscador input:focus{outline:none;border-color:var(--amber)}
+  .buscador input::placeholder{color:var(--dim)}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .filtros button{border:1px solid var(--line);background:transparent;color:var(--dim);
+    border-radius:999px;padding:4px 13px;font-size:12.5px;font-family:"JetBrains Mono",monospace}
+  .filtros button:hover{border-color:var(--text);color:var(--text)}
+  .filtros button.on{border-color:var(--amber);color:var(--amber)}
+  .cuenta{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+    letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+
+  .term{padding:20px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+    max-width:66ch}
+  .term[hidden]{display:none}
+  .term h2{font-size:21px;margin-bottom:7px}
+  .term .def{margin:0 0 8px;color:var(--dim);font-size:15.5px}
+  .term .def b{color:var(--text)}
+  .term .cuando{margin:0 0 9px;font-size:14px;color:var(--dim);
+    border-left:2px solid color-mix(in srgb,var(--amber) 45%,var(--line));padding-left:12px}
+  /* muchas frases empiezan con "Que...", asi que no admiten un "lo viste
+     cuando:" delante; una etiqueta aparte funciona con todas */
+  .term .cuando .et{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--amber) 75%,var(--dim));
+    margin-bottom:3px}
+  .term .ir{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--amber);
+    text-decoration:none;border-bottom:1px solid transparent}
+  .term .ir:hover{border-bottom-color:var(--amber)}
+  .vacio{padding:40px 0;color:var(--dim);font-size:16px}
+  .vacio[hidden]{display:none}
+</style>
+</head>
+<body data-glosario="1">
+
+<header class="hero wrap">
+  <div class="kick">POO Visual · referencia</div>
+  <h1>Glosario</h1>
+  <p class="col">Los 61 términos del curso, en orden alfabético, cada uno con su palabra en inglés y con el momento concreto donde aparece. Si llegaste buscando uno solo, está arriba.</p>
+</header>
+
+<main class="wrap">
+  <div class="buscador">
+    <input type="search" id="q" placeholder="Buscar un término, en español o en inglés…"
+           autocomplete="off" aria-label="Buscar en el glosario">
+    <div class="filtros">
+      <button class="on" data-f="todos">todos</button>
+      <button data-f="1">bloque 1 · qué es</button>
+      <button data-f="2">bloque 2 · si está bien hecho</button>
+      <span class="cuenta" id="cuenta"></span>
+    </div>
+  </div>
+
+  <div id="lista">
+<article class="term" data-b="2" data-busca="acoplamiento coupling cuanto depende una clase de los detalles de otra.  se busca bajo , no cero: dos clases que no se conocen de ninguna forma tampoco colaboran. lo que se busca es que lo que una sepa de otra sea poco y estable. que tocar una clase obligara a revisar otras tres">
+  <h2>Acoplamiento <span class="en">(coupling)</span></h2>
+  <p class="def">Cuánto depende una clase de los detalles de otra. <b>Se busca bajo</b>, no cero: dos clases que no se conocen de ninguna forma tampoco colaboran. Lo que se busca es que lo que una sepa de otra sea poco y estable.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que tocar una clase obligara a revisar otras tres</p>
+  <a class="ir" href="../paso-12/">paso 12 →</a>
+</article>
+<article class="term" data-b="2" data-busca="acoplamiento necesario  las interfaces se justifican cuando hay mas de una implementacion posible o cuando lo de atras es volatil: hardware, base de datos, servicio externo. ponerle una a cada clase «por si acaso» agrega archivos e indireccion sin bajar el acoplamiento real, porque la interfaz termina cambiando cada vez que cambia su unica implementacion. haber dicho que no toda clase necesita una interfaz">
+  <h2>Acoplamiento necesario </h2>
+  <p class="def">Las interfaces se justifican cuando hay más de una implementación posible o cuando lo de atrás es volátil: hardware, base de datos, servicio externo. Ponerle una a cada clase «por si acaso» agrega archivos e indirección sin bajar el acoplamiento real, porque la interfaz termina cambiando cada vez que cambia su única implementación.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Haber dicho que no toda clase necesita una interfaz</p>
+  <a class="ir" href="../paso-12/">paso 12 →</a>
+</article>
+<article class="term" data-b="1" data-busca="agregacion aggregation rombo vacio. sugiere que algo es parte de otra cosa, sin comprometerse sobre el ciclo de vida ni la exclusividad. distintos autores y equipos la usan con sentidos distintos, asi que al leerla hay que preguntar que quiso decir quien la dibujo. para dibujar, se puede prescindir de ella. que el producto siguiera vivo sin la linea">
+  <h2>Agregación <span class="en">(aggregation)</span></h2>
+  <p class="def">Rombo vacío. Sugiere que algo es parte de otra cosa, sin comprometerse sobre el ciclo de vida ni la exclusividad. Distintos autores y equipos la usan con sentidos distintos, así que al leerla hay que preguntar qué quiso decir quien la dibujó. Para dibujar, se puede prescindir de ella.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que el producto siguiera vivo sin la línea</p>
+  <a class="ir" href="../paso-05/">paso 5 →</a>
+</article>
+<article class="term" data-b="1" data-busca="analisis de sustantivos y verbos noun-verb analysis tecnica descrita por russell abbott en 1983 y popularizada por grady booch: los sustantivos del enunciado son candidatos a clase, los verbos a operacion. es tosca y funciona: sigue siendo el primer paso que se ensena en analisis orientado a objetos. subrayar los sustantivos de la descripcion y convertirlos en candidatos">
+  <h2>Análisis de sustantivos y verbos <span class="en">(noun-verb analysis)</span></h2>
+  <p class="def">Técnica descrita por Russell Abbott en 1983 y popularizada por Grady Booch: los sustantivos del enunciado son candidatos a clase, los verbos a operación. Es tosca y funciona: sigue siendo el primer paso que se enseña en análisis orientado a objetos.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Subrayar los sustantivos de la descripción y convertirlos en candidatos</p>
+  <a class="ir" href="../paso-03/">paso 3 →</a>
+</article>
+<article class="term" data-b="1" data-busca="asociacion association una relacion estable entre dos clases: una necesita saber de la otra para hacer su trabajo. se dibuja como una linea simple. que exista una asociacion significa que, en el codigo, una clase guarda una referencia a la otra. la linea que dibujaste entre dos cajas">
+  <h2>Asociación <span class="en">(association)</span></h2>
+  <p class="def">Una relación estable entre dos clases: una necesita saber de la otra para hacer su trabajo. Se dibuja como una línea simple. Que exista una asociación significa que, en el código, una clase guarda una referencia a la otra.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La línea que dibujaste entre dos cajas</p>
+  <a class="ir" href="../paso-04/">paso 4 →</a>
+</article>
+<article class="term" data-b="1" data-busca="atributos attributes los datos que el objeto almacena. tambien se les dice  campos   (fields)  o  variables de instancia . en uml van en el compartimento del medio. numero, fecha, cliente, lineas">
+  <h2>Atributos <span class="en">(attributes)</span></h2>
+  <p class="def">Los datos que el objeto almacena. También se les dice <b>campos</b> <span class="en">(fields)</span> o <b>variables de instancia</b>. En UML van en el compartimento del medio.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Número, fecha, cliente, líneas</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="barra de activacion execution occurrence el tramo en que ese objeto esta ejecutando algo. permite ver de un vistazo quien tiene el control en cada momento y cuanto dura cada llamada. la barra vertical gruesa sobre la linea de vida">
+  <h2>Barra de activación <span class="en">(execution occurrence)</span></h2>
+  <p class="def">El tramo en que ese objeto está ejecutando algo. Permite ver de un vistazo quién tiene el control en cada momento y cuánto dura cada llamada.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La barra vertical gruesa sobre la línea de vida</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="1" data-busca="caso de uso use case describe lo que una persona logra con el sistema, no lo que una clase ejecuta. vive en otro diagrama y en otro momento del analisis. confundirlo con un metodo es el error mas comun al empezar. que  compra  quedara fuera">
+  <h2>Caso de uso <span class="en">(use case)</span></h2>
+  <p class="def">Describe lo que una persona logra con el sistema, no lo que una clase ejecuta. Vive en otro diagrama y en otro momento del análisis. Confundirlo con un método es el error más común al empezar.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que <code>compra</code> quedara fuera</p>
+  <a class="ir" href="../paso-03/">paso 3 →</a>
+</article>
+<article class="term" data-b="1" data-busca="ciclo de vida lifecycle el criterio que de verdad distingue. no sirve preguntarse si algo &quot;es parte de&quot; otra cosa, porque en castellano casi todo es parte de algo. sirve preguntarse: si elimino el todo, ¿la parte queda sin sentido? si la respuesta es si, es composicion. la pregunta de que muere con que">
+  <h2>Ciclo de vida <span class="en">(lifecycle)</span></h2>
+  <p class="def">El criterio que de verdad distingue. No sirve preguntarse si algo "es parte de" otra cosa, porque en castellano casi todo es parte de algo. Sirve preguntarse: si elimino el todo, ¿la parte queda sin sentido? Si la respuesta es sí, es composición.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La pregunta de qué muere con qué</p>
+  <a class="ir" href="../paso-05/">paso 5 →</a>
+</article>
+<article class="term" data-b="1" data-busca="clase class la definicion de la estructura y el comportamiento comunes. no es una boleta: es el tipo del que las boletas son instancias. resumiste las tres en una sola descripcion">
+  <h2>Clase <span class="en">(class)</span></h2>
+  <p class="def">La definición de la estructura y el comportamiento comunes. No es una boleta: es el tipo del que las boletas son instancias.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Resumiste las tres en una sola descripción</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="clase abstracta abstract class a medio camino: aporta estado y codigo ya escrito, y ademas exige que las hijas completen lo que falta. no se puede crear una instancia suya —  new documentotributario()  no compila. en uml, su nombre va en cursiva.  documentotributario , que tiene atributos pero no se puede instanciar">
+  <h2>Clase abstracta <span class="en">(abstract class)</span></h2>
+  <p class="def">A medio camino: aporta estado y código ya escrito, y además exige que las hijas completen lo que falta. No se puede crear una instancia suya — <code>new DocumentoTributario()</code> no compila. En UML, su nombre va en cursiva.</p>
+  <p class="cuando"><span class="et">dónde apareció</span><code>DocumentoTributario</code>, que tiene atributos pero no se puede instanciar</p>
+  <a class="ir" href="../paso-08/">paso 8 →</a>
+</article>
+<article class="term" data-b="1" data-busca="clase candidata candidate class no todo sustantivo sobrevive el filtro. se descartan los que son atributos, los sinonimos de otro sustantivo y los que nombran el contexto en vez del sistema. candidata quiere decir eso: todavia no esta decidido. la pregunta de si algo tiene vida propia o es un valor de otra cosa">
+  <h2>Clase candidata <span class="en">(candidate class)</span></h2>
+  <p class="def">No todo sustantivo sobrevive el filtro. Se descartan los que son atributos, los sinónimos de otro sustantivo y los que nombran el contexto en vez del sistema. Candidata quiere decir eso: todavía no está decidido.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La pregunta de si algo tiene vida propia o es un valor de otra cosa</p>
+  <a class="ir" href="../paso-03/">paso 3 →</a>
+</article>
+<article class="term" data-b="2" data-busca="clase dios god class la que termina sabiendo de todo porque fue el lugar mas comodo para poner cada cosa nueva. nunca se crea de una vez: crece a pedidos razonables, uno por uno, y por eso es dificil de frenar a tiempo. la  boleta  con siete metodos de cinco mundos distintos">
+  <h2>Clase Dios <span class="en">(god class)</span></h2>
+  <p class="def">La que termina sabiendo de todo porque fue el lugar más cómodo para poner cada cosa nueva. Nunca se crea de una vez: crece a pedidos razonables, uno por uno, y por eso es difícil de frenar a tiempo.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La <code>Boleta</code> con siete métodos de cinco mundos distintos</p>
+  <a class="ir" href="../paso-11/">paso 11 →</a>
+</article>
+<article class="term" data-b="2" data-busca="cohesion cohesion cuanto tienen que ver entre si las cosas que viven dentro de una misma clase.  se busca alta : que todo lo de adentro sirva al mismo proposito y cambie por el mismo motivo. es una propiedad del diseno, no del funcionamiento — por eso no se detecta ejecutando el programa. que cinco motivos sin relacion tocaran el mismo archivo">
+  <h2>Cohesión <span class="en">(cohesion)</span></h2>
+  <p class="def">Cuánto tienen que ver entre sí las cosas que viven dentro de una misma clase. <b>Se busca alta</b>: que todo lo de adentro sirva al mismo propósito y cambie por el mismo motivo. Es una propiedad del diseño, no del funcionamiento — por eso no se detecta ejecutando el programa.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que cinco motivos sin relación tocaran el mismo archivo</p>
+  <a class="ir" href="../paso-11/">paso 11 →</a>
+</article>
+<article class="term" data-b="1" data-busca="comportamiento behaviour un metodo existe cuando el objeto  hace  algo con sus datos. los verbos de posesion solo declaran atributos. si al terminar el analisis todos tus verbos eran de ese tipo, es senal de que modelaste una base de datos, no objetos. que  guarda ,  tiene  e  indica  no fueran metodos">
+  <h2>Comportamiento <span class="en">(behaviour)</span></h2>
+  <p class="def">Un método existe cuando el objeto <i>hace</i> algo con sus datos. Los verbos de posesión solo declaran atributos. Si al terminar el análisis todos tus verbos eran de ese tipo, es señal de que modelaste una base de datos, no objetos.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que <code>guarda</code>, <code>tiene</code> e <code>indica</code> no fueran métodos</p>
+  <a class="ir" href="../paso-03/">paso 3 →</a>
+</article>
+<article class="term" data-b="1" data-busca="composicion composition relacion todo-parte donde la parte no sobrevive al todo y pertenece a un unico todo. rombo relleno del lado del todo. es la unica de las tres que impone una obligacion concreta sobre el codigo: quien es el todo responde por el ciclo de vida de sus partes. que las lineas murieran junto con la boleta">
+  <h2>Composición <span class="en">(composition)</span></h2>
+  <p class="def">Relación todo-parte donde la parte no sobrevive al todo y pertenece a un único todo. Rombo relleno del lado del todo. Es la única de las tres que impone una obligación concreta sobre el código: quien es el todo responde por el ciclo de vida de sus partes.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que las líneas murieran junto con la boleta</p>
+  <a class="ir" href="../paso-05/">paso 5 →</a>
+</article>
+<article class="term" data-b="1" data-busca="despacho dinamico dynamic dispatch el mecanismo detras de todo esto. la variable es del tipo del padre, pero el metodo que se ejecuta lo decide el objeto real en el momento de la llamada, no el compilador. es lo que hace posible que el bucle no sepa con que esta hablando. que el bucle eligiera la version correcta en tiempo de ejecucion">
+  <h2>Despacho dinámico <span class="en">(dynamic dispatch)</span></h2>
+  <p class="def">El mecanismo detrás de todo esto. La variable es del tipo del padre, pero el método que se ejecuta lo decide el objeto real en el momento de la llamada, no el compilador. Es lo que hace posible que el bucle no sepa con qué está hablando.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que el bucle eligiera la versión correcta en tiempo de ejecución</p>
+  <a class="ir" href="../paso-07/">paso 7 →</a>
+</article>
+<article class="term" data-b="1" data-busca="diagrama de clases class diagram notacion uml, el diagrama estructural mas usado. nombre arriba, atributos al medio, metodos abajo.  –  marca lo privado y  +  lo publico — eso es  visibilidad   (visibility) , y es el tema del paso 2. la caja violeta de tres compartimentos">
+  <h2>Diagrama de clases <span class="en">(class diagram)</span></h2>
+  <p class="def">Notación UML, el diagrama estructural más usado. Nombre arriba, atributos al medio, métodos abajo. <code>–</code> marca lo privado y <code>+</code> lo público — eso es <b>visibilidad</b> <span class="en">(visibility)</span>, y es el tema del paso 2.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La caja violeta de tres compartimentos</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="diagrama de objetos object diagram notacion uml. muestra instancias concretas en un instante. el subrayado significa precisamente &quot;esto es un objeto, no una clase&quot;. la tarjeta de papel, con valores reales y el nombre subrayado">
+  <h2>Diagrama de objetos <span class="en">(object diagram)</span></h2>
+  <p class="def">Notación UML. Muestra instancias concretas en un instante. El subrayado significa precisamente "esto es un objeto, no una clase".</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La tarjeta de papel, con valores reales y el nombre subrayado</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="diagrama de secuencia sequence diagram diagrama  de comportamiento : muestra una ejecucion concreta, no la estructura. el de clases dice que existe; este dice que ocurre y en que orden. se dibuja uno por escenario importante, no uno por sistema. el diagrama entero, con el tiempo corriendo hacia abajo">
+  <h2>Diagrama de secuencia <span class="en">(sequence diagram)</span></h2>
+  <p class="def">Diagrama <b>de comportamiento</b>: muestra una ejecución concreta, no la estructura. El de clases dice qué existe; este dice qué ocurre y en qué orden. Se dibuja uno por escenario importante, no uno por sistema.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El diagrama entero, con el tiempo corriendo hacia abajo</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="1" data-busca="encapsulamiento encapsulation que el objeto sea el unico responsable de su propia consistencia. no es esconder datos por secreto: es que no exista ninguna forma, desde afuera, de dejarlo en un estado invalido. cerrarle la puerta al total">
+  <h2>Encapsulamiento <span class="en">(encapsulation)</span></h2>
+  <p class="def">Que el objeto sea el único responsable de su propia consistencia. No es esconder datos por secreto: es que no exista ninguna forma, desde afuera, de dejarlo en un estado inválido.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Cerrarle la puerta al total</p>
+  <a class="ir" href="../paso-02/">paso 2 →</a>
+</article>
+<article class="term" data-b="1" data-busca="estado state el conjunto de valores que un objeto tiene en un momento dado. dos instancias de la misma clase tienen estados independientes. cada una devolvio un total distinto">
+  <h2>Estado <span class="en">(state)</span></h2>
+  <p class="def">El conjunto de valores que un objeto tiene en un momento dado. Dos instancias de la misma clase tienen estados independientes.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Cada una devolvió un total distinto</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="estado derivado derived state un dato que puede obtenerse a partir de otros. guardarlo crea dos fuentes de verdad, y tarde o temprano una queda vieja. la regla practica: si se puede calcular, no se guarda — salvo que midas que cuesta demasiado. el total dejo de guardarse y paso a calcularse">
+  <h2>Estado derivado <span class="en">(derived state)</span></h2>
+  <p class="def">Un dato que puede obtenerse a partir de otros. Guardarlo crea dos fuentes de verdad, y tarde o temprano una queda vieja. La regla práctica: si se puede calcular, no se guarda — salvo que midas que cuesta demasiado.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El total dejó de guardarse y pasó a calcularse</p>
+  <a class="ir" href="../paso-02/">paso 2 →</a>
+</article>
+<article class="term" data-b="1" data-busca="fragmento combinado combined fragment encierra una parte de la secuencia y le pone una regla. los mas usados:  loop  para lo que se repite,  alt  para caminos alternativos (el if del diagrama) y  opt  para lo que puede o no ocurrir. la condicion va entre corchetes. el rectangulo  loop  que encierra un mensaje">
+  <h2>Fragmento combinado <span class="en">(combined fragment)</span></h2>
+  <p class="def">Encierra una parte de la secuencia y le pone una regla. Los más usados: <code>loop</code> para lo que se repite, <code>alt</code> para caminos alternativos (el if del diagrama) y <code>opt</code> para lo que puede o no ocurrir. La condición va entre corchetes.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El rectángulo <code>loop</code> que encierra un mensaje</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="2" data-busca="hacer el error imposible  mejor que manejar un error es que no pueda ocurrir. si el bucle solo acepta  ianulable , no existe el caso en que llegue algo que no se anula: lo rechaza el compilador, no una excepcion en produccion. haber reemplazado un  throw  por una interfaz que la guia no firma">
+  <h2>Hacer el error imposible </h2>
+  <p class="def">Mejor que manejar un error es que no pueda ocurrir. Si el bucle solo acepta <code>IAnulable</code>, no existe el caso en que llegue algo que no se anula: lo rechaza el compilador, no una excepción en producción.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Haber reemplazado un <code>throw</code> por una interfaz que la guía no firma</p>
+  <a class="ir" href="../paso-13/">paso 13 →</a>
+</article>
+<article class="term" data-b="1" data-busca="herencia inheritance una clase recibe los atributos y metodos de otra sin volver a declararlos. en c# se escribe con dos puntos:  class factura : documentotributario . lo que se hereda no se copia: existe en un solo lugar. sacar los cuatro atributos repetidos a una clase de arriba">
+  <h2>Herencia <span class="en">(inheritance)</span></h2>
+  <p class="def">Una clase recibe los atributos y métodos de otra sin volver a declararlos. En C# se escribe con dos puntos: <code>class Factura : DocumentoTributario</code>. Lo que se hereda no se copia: existe en un solo lugar.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Sacar los cuatro atributos repetidos a una clase de arriba</p>
+  <a class="ir" href="../paso-06/">paso 6 →</a>
+</article>
+<article class="term" data-b="1" data-busca="herencia simple single inheritance c#, java y la mayoria permiten heredar de una sola clase, para evitar el problema del diamante: si dos padres traen el mismo metodo, cual gana. con interfaces no hay ambiguedad, porque no traen implementacion — por eso no hay limite. que  factura  pudiera firmar dos contratos y heredar de una sola clase">
+  <h2>Herencia simple <span class="en">(single inheritance)</span></h2>
+  <p class="def">C#, Java y la mayoría permiten heredar de una sola clase, para evitar el problema del diamante: si dos padres traen el mismo método, cuál gana. Con interfaces no hay ambigüedad, porque no traen implementación — por eso no hay límite.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que <code>Factura</code> pudiera firmar dos contratos y heredar de una sola clase</p>
+  <a class="ir" href="../paso-08/">paso 8 →</a>
+</article>
+<article class="term" data-b="1" data-busca="interfaz interface un contrato: la lista de operaciones que una clase se compromete a ofrecer, sin decir como. no guarda atributos ni estado. una clase puede implementar todas las que quiera, vengan de donde vengan. la caja con «interface» de la que salen lineas punteadas">
+  <h2>Interfaz <span class="en">(interface)</span></h2>
+  <p class="def">Un contrato: la lista de operaciones que una clase se compromete a ofrecer, sin decir cómo. No guarda atributos ni estado. Una clase puede implementar todas las que quiera, vengan de donde vengan.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La caja con «interface» de la que salen líneas punteadas</p>
+  <a class="ir" href="../paso-08/">paso 8 →</a>
+</article>
+<article class="term" data-b="2" data-busca="interfaz gorda fat interface la que agrupa capacidades que no siempre van juntas. obliga a implementar lo que no se usa y acopla a quien la implementa con metodos que no le importan. se arregla partiendola por capacidad, no por clase. la interfaz con cuatro metodos que nadie usaba completos">
+  <h2>Interfaz gorda <span class="en">(fat interface)</span></h2>
+  <p class="def">La que agrupa capacidades que no siempre van juntas. Obliga a implementar lo que no se usa y acopla a quien la implementa con métodos que no le importan. Se arregla partiéndola por capacidad, no por clase.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La interfaz con cuatro métodos que nadie usaba completos</p>
+  <a class="ir" href="../paso-13/">paso 13 →</a>
+</article>
+<article class="term" data-b="1" data-busca="invariante invariant una condicion que un objeto garantiza que siempre es verdadera. es el termino que explica todos los demas: se encapsula  para proteger un invariante , no por secreto. la regla que la boleta deberia cumplir siempre: su total es la suma de sus lineas">
+  <h2>Invariante <span class="en">(invariant)</span></h2>
+  <p class="def">Una condición que un objeto garantiza que siempre es verdadera. Es el término que explica todos los demás: se encapsula <b>para proteger un invariante</b>, no por secreto.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La regla que la boleta debería cumplir siempre: su total es la suma de sus líneas</p>
+  <a class="ir" href="../paso-02/">paso 2 →</a>
+</article>
+<article class="term" data-b="2" data-busca="inversion de dependencias dependency inversion la  d  de solid. las dos clases pasan a depender de la misma abstraccion, y la concreta apunta hacia arriba. es lo que permite reemplazar la impresora sin tocar la caja, y lo que hace posible probar la caja sin imprimir nada. que la flecha de  impresoratermica  se diera vuelta">
+  <h2>Inversión de dependencias <span class="en">(dependency inversion)</span></h2>
+  <p class="def">La <b>D</b> de SOLID. Las dos clases pasan a depender de la misma abstracción, y la concreta apunta hacia arriba. Es lo que permite reemplazar la impresora sin tocar la caja, y lo que hace posible probar la caja sin imprimir nada.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que la flecha de <code>ImpresoraTermica</code> se diera vuelta</p>
+  <a class="ir" href="../paso-12/">paso 12 →</a>
+</article>
+<article class="term" data-b="2" data-busca="inyeccion de dependencias dependency injection entregarle a un objeto lo que necesita, en vez de que el se lo fabrique. no requiere framework ninguno: en el 90% de los casos es exactamente lo que viste, un parametro en el constructor. que la caja recibiera la impresora en vez de construirla">
+  <h2>Inyección de dependencias <span class="en">(dependency injection)</span></h2>
+  <p class="def">Entregarle a un objeto lo que necesita, en vez de que él se lo fabrique. No requiere framework ninguno: en el 90% de los casos es exactamente lo que viste, un parámetro en el constructor.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que la caja recibiera la impresora en vez de construirla</p>
+  <a class="ir" href="../paso-12/">paso 12 →</a>
+</article>
+<article class="term" data-b="2" data-busca="ley de demeter law of demeter habla solo con tus vecinos inmediatos, no con los vecinos de tus vecinos. cada punto encadenado es una clase mas cuya estructura interna quedas obligado a conocer. la version corta:  pide, no hurgues .  boleta.lineas[0].producto.nombre ">
+  <h2>Ley de Deméter <span class="en">(Law of Demeter)</span></h2>
+  <p class="def">Habla solo con tus vecinos inmediatos, no con los vecinos de tus vecinos. Cada punto encadenado es una clase más cuya estructura interna quedas obligado a conocer. La versión corta: <b>pide, no hurgues</b>.</p>
+  <p class="cuando"><span class="et">dónde apareció</span><code>boleta.Lineas[0].Producto.Nombre</code></p>
+  <a class="ir" href="../paso-12/">paso 12 →</a>
+</article>
+<article class="term" data-b="1" data-busca="linea de vida lifeline representa a un participante a lo largo del tiempo. puede ser un objeto, un actor humano o un sistema externo. el nombre va en la cabecera con el formato  instancia : clase , igual que en el diagrama de objetos del paso 1. la linea punteada que baja de cada participante">
+  <h2>Línea de vida <span class="en">(lifeline)</span></h2>
+  <p class="def">Representa a un participante a lo largo del tiempo. Puede ser un objeto, un actor humano o un sistema externo. El nombre va en la cabecera con el formato <code>instancia : Clase</code>, igual que en el diagrama de objetos del paso 1.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La línea punteada que baja de cada participante</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="1" data-busca="mensaje sincrono synchronous message quien envia se queda esperando. es una llamada a metodo comun y corriente. la punta rellena es lo que la distingue del mensaje asincrono, que lleva punta abierta y significa que el emisor sigue sin esperar respuesta. la flecha solida con punta rellena">
+  <h2>Mensaje síncrono <span class="en">(synchronous message)</span></h2>
+  <p class="def">Quien envía se queda esperando. Es una llamada a método común y corriente. La punta rellena es lo que la distingue del mensaje asíncrono, que lleva punta abierta y significa que el emisor sigue sin esperar respuesta.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La flecha sólida con punta rellena</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="1" data-busca="metodo method una operacion que el objeto ejecuta sobre sus propios datos. tener los datos y las operaciones juntos en una misma unidad es el punto de partida del paradigma. calculartotal()">
+  <h2>Método <span class="en">(method)</span></h2>
+  <p class="def">Una operación que el objeto ejecuta sobre sus propios datos. Tener los datos y las operaciones juntos en una misma unidad es el punto de partida del paradigma.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>CalcularTotal()</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="metodo abstracto abstract method declarado pero sin cuerpo. obliga a toda clase hija a implementarlo: si una se olvida, no compila. es la diferencia entre confiar en que alguien se acuerde y que el compilador lo exija. en uml va en cursiva. que el padre declarara el metodo sin poder responderlo">
+  <h2>Método abstracto <span class="en">(abstract method)</span></h2>
+  <p class="def">Declarado pero sin cuerpo. Obliga a toda clase hija a implementarlo: si una se olvida, no compila. Es la diferencia entre confiar en que alguien se acuerde y que el compilador lo exija. En UML va en cursiva.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que el padre declarara el método sin poder responderlo</p>
+  <a class="ir" href="../paso-07/">paso 7 →</a>
+</article>
+<article class="term" data-b="1" data-busca="modelo de dominio domain model el mapa de los conceptos del negocio y de como se relacionan, antes de pensar en pantallas, bases de datos o lenguajes. se dibuja como diagrama de clases, y es el documento que se discute con quien te conto el problema. el conjunto de cajas que quedo">
+  <h2>Modelo de dominio <span class="en">(domain model)</span></h2>
+  <p class="def">El mapa de los conceptos del negocio y de cómo se relacionan, antes de pensar en pantallas, bases de datos o lenguajes. Se dibuja como diagrama de clases, y es el documento que se discute con quien te contó el problema.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El conjunto de cajas que quedó</p>
+  <a class="ir" href="../paso-03/">paso 3 →</a>
+</article>
+<article class="term" data-b="2" data-busca="motivo para cambiar reason to change la forma practica de medir esto. no importa si la clase es larga: importa cuantas cosas distintas del mundo real te obligan a editarla. una clase larga con un solo motivo esta bien; una corta con tres, no. haber contado eventos en vez de lineas de codigo">
+  <h2>Motivo para cambiar <span class="en">(reason to change)</span></h2>
+  <p class="def">La forma práctica de medir esto. No importa si la clase es larga: importa cuántas cosas distintas del mundo real te obligan a editarla. Una clase larga con un solo motivo está bien; una corta con tres, no.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Haber contado eventos en vez de líneas de código</p>
+  <a class="ir" href="../paso-11/">paso 11 →</a>
+</article>
+<article class="term" data-b="1" data-busca="multiplicidad multiplicity cuantos objetos de un lado se relacionan con uno del otro. se lee desde el extremo opuesto: el  1..*  junto a  linea  dice que  una boleta  tiene de una a muchas lineas. notacion:  1 ,  0..1 ,  1..* ,  0..*  o  * , y tambien rangos fijos como  2..5 . los numeros en las puntas de la linea">
+  <h2>Multiplicidad <span class="en">(multiplicity)</span></h2>
+  <p class="def">Cuántos objetos de un lado se relacionan con uno del otro. Se lee desde el extremo opuesto: el <code>1..*</code> junto a <code>Linea</code> dice que <i>una boleta</i> tiene de una a muchas líneas. Notación: <code>1</code>, <code>0..1</code>, <code>1..*</code>, <code>0..*</code> o <code>*</code>, y también rangos fijos como <code>2..5</code>.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Los números en las puntas de la línea</p>
+  <a class="ir" href="../paso-04/">paso 4 →</a>
+</article>
+<article class="term" data-b="1" data-busca="navegabilidad navigability desde que lado se puede llegar al otro. si  boleta  guarda sus lineas pero  linea  no guarda su boleta, la asociacion se recorre en un solo sentido y en uml se marca con una flecha abierta en la punta navegable. que  1  diera un campo y  1..*  diera una lista">
+  <h2>Navegabilidad <span class="en">(navigability)</span></h2>
+  <p class="def">Desde qué lado se puede llegar al otro. Si <code>Boleta</code> guarda sus líneas pero <code>Linea</code> no guarda su boleta, la asociación se recorre en un solo sentido y en UML se marca con una flecha abierta en la punta navegable.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que <code>1</code> diera un campo y <code>1..*</code> diera una lista</p>
+  <a class="ir" href="../paso-04/">paso 4 →</a>
+</article>
+<article class="term" data-b="1" data-busca="notacion de generalizacion  linea con un triangulo hueco en el extremo de la superclase. es la unica relacion de uml que se dibuja con triangulo, y apunta siempre hacia lo general. no confundir con el rombo del paso 5: aquel decia &quot;tiene&quot;, este dice &quot;es&quot;. el triangulo vacio apuntando hacia arriba">
+  <h2>Notación de generalización </h2>
+  <p class="def">Línea con un triángulo hueco en el extremo de la superclase. Es la única relación de UML que se dibuja con triángulo, y apunta siempre hacia lo general. No confundir con el rombo del paso 5: aquel decía "tiene", este dice "es".</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El triángulo vacío apuntando hacia arriba</p>
+  <a class="ir" href="../paso-06/">paso 6 →</a>
+</article>
+<article class="term" data-b="1" data-busca="objeto object tambien  instancia   (instance) . una entidad particular, con identidad y valores propios. crearla se dice  instanciar   (instantiate) , y en c# lo hace el operador  new . sacaste un registro de la tabla y quedo una boleta concreta">
+  <h2>Objeto <span class="en">(object)</span></h2>
+  <p class="def">También <b>instancia</b> <span class="en">(instance)</span>. Una entidad particular, con identidad y valores propios. Crearla se dice <b>instanciar</b> <span class="en">(instantiate)</span>, y en C# lo hace el operador <code>new</code>.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Sacaste un registro de la tabla y quedó una boleta concreta</p>
+  <a class="ir" href="../paso-01/">paso 1 →</a>
+</article>
+<article class="term" data-b="1" data-busca="polimorfismo polymorphism del griego: muchas formas. una misma llamada se comporta distinto segun el objeto que la recibe. quien llama no necesita saber cual es: por eso el bucle quedo en dos lineas y dejo de cambiar. que el mismo  aportealcierre()  diera resultados distintos segun el documento">
+  <h2>Polimorfismo <span class="en">(polymorphism)</span></h2>
+  <p class="def">Del griego: muchas formas. Una misma llamada se comporta distinto según el objeto que la recibe. Quien llama no necesita saber cuál es: por eso el bucle quedó en dos líneas y dejó de cambiar.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que el mismo <code>AporteAlCierre()</code> diera resultados distintos según el documento</p>
+  <a class="ir" href="../paso-07/">paso 7 →</a>
+</article>
+<article class="term" data-b="1" data-busca="principio abierto/cerrado open/closed principle abierto a extension, cerrado a modificacion: se agregan comportamientos nuevos creando clases, no editando el codigo que ya funcionaba. es la o de solid y vuelve en el bloque 2. la senal de que se esta violando es tener el mismo  switch  por tipo repartido en varios archivos. no haber tocado el bucle al agregar la guia de despacho">
+  <h2>Principio abierto/cerrado <span class="en">(open/closed principle)</span></h2>
+  <p class="def">Abierto a extensión, cerrado a modificación: se agregan comportamientos nuevos creando clases, no editando el código que ya funcionaba. Es la O de SOLID y vuelve en el bloque 2. La señal de que se está violando es tener el mismo <code>switch</code> por tipo repartido en varios archivos.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>No haber tocado el bucle al agregar la guía de despacho</p>
+  <a class="ir" href="../paso-07/">paso 7 →</a>
+</article>
+<article class="term" data-b="2" data-busca="principio de responsabilidad unica single responsibility principle una clase debe tener una sola razon para cambiar. es la  s  de solid y el primero de los cinco principios del paso 13. que sea el mas citado no lo hace el mas entendido: casi siempre se repite como «una clase, una cosa», que no es lo que dice. la regla completa que acabas de aplicar">
+  <h2>Principio de responsabilidad única <span class="en">(single responsibility principle)</span></h2>
+  <p class="def">Una clase debe tener una sola razón para cambiar. Es la <b>S</b> de SOLID y el primero de los cinco principios del paso 13. Que sea el más citado no lo hace el más entendido: casi siempre se repite como «una clase, una cosa», que no es lo que dice.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La regla completa que acabas de aplicar</p>
+  <a class="ir" href="../paso-11/">paso 11 →</a>
+</article>
+<article class="term" data-b="1" data-busca="principio de sustitucion liskov substitution si  b  hereda de  a , cualquier lugar que espere un  a  tiene que poder recibir un  b  sin enterarse. compartir campos no basta: heredar por conveniencia produce jerarquias que despues hay que desarmar enteras. es la l de solid, y vuelve en el bloque 2. rechazar que una nota de credito fuera una boleta">
+  <h2>Principio de sustitución <span class="en">(Liskov substitution)</span></h2>
+  <p class="def">Si <code>B</code> hereda de <code>A</code>, cualquier lugar que espere un <code>A</code> tiene que poder recibir un <code>B</code> sin enterarse. Compartir campos no basta: heredar por conveniencia produce jerarquías que después hay que desarmar enteras. Es la L de SOLID, y vuelve en el bloque 2.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Rechazar que una nota de crédito fuera una boleta</p>
+  <a class="ir" href="../paso-06/">paso 6 →</a>
+</article>
+<article class="term" data-b="1" data-busca="programar contra interfaces program to an interface depender del contrato y no de la clase concreta. es lo que permite reemplazar una implementacion sin tocar a quien la usa, y es la base de la d de solid — la inversion de dependencias, que llega en el bloque 2. preferir la interfaz cada vez que se podian las dos">
+  <h2>Programar contra interfaces <span class="en">(program to an interface)</span></h2>
+  <p class="def">Depender del contrato y no de la clase concreta. Es lo que permite reemplazar una implementación sin tocar a quien la usa, y es la base de la D de SOLID — la inversión de dependencias, que llega en el bloque 2.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Preferir la interfaz cada vez que se podían las dos</p>
+  <a class="ir" href="../paso-08/">paso 8 →</a>
+</article>
+<article class="term" data-b="1" data-busca="propiedad de solo lectura read-only property se puede leer desde afuera, pero no escribir. tiene  captador   (getter)  y no tiene  asignador   (setter) . en uml se anota  {readonly} ; en c# es una propiedad con cuerpo de expresion. la marca  {readonly}  que aparecio abajo">
+  <h2>Propiedad de solo lectura <span class="en">(read-only property)</span></h2>
+  <p class="def">Se puede leer desde afuera, pero no escribir. Tiene <b>captador</b> <span class="en">(getter)</span> y no tiene <b>asignador</b> <span class="en">(setter)</span>. En UML se anota <code>{readOnly}</code>; en C# es una propiedad con cuerpo de expresión.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La marca <code>{readOnly}</code> que apareció abajo</p>
+  <a class="ir" href="../paso-02/">paso 2 →</a>
+</article>
+<article class="term" data-b="1" data-busca="realizacion realization la notacion de implementar una interfaz. se distingue de la generalizacion del paso 6 solo por el trazo: continua para herencia, punteada para contrato. existe otra notacion mas compacta, la  paleta   (lollipop) : un circulito unido a la clase. la linea punteada con triangulo hueco">
+  <h2>Realización <span class="en">(realization)</span></h2>
+  <p class="def">La notación de implementar una interfaz. Se distingue de la generalización del paso 6 solo por el trazo: continua para herencia, punteada para contrato. Existe otra notación más compacta, la <b>paleta</b> <span class="en">(lollipop)</span>: un circulito unido a la clase.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La línea punteada con triángulo hueco</p>
+  <a class="ir" href="../paso-08/">paso 8 →</a>
+</article>
+<article class="term" data-b="1" data-busca="referencia colgante dangling reference un objeto que apunta a otro que ya no deberia existir. es la razon por la que en los sistemas reales los catalogos no se eliminan: se desactivan. un registro historico no puede depender de que nadie borre nada. la linea que quedo apuntando a un producto eliminado">
+  <h2>Referencia colgante <span class="en">(dangling reference)</span></h2>
+  <p class="def">Un objeto que apunta a otro que ya no debería existir. Es la razón por la que en los sistemas reales los catálogos no se eliminan: se desactivan. Un registro histórico no puede depender de que nadie borre nada.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La línea que quedó apuntando a un producto eliminado</p>
+  <a class="ir" href="../paso-05/">paso 5 →</a>
+</article>
+<article class="term" data-b="2" data-busca="responsabilidad responsibility lo que una clase se compromete a saber y a hacer. una clase cohesiva tiene una sola, aunque la cumpla con varios metodos. la prueba rapida: describirla en una frase sin encadenar cosas que no se parecen. haber preguntado por cada metodo si era asunto suyo">
+  <h2>Responsabilidad <span class="en">(responsibility)</span></h2>
+  <p class="def">Lo que una clase se compromete a saber y a hacer. Una clase cohesiva tiene una sola, aunque la cumpla con varios métodos. La prueba rápida: describirla en una frase sin encadenar cosas que no se parecen.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Haber preguntado por cada método si era asunto suyo</p>
+  <a class="ir" href="../paso-11/">paso 11 →</a>
+</article>
+<article class="term" data-b="1" data-busca="restriccion de integridad integrity constraint el minimo no lo puede garantizar el tipo: una  list  acepta estar vacia. lo garantiza el constructor, que se niega a crear una boleta sin lineas. la multiplicidad en el diagrama es una promesa que alguien tiene que cumplir en el codigo. haber escrito  1..*  y no  0..* ">
+  <h2>Restricción de integridad <span class="en">(integrity constraint)</span></h2>
+  <p class="def">El mínimo no lo puede garantizar el tipo: una <code>List</code> acepta estar vacía. Lo garantiza el constructor, que se niega a crear una boleta sin líneas. La multiplicidad en el diagrama es una promesa que alguien tiene que cumplir en el código.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Haber escrito <code>1..*</code> y no <code>0..*</code></p>
+  <a class="ir" href="../paso-04/">paso 4 →</a>
+</article>
+<article class="term" data-b="1" data-busca="retorno reply message el valor que devuelve la llamada. se dibuja punteado y con punta abierta. se omite cuando no aporta nada y se dibuja cuando el valor es parte de lo que se quiere explicar. la flecha punteada de vuelta con el 13.440">
+  <h2>Retorno <span class="en">(reply message)</span></h2>
+  <p class="def">El valor que devuelve la llamada. Se dibuja punteado y con punta abierta. Se omite cuando no aporta nada y se dibuja cuando el valor es parte de lo que se quiere explicar.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La flecha punteada de vuelta con el 13.440</p>
+  <a class="ir" href="../paso-09/">paso 9 →</a>
+</article>
+<article class="term" data-b="2" data-busca="sobreingenieria over-engineering resolver problemas que todavia no se tienen. produce interfaces de una sola implementacion, capas que solo reenvian llamadas y archivos que nadie sabe para que estan. es tan caro como no aplicar ningun principio, y mas dificil de deshacer. aplicar los cinco principios en todas partes">
+  <h2>Sobreingeniería <span class="en">(over-engineering)</span></h2>
+  <p class="def">Resolver problemas que todavía no se tienen. Produce interfaces de una sola implementación, capas que solo reenvían llamadas y archivos que nadie sabe para qué están. Es tan caro como no aplicar ningún principio, y más difícil de deshacer.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Aplicar los cinco principios en todas partes</p>
+  <a class="ir" href="../paso-13/">paso 13 →</a>
+</article>
+<article class="term" data-b="1" data-busca="sobrescritura override una subclase reemplaza la implementacion heredada. en c# el metodo del padre se marca  virtual  o  abstract  y el de la hija lleva  override . no confundir con  sobrecarga   (overload) , que es otra cosa: varios metodos con el mismo nombre y distintos parametros en la misma clase. que cada hija escribiera su propia version del metodo">
+  <h2>Sobrescritura <span class="en">(override)</span></h2>
+  <p class="def">Una subclase reemplaza la implementación heredada. En C# el método del padre se marca <code>virtual</code> o <code>abstract</code> y el de la hija lleva <code>override</code>. No confundir con <b>sobrecarga</b> <span class="en">(overload)</span>, que es otra cosa: varios métodos con el mismo nombre y distintos parámetros en la misma clase.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que cada hija escribiera su propia versión del método</p>
+  <a class="ir" href="../paso-07/">paso 7 →</a>
+</article>
+<article class="term" data-b="2" data-busca="solid  acronimo popularizado por michael feathers sobre principios recopilados por robert c. martin. no son leyes ni un orden de trabajo: son  nombres para problemas concretos , y sirven cuando puedes senalar el dolor. si no puedes senalarlo, no hay nada que arreglar. los cinco juntos">
+  <h2>SOLID </h2>
+  <p class="def">Acrónimo popularizado por Michael Feathers sobre principios recopilados por Robert C. Martin. No son leyes ni un orden de trabajo: son <b>nombres para problemas concretos</b>, y sirven cuando puedes señalar el dolor. Si no puedes señalarlo, no hay nada que arreglar.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Los cinco juntos</p>
+  <a class="ir" href="../paso-13/">paso 13 →</a>
+</article>
+<article class="term" data-b="1" data-busca="superclase y subclase base class, derived class tambien clase padre e hija, o base y derivada. en uml la relacion se llama  generalizacion   (generalization) : la de arriba es la version general de las de abajo. la caja de arriba y las tres de abajo">
+  <h2>Superclase y subclase <span class="en">(base class, derived class)</span></h2>
+  <p class="def">También clase padre e hija, o base y derivada. En UML la relación se llama <b>generalización</b> <span class="en">(generalization)</span>: la de arriba es la versión general de las de abajo.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>La caja de arriba y las tres de abajo</p>
+  <a class="ir" href="../paso-06/">paso 6 →</a>
+</article>
+<article class="term" data-b="2" data-busca="violacion de liskov liskov substitution violation un hijo que no puede reemplazar al padre en todos los lugares donde se lo espera. las senales mas comunes: un metodo heredado que lanza  notsupportedexception , uno que queda vacio, o quien usa la clase teniendo que preguntar de que tipo es antes de llamarla. el metodo heredado que lanzaba una excepcion">
+  <h2>Violación de Liskov <span class="en">(Liskov substitution violation)</span></h2>
+  <p class="def">Un hijo que no puede reemplazar al padre en todos los lugares donde se lo espera. Las señales más comunes: un método heredado que lanza <code>NotSupportedException</code>, uno que queda vacío, o quien usa la clase teniendo que preguntar de qué tipo es antes de llamarla.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El método heredado que lanzaba una excepción</p>
+  <a class="ir" href="../paso-13/">paso 13 →</a>
+</article>
+<article class="term" data-b="1" data-busca="visibilidad visibility quien puede tocar cada miembro. en uml:  +  publico  (public) ,  –  privado  (private) ,  #  protegido  (protected) . todo publico significa que nadie es responsable de nada. el  +  delante de cada atributo del diagrama">
+  <h2>Visibilidad <span class="en">(visibility)</span></h2>
+  <p class="def">Quién puede tocar cada miembro. En UML: <code>+</code> público <span class="en">(public)</span>, <code>–</code> privado <span class="en">(private)</span>, <code>#</code> protegido <span class="en">(protected)</span>. Todo público significa que nadie es responsable de nada.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>El <code>+</code> delante de cada atributo del diagrama</p>
+  <a class="ir" href="../paso-02/">paso 2 →</a>
+</article>
+<article class="term" data-b="1" data-busca="visibilidad protegida protected el tercer nivel, despues de publico y privado. accesible desde la propia clase y desde las que heredan de ella, cerrado para el resto. existe por la herencia: sin ella, no haria falta. que los atributos subieran con  #  y no con  – ">
+  <h2>Visibilidad protegida <span class="en">(protected)</span></h2>
+  <p class="def">El tercer nivel, después de público y privado. Accesible desde la propia clase y desde las que heredan de ella, cerrado para el resto. Existe por la herencia: sin ella, no haría falta.</p>
+  <p class="cuando"><span class="et">dónde apareció</span>Que los atributos subieran con <code>#</code> y no con <code>–</code></p>
+  <a class="ir" href="../paso-06/">paso 6 →</a>
+</article>
+  </div>
+  <p class="vacio" id="vacio" hidden>No hay ningún término con eso. Prueba con una palabra más corta, o en inglés.</p>
+</main>
+
+<script src="../js/chrome.js?v=18"></script>
+<script>
+(function () {
+  "use strict";
+  var q = document.getElementById("q");
+  var terms = [].slice.call(document.querySelectorAll(".term"));
+  var bloque = "todos";
+
+  function sinTildes(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function filtrar() {
+    var t = sinTildes(q.value.trim());
+    var n = 0;
+    terms.forEach(function (el) {
+      var okTexto = !t || el.dataset.busca.indexOf(t) > -1;
+      var okBloque = bloque === "todos" || el.dataset.b === bloque;
+      var ver = okTexto && okBloque;
+      el.hidden = !ver;
+      if (ver) n++;
+    });
+    document.getElementById("cuenta").textContent = n + (n === 1 ? " término" : " términos");
+    document.getElementById("vacio").hidden = n > 0;
+  }
+
+  q.addEventListener("input", filtrar);
+  document.querySelectorAll(".filtros button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".filtros button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      bloque = b.dataset.f;
+      filtrar();
+    });
+  });
+  filtrar();
+})();
+</script>
+</body>
+</html>

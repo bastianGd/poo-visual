@@ -20,7 +20,7 @@
 (function () {
   "use strict";
 
-  var VERSION = 17;   // subir en cada publicacion; rompe la cache del navegador
+  var VERSION = 18;   // subir en cada publicacion; rompe la cache del navegador
 
   var PASOS = [
     // Bloque 1 · Que es
@@ -43,7 +43,9 @@
   var K_COMPLETADOS = "poovisual.completados";
 
   var actual = document.body.dataset.paso ? parseInt(document.body.dataset.paso, 10) : null;
-  var base = actual ? "../" : "";
+  var esGlosario = document.body.dataset.glosario === "1";
+  // el glosario tambien cuelga de una subcarpeta, asi que sube un nivel igual
+  var base = (actual || esGlosario) ? "../" : "";
 
   /* ---------- progreso ----------
      Conveniencia local, nunca algo de lo que dependa la pagina:
@@ -80,8 +82,14 @@
     var hechos = completados().length;
     var centro = actual
       ? '<span class="here">Paso ' + String(actual).padStart(2, "0") + " / 13</span>"
-      : '<span class="here">' + (hechos ? hechos + " de 13 hechos" : "Índice") + "</span>";
-    el.innerHTML = '<div class="in"><a href="' + base + 'index.html">POO Visual</a>' + centro + "</div>";
+      : (esGlosario
+          ? '<span class="here">Glosario</span>'
+          : '<span class="here">' + (hechos ? hechos + " de 13 hechos" : "Índice") + "</span>");
+    var derecha = esGlosario
+      ? '<a href="' + base + 'index.html">los 13 pasos</a>'
+      : '<a href="' + base + 'glosario/">Glosario</a>';
+    el.innerHTML = '<div class="in"><a href="' + base + 'index.html">POO Visual</a>' +
+                   centro + derecha + "</div>";
     document.body.insertBefore(el, document.body.firstChild);
   }
   function marcaBarra() {
