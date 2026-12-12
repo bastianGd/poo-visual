@@ -299,6 +299,30 @@ pre.code .cm{color:var(--dim)}
 /* foco visible: quien navega con teclado tiene que ver donde esta parado */
 :is(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
 
+/* ---------- 13b. Invitacion a un cafe (Ko-fi) ----------
+   Boton propio y quieto, no el gif oficial de Ko-fi: ese va en bucle
+   infinito y sin forma de detenerlo, que incumple el criterio 2.2.2. La
+   taza va dibujada aqui en SVG, asi no entra ninguna imagen al repositorio
+   y hereda el color del texto. Mismo vocabulario que el resto del sitio:
+   un papel sobre el escritorio, torcido, que se endereza al pasar por
+   encima — igual que las instancias del paso 1. */
+.cafe-fila{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:22px}
+.cafe-nota{font-family:Caveat,cursive;font-size:19px;color:var(--hand);
+  line-height:1.2;transform:rotate(-.7deg);transform-origin:left}
+.cafe{
+  display:inline-flex;align-items:center;gap:11px;
+  background:var(--paper);color:var(--ink);text-decoration:none;
+  padding:10px 16px 10px 13px;border-radius:2px;
+  box-shadow:0 11px 24px -13px rgba(0,0,0,.6);
+  transform:rotate(-1.1deg);transform-origin:left;
+  transition:transform .2s,box-shadow .2s;
+}
+.cafe:hover{transform:rotate(0deg) translateY(-2px);box-shadow:0 15px 28px -13px rgba(0,0,0,.65)}
+.cafe svg{flex:0 0 auto;display:block;color:var(--ink)}
+.cafe .ttl{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.02em}
+.cafe .sub{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+  color:var(--ink2);margin-top:3px;letter-spacing:.03em}
+
 /* ---------- 14. Aviso de leccion ya completada ---------- */
 .yahecho{border-bottom:1px solid color-mix(in srgb,var(--mth-on-dark) 35%,var(--line));
   background:color-mix(in srgb,var(--mth-on-dark) 9%,transparent)}
