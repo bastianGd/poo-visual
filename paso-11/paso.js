@@ -121,23 +121,59 @@
   }
 
   /* ---------- motivos para cambiar ---------- */
+  // Boleta.cs va en una posicion distinta en cada fila: si fuera siempre la
+  // misma, se podria acertar por patron sin leer el enunciado.
+  // "archivo" es donde vive el cambio DESPUES de repartir. Antes de repartir la
+  // respuesta correcta es siempre Boleta.cs, y ese es el punto: el visitante
+  // elige el archivo logico y descubre que no existe.
   var MOTIVOS = [
-    { q: "La farmacia compra una impresora de otra marca", archivo: "ImpresoraDeDocumentos.cs" },
-    { q: "Migran la base de datos de Access a SQL Server", archivo: "RepositorioDeBoletas.cs" },
-    { q: "Cambian de proveedor de correo", archivo: "ServicioDeCorreo.cs" },
-    { q: "El SII cambia la regla del dígito verificador del RUT", archivo: "ValidadorDeRut.cs" },
-    { q: "Ahora las boletas llevan descuento por convenio", archivo: "Boleta.cs" }
+    { q: "La farmacia compra una impresora de otra marca", archivo: "ImpresoraDeDocumentos.cs",
+      ops: ["ImpresoraDeDocumentos.cs", "Boleta.cs", "Caja.cs"],
+      noExiste: "imprimir vive dentro de la boleta" },
+    { q: "Migran la base de datos de Access a SQL Server", archivo: "RepositorioDeBoletas.cs",
+      ops: ["RepositorioDeBoletas.cs", "Producto.cs", "Boleta.cs"],
+      noExiste: "el SQL está escrito dentro de la boleta" },
+    { q: "Cambian de proveedor de correo", archivo: "ServicioDeCorreo.cs",
+      ops: ["Boleta.cs", "ServicioDeCorreo.cs", "Cliente.cs"],
+      noExiste: "el correo lo manda la boleta" },
+    { q: "El SII cambia la regla del dígito verificador del RUT", archivo: "ValidadorDeRut.cs",
+      ops: ["ValidadorDeRut.cs", "Boleta.cs", "Cliente.cs"],
+      noExiste: "el RUT lo valida la boleta" },
+    { q: "Ahora las boletas llevan descuento por convenio", archivo: "Boleta.cs",
+      ops: ["RepositorioDeBoletas.cs", "ValidadorDeRut.cs", "Boleta.cs"],
+      noExiste: null }
   ];
   var vistos = { antes: 0, despues: 0 };
 
   function pintarMotivos(destino, despues) {
     $(destino).innerHTML = MOTIVOS.map(function (m, i) {
       return '<div class="motivo" data-i="' + i + '"><span class="q">' + m.q + "</span>" +
-             '<button class="op" data-i="' + i + '">¿qué archivo abro?</button></div>';
+             m.ops.map(function (o) {
+               return '<button class="op" data-i="' + i + '" data-f="' + o + '">' + o + "</button>";
+             }).join("") + "</div>";
     }).join("");
     $(destino).querySelectorAll(".op").forEach(function (b) {
-      b.addEventListener("click", function () { verArchivo(destino, +b.dataset.i, despues); });
+      b.addEventListener("click", function () {
+        elegirArchivo(destino, +b.dataset.i, b.dataset.f, despues);
+      });
     });
+  }
+
+  function elegirArchivo(destino, i, elegido, despues) {
+    var m = MOTIVOS[i];
+    var correcto = despues ? m.archivo : "Boleta.cs";
+    if (elegido !== correcto) {
+      if (!despues && elegido === m.archivo) {
+        avisar(destino === "motivosAntes" ? "marcadorAntes" : "marcadorDespues",
+          "Sería lo lógico — pero <b>" + m.archivo + " no existe</b>. Todavía no hay tal archivo: " +
+          m.noExiste + ".", true);
+      } else {
+        avisar(destino === "motivosAntes" ? "marcadorAntes" : "marcadorDespues",
+          "Ese no tiene nada que ver con este cambio.", true);
+      }
+      return;
+    }
+    verArchivo(destino, i, despues);
   }
 
   function verArchivo(destino, i, despues) {
@@ -149,6 +185,8 @@
       '<span class="archivo ' + (despues ? "propio" : "mismo") + '">' + archivo + "</span>";
 
     var k = despues ? "despues" : "antes";
+    // limpiar el aviso rojo de un intento anterior, si quedo colgado
+    $(despues ? "marcadorDespues" : "marcadorAntes").innerHTML = "";
     vistos[k]++;
     if (vistos[k] === MOTIVOS.length) {
       if (!despues) {

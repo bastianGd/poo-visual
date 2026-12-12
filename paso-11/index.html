@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=14">
+<link rel="stylesheet" href="../css/base.css?v=15">
 <style>
   .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
     letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
@@ -49,6 +49,9 @@
   .motivo .archivo{font-family:"JetBrains Mono",monospace;font-size:12.5px;animation:fade .3s}
   .motivo .archivo.mismo{color:#c0362c}
   .motivo .archivo.propio{color:var(--mth-on-dark)}
+  /* en angosto el enunciado toma la fila entera: si no, el primer boton se
+     cuela a su derecha solo en las preguntas cortas y queda desalineado */
+  @media (max-width:620px){.motivo .q{flex:1 1 100%;min-width:0}}
   .marcador{font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:12px;
     padding:9px 13px;border-radius:4px;display:inline-block}
   .marcador.mal{color:#c0362c;border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
@@ -131,7 +134,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=14"></script>
-<script src="paso.js?v=14"></script>
+<script src="../js/chrome.js?v=15"></script>
+<script src="paso.js?v=15"></script>
 </body>
 </html>
