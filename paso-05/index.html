@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=23">
+<link rel="stylesheet" href="../css/base.css?v=24">
 <style>
   /* ---- escena de objetos ---- */
   .escena{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:flex-start;margin:8px 0 6px;min-height:230px}
@@ -27,9 +27,13 @@
   .lin:last-child{border-bottom:0}
   .lin.muerta{opacity:0;transform:translateX(16px)}
   .lin .huerfana{color:#c0362c;font-weight:600}
-  .matar{border:1px solid #c0362c;background:rgba(192,54,44,.08);color:#c0362c;
+  /* El boton va sobre el papel. Con el tinte al 8% el texto rojo quedaba en
+     4,45:1 y en el hover, con el tinte al 20%, bajaba a 3,70: el fondo teñido
+     de rojo acerca los dos colores en vez de separarlos. El hover ahora
+     oscurece la tinta en vez de cargar el fondo, como un timbre apretado. */
+  .matar{border:1px solid #c0362c;background:rgba(192,54,44,.06);color:#c0362c;
     border-radius:3px;padding:3px 8px;font-family:"JetBrains Mono",monospace;font-size:10.5px}
-  .matar:hover{background:rgba(192,54,44,.2)}
+  .matar:hover{background:rgba(192,54,44,.12);color:#8e241d;border-color:#8e241d}
   .matar:disabled{opacity:.3;cursor:default}
   .mandos{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
   .aviso{font-size:14.5px;color:var(--dim);border-left:2px solid var(--amber);
@@ -121,7 +125,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=23"></script>
-<script src="paso.js?v=23"></script>
+<script src="../js/chrome.js?v=24"></script>
+<script src="paso.js?v=24"></script>
 </body>
 </html>

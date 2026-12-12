@@ -179,8 +179,14 @@ así que copiarla alcanza:
   el fondo claro da 4,9:1. Sobre el fondo oscuro da 3,31 y no alcanza para texto —
   ahí va `var(--err-on-dark)`, que da 6,7:1. Lo mismo que ya pasaba con el azul y
   el verde, que tienen su variante `--attr-on-dark` y `--mth-on-dark`. Sobre fondo
-  oscuro el rojo oscuro sirve para trazos de diagrama, donde el mínimo es 3:1,
-  pero nunca para texto.
+  oscuro el rojo oscuro sirve para trazos de diagrama, bordes y el borde izquierdo
+  de `.aviso.rojo`, donde el mínimo es 3:1, pero nunca para texto.
+- **Un fondo teñido del mismo color que el texto empeora el contraste, no lo
+  mejora.** Es la trampa menos obvia de las dos anteriores: poner texto rojo sobre
+  un `rgba(192,54,44,.22)` acerca los dos colores. Era el peor caso del sitio,
+  con 2,81:1. Si una marca de error necesita fondo teñido, el texto va con
+  `--err-on-dark`, y si el fondo es papel, se baja el tinte o se oscurece la
+  tinta — nunca se sube el tinte para "resaltar más".
 
 ---
 

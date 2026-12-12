@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=23">
+<link rel="stylesheet" href="../css/base.css?v=24">
 <style>
   .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
     letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
@@ -42,7 +42,7 @@
     font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:14px 16px;margin:12px 0;
     line-height:1.7;min-height:92px}
   .consola .ok{color:var(--mth-on-dark)}
-  .consola .boom{color:#c0362c;font-weight:600}
+  .consola .boom{color:var(--err-on-dark);font-weight:600}
   .consola .gris{color:var(--dim)}
 
   /* matriz de segregacion */
@@ -54,7 +54,10 @@
   table.mx td.si{color:var(--mth-on-dark)}
   table.mx td.no{color:var(--dim);cursor:pointer}
   table.mx td.no:hover{background:rgba(192,54,44,.14)}
-  table.mx td.cazada{background:rgba(192,54,44,.22);color:#c0362c;font-weight:600;cursor:default}
+  /* el texto rojo sobre fondo teñido de rojo era el peor caso del sitio:
+     2,81:1, porque el tinte del fondo acerca los dos colores en vez de
+     separarlos. Con --err-on-dark sube a 5,68. */
+  table.mx td.cazada{background:rgba(192,54,44,.22);color:var(--err-on-dark);font-weight:600;cursor:default}
 
   .chicas{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}
   .chicas .clsbox{max-width:230px;flex:0 0 auto;background:var(--desk);animation:lift .4s cubic-bezier(.2,.85,.2,1)}
@@ -194,7 +197,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=23"></script>
-<script src="paso.js?v=23"></script>
+<script src="../js/chrome.js?v=24"></script>
+<script src="paso.js?v=24"></script>
 </body>
 </html>

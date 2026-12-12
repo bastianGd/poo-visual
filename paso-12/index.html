@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=23">
+<link rel="stylesheet" href="../css/base.css?v=24">
 <style>
   .bloque2{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;
     letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
@@ -44,7 +44,9 @@
   .escenarios .op.activo{border-color:var(--amber);color:var(--amber)}
   .radio{font-family:"JetBrains Mono",monospace;font-size:13px;padding:10px 14px;border-radius:4px;
     display:inline-block;margin:4px 0 0;animation:fade .3s}
-  .radio.mal{color:#c0362c;border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
+  /* el texto va con el rojo para fondo oscuro; el borde y el fondo teñido
+     se quedan con el rojo oscuro, que ahí sí cumple el mínimo de 3:1 */
+  .radio.mal{color:var(--err-on-dark);border:1px solid rgba(192,54,44,.5);background:rgba(192,54,44,.09)}
   .radio.bien{color:var(--mth-on-dark);border:1px solid color-mix(in srgb,var(--mth-on-dark) 45%,var(--line));
     background:color-mix(in srgb,var(--mth-on-dark) 10%,transparent)}
 
@@ -133,7 +135,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=23"></script>
-<script src="paso.js?v=23"></script>
+<script src="../js/chrome.js?v=24"></script>
+<script src="paso.js?v=24"></script>
 </body>
 </html>

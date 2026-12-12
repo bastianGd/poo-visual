@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bastiangd.github.io/poo-visual/og.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/base.css?v=23">
+<link rel="stylesheet" href="../css/base.css?v=24">
 <style>
   .lienzo{position:relative;margin:12px 0 16px;min-height:120px}
   .lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -28,8 +28,8 @@
   .estereotipo{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;
     color:var(--dim);font-weight:400;letter-spacing:.04em;margin-bottom:2px}
   .cls-name.abstracta{font-style:italic}
-  .cls-row.repe{color:#c0362c}
-  .cls-row.repe .n{color:#c0362c}
+  .cls-row.repe{color:var(--err-on-dark)}
+  .cls-row.repe .n{color:var(--err-on-dark)}
   .generaliza{stroke:var(--cls);stroke-width:1.6;fill:none}
   .realiza{stroke:var(--mth-on-dark);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
   .tri-gen{fill:var(--desk);stroke:var(--cls);stroke-width:1.6}
@@ -42,7 +42,7 @@
   .intento .op{border:1px solid var(--line);background:transparent;color:var(--dim);
     border-radius:4px;padding:5px 14px;font-size:13.5px}
   .intento .op:hover{border-color:var(--text);color:var(--text)}
-  .intento .fallo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#c0362c}
+  .intento .fallo{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--err-on-dark)}
 
   .clasif{display:flex;flex-wrap:wrap;gap:11px;align-items:center;padding:12px 0;
     border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);animation:fade .3s ease-out}
@@ -127,7 +127,7 @@
 
 </main>
 
-<script src="../js/chrome.js?v=23"></script>
-<script src="paso.js?v=23"></script>
+<script src="../js/chrome.js?v=24"></script>
+<script src="paso.js?v=24"></script>
 </body>
 </html>
