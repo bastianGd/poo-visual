@@ -4,6 +4,16 @@ Curso visual e interactivo de programación orientada a objetos y UML, en castel
 Sin definiciones por adelantado: el visitante manipula objetos reales y los conceptos
 se nombran al final, cuando ya los entendió.
 
+### **[→ Empezar el curso](https://bastiangd.github.io/poo-visual/)**
+
+![Una fila de una tabla se convierte en un objeto que calcula su propio total](.github/demo.gif)
+
+Así parte el paso 1: sacas una fila de una tabla, deja de ser un registro, y
+termina calculando su propio total. Recién después aparece la palabra «objeto».
+
+**13 pasos.** De una tabla a un objeto, hasta SOLID y cuándo *no* aplicarlo.
+Gratis, sin registro y sin publicidad.
+
 Sitio estático. Sin dependencias, sin compilación, sin backend.
 
 ---
